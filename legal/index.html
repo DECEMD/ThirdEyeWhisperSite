@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Third Eye Whisper — Шёпот Третьего Глаза</title>
+
+  <!-- Favicon (emoji) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== RESET & THEME ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --heading-font: 'Cormorant Garamond', serif;
+      --body-font: 'Inter', sans-serif;
+      --primary: #8B5CF6;
+      --primary-light: #A78BFA;
+      --accent: #F59E0B;
+      --bg-dark: #0F0A1F;
+      --bg-card: rgba(139, 92, 246, 0.1);
+      --text-light: #E8E4F0;
+      --text-muted: #9CA3AF;
+    }
+    html, body {
+      background: var(--bg-dark);
+      overscroll-behavior: none;
+      min-height: 100%;
+      width: 100%;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      font-family: var(--body-font);
+      color: var(--text-light);
+      background: linear-gradient(180deg, #0F0A1F 0%, #1A1033 50%, #0F0A1F 100%);
+      line-height: 1.6;
+    }
+    a {
+      color: var(--primary-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: var(--accent);
+    }
+    #mainContent {
+      width: 100%;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    /* ====== SPLASH SCREEN ====== */
+    #splashScreen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(ellipse at center, #1A1033 0%, #0F0A1F 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+    }
+    #splashImgContainer {
+      animation: float 3s ease-in-out infinite;
+      will-change: transform;
+    }
+    #splashIcon {
+      font-size: 120px;
+      filter: drop-shadow(0 0 40px rgba(139, 92, 246, 0.8));
+      animation: glow-pulse 2s infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.4); }
+      50% { box-shadow: 0 0 80px rgba(139, 92, 246, 0.8); }
+    }
+    .splash-text {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .splash-text h2 {
+      font-family: var(--heading-font);
+      font-size: 2rem;
+      color: var(--primary-light);
+      letter-spacing: 2px;
+    }
+    .splash-text span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ====== STARS BACKGROUND ====== */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* ====== HEADER ====== */
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.1) 0%, transparent 100%);
+    }
+    header h1 {
+      font-family: var(--heading-font);
+      font-size: 3rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+    }
+    header .tagline {
+      font-family: var(--heading-font);
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--primary-light);
+      opacity: 0.9;
+    }
+
+    /* ====== SECTIONS ====== */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    section h2 {
+      font-family: var(--heading-font);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* ====== HERO ====== */
+    .hero-section {
+      text-align: center;
+    }
+    .hero-section p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      color: var(--text-muted);
+    }
+    .download-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--body-font);
+      font-size: 1rem;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #6D28D9);
+      color: #fff;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+    .download-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+      color: #fff;
+    }
+    .download-btn.ios {
+      background: linear-gradient(135deg, #374151, #1F2937);
+    }
+
+    /* ====== FEATURES ====== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(139, 92, 246, 0.2);
+    }
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .feature-card h3 {
+      font-family: var(--heading-font);
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ====== HOW IT WORKS ====== */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      border: 1px solid rgba(139, 92, 246, 0.15);
+    }
+    .step-number {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--heading-font);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .step-content h3 {
+      font-family: var(--heading-font);
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+      color: #fff;
+    }
+    .step-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ====== TESTIMONIALS ====== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimonial {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      position: relative;
+    }
+    .testimonial::before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-family: var(--heading-font);
+      font-size: 4rem;
+      color: var(--primary);
+      opacity: 0.3;
+    }
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+      position: relative;
+      z-index: 1;
+    }
+    .testimonial-author {
+      font-size: 0.9rem;
+      color: var(--primary-light);
+    }
+
+    /* ====== FAQ ====== */
+    .faq-list {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      margin-bottom: 1rem;
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      border: 1px solid rgba(139, 92, 246, 0.15);
+    }
+    .faq-item:hover {
+      background: rgba(139, 92, 246, 0.15);
+    }
+    .faq-question {
+      font-family: var(--heading-font);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-question::after {
+      content: '+';
+      font-size: 1.5rem;
+      color: var(--primary-light);
+      transition: transform 0.3s;
+    }
+    .faq-item.active .faq-question::after {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, margin-top 0.3s;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      margin-top: 1rem;
+    }
+
+    /* ====== CTA ====== */
+    .cta-section {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, 0.1) 100%);
+    }
+    .cta-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .cta-section p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ====== PRICING ====== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .pricing-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+    }
+    .pricing-card:hover {
+      transform: translateY(-5px);
+    }
+    .pricing-card h3 {
+      font-family: var(--heading-font);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    .pricing-card .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin: 1rem 0;
+    }
+    .pricing-card .price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .pricing-card ul {
+      list-style: none;
+      margin: 1.5rem 0;
+      text-align: left;
+    }
+    .pricing-card li {
+      padding: 0.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .pricing-card li::before {
+      content: '✓ ';
+      color: var(--primary-light);
+    }
+
+    /* ====== LEGAL INFO ====== */
+    .legal-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .legal-section h2 {
+      margin-bottom: 1.5rem;
+    }
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .legal-block {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid rgba(139, 92, 246, 0.15);
+    }
+    .legal-block h4 {
+      font-family: var(--heading-font);
+      font-size: 1.1rem;
+      color: var(--primary-light);
+      margin-bottom: 0.75rem;
+    }
+    .legal-block p, .legal-block ul {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .legal-block ul {
+      list-style: none;
+      padding: 0;
+    }
+    .legal-block li {
+      padding: 0.25rem 0;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      margin-top: auto;
+    }
+    footer p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .social-links a {
+      font-size: 1.5rem;
+      transition: transform 0.2s;
+    }
+    .social-links a:hover {
+      transform: scale(1.2);
+    }
+    .footer-legal {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(139, 92, 246, 0.1);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .footer-legal p {
+      margin: 0.3rem 0;
+    }
+
+    /* ====== REVEAL ANIMATIONS ====== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ====== MEDIA QUERIES ====== */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+        letter-spacing: 2px;
+      }
+      header .tagline {
+        font-size: 1rem;
+      }
+      section h2 {
+        font-size: 1.6rem;
+      }
+      .download-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      .step {
+        flex-direction: column;
+        text-align: center;
+      }
+      .step-number {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen">
+    <div id="splashImgContainer">
+      <div id="splashIcon">🔮</div>
+    </div>
+    <div class="splash-text">
+      <h2>Third Eye Whisper</h2>
+      <span>Загрузка мудрости...</span>
+    </div>
+  </div>
+
+  <!-- STARS BACKGROUND -->
+  <div class="stars" id="stars"></div>
+
+  <!-- MAIN CONTENT -->
+  <div id="mainContent">
+    
+    <!-- HEADER -->
+    <header class="reveal">
+      <h1>Third Eye Whisper</h1>
+      <p class="tagline">Шёпот Третьего Глаза — ваш проводник в мир интуиции</p>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-section reveal">
+      <p>
+        Откройте для себя ежедневные послания, персональные карты таро и глубокие инсайты, 
+        которые помогут вам лучше понять себя и свой путь.
+      </p>
+      <div class="download-buttons">
+        <a href="#" class="download-btn">
+          <span>▶</span> Google Play
+        </a>
+        <a href="#" class="download-btn ios">
+          <span></span> App Store
+        </a>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="reveal">
+      <h2>Возможности</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔮</div>
+          <h3>Карта дня</h3>
+          <p>Каждое утро получайте персональную карту с посланием, созданным специально для вас на основе вашего профиля.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>AI-интерпретации</h3>
+          <p>Умный алгоритм анализирует ваши вопросы и создаёт глубокие, осмысленные толкования карт.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h3>История чтений</h3>
+          <p>Сохраняйте все свои чтения и отслеживайте паттерны, которые появляются в вашей жизни.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌙</div>
+          <h3>Напоминания</h3>
+          <p>Настройте ежедневные уведомления, чтобы не пропустить свою утреннюю карту.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Виджет</h3>
+          <p>Добавьте виджет на главный экран и видьте карту дня прямо на рабочем столе.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Красивый дизайн</h3>
+          <p>Мистическая атмосфера и изысканные иллюстрации погружают в медитативное состояние.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="reveal">
+      <h2>Как это работает</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Задайте намерение</h3>
+            <p>Сформулируйте вопрос или просто откройтесь для получения послания от Вселенной.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Получите карту</h3>
+            <p>Приложение подберёт для вас карту, которая резонирует с вашей текущей ситуацией.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Прочитайте толкование</h3>
+            <p>Получите персональную интерпретацию, созданную с учётом вашего вопроса и контекста.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Размышляйте и действуйте</h3>
+            <p>Используйте полученные инсайты для принятия решений и личностного роста.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="reveal">
+      <h2>Отзывы</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <p>Это приложение стало моим утренним ритуалом. Карты всегда попадают точно в цель, а толкования помогают взглянуть на ситуацию под новым углом.</p>
+          <div class="testimonial-author">— Анна, Москва</div>
+        </div>
+        <div class="testimonial">
+          <p>Красивый дизайн и глубокие интерпретации. Чувствую, что приложение действительно "видит" меня и понимает мои запросы.</p>
+          <div class="testimonial-author">— Михаил, Санкт-Петербург</div>
+        </div>
+        <div class="testimonial">
+          <p>Виджет на экране — это гениально! Каждый раз, разблокируя телефон, вижу напоминание о том, на чём стоит сосредоточиться сегодня.</p>
+          <div class="testimonial-author">— Елена, Казань</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="reveal">
+      <h2>Тарифы</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Бесплатно</h3>
+          <div class="price">0 ₽</div>
+          <ul>
+            <li>Карта дня — каждый день</li>
+            <li>Базовые толкования</li>
+            <li>История последних 7 дней</li>
+            <li>Виджет на главный экран</li>
+          </ul>
+        </div>
+        <div class="pricing-card featured">
+          <h3>Премиум</h3>
+          <div class="price">299 ₽ <span>/ месяц</span></div>
+          <ul>
+            <li>Всё из бесплатного тарифа</li>
+            <li>Неограниченные персональные чтения</li>
+            <li>Расширенные расклады (3 карты, Кельтский крест)</li>
+            <li>Полная история всех чтений</li>
+            <li>AI-анализ паттернов</li>
+            <li>Приоритетная поддержка</li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <h3>Премиум Год</h3>
+          <div class="price">1990 ₽ <span>/ год</span></div>
+          <ul>
+            <li>Всё из Премиум</li>
+            <li>Экономия 45%</li>
+            <li>Эксклюзивные колоды карт</li>
+            <li>Ранний доступ к новым функциям</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="reveal">
+      <h2>Частые вопросы</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">Это бесплатное приложение?</div>
+          <div class="faq-answer">
+            Да, базовые функции бесплатны. Вы можете получать карту дня без ограничений. Премиум-подписка открывает расширенные расклады и неограниченные персональные чтения.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Как AI создаёт интерпретации?</div>
+          <div class="faq-answer">
+            Мы используем передовые языковые модели, обученные на традиционных толкованиях таро, астрологии и психологии. Каждое чтение уникально и учитывает ваш контекст.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Мои данные в безопасности?</div>
+          <div class="faq-answer">
+            Абсолютно. Ваши чтения хранятся только на вашем устройстве или в зашифрованном виде в облаке. Мы не передаём личные данные третьим лицам.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Доступно на iOS и Android?</div>
+          <div class="faq-answer">
+            Да, приложение доступно в App Store и Google Play. Ваши данные синхронизируются между устройствами через аккаунт.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section reveal">
+      <h2>Начните свой путь</h2>
+      <p>Скачайте приложение и получите первое чтение бесплатно. Позвольте картам направить вас.</p>
+      <div class="download-buttons">
+        <a href="#" class="download-btn">
+          <span>▶</span> Google Play
+        </a>
+        <a href="#" class="download-btn ios">
+          <span></span> App Store
+        </a>
+      </div>
+    </section>
+
+    <!-- LEGAL INFO -->
+    <section class="legal-section reveal">
+      <h2>Информация</h2>
+      <div class="legal-grid">
+        <div class="legal-block">
+          <h4>Описание услуги</h4>
+          <p>Third Eye Whisper — мобильное приложение для получения персональных карт таро и интерпретаций с использованием AI. Доступно на iOS и Android.</p>
+          <ul>
+            <li>• Бесплатный тариф: карта дня, базовые толкования</li>
+            <li>• Премиум (299 ₽/мес): расширенные расклады, неограниченные чтения</li>
+            <li>• Премиум Год (1990 ₽/год): все функции + бонусы</li>
+          </ul>
+        </div>
+        <div class="legal-block">
+          <h4>Оплата и доставка</h4>
+          <ul>
+            <li>• Оплата через App Store / Google Play</li>
+            <li>• Подписка активируется мгновенно после оплаты</li>
+            <li>• Автоматическое продление (можно отключить)</li>
+            <li>• Доступ к премиум-функциям — сразу после оплаты</li>
+          </ul>
+        </div>
+        <div class="legal-block">
+          <h4>Возврат и отмена</h4>
+          <ul>
+            <li>• Отмена подписки — в любой момент в настройках App Store / Google Play</li>
+            <li>• Доступ сохраняется до конца оплаченного периода</li>
+            <li>• Возврат средств — через поддержку App Store / Google Play</li>
+          </ul>
+        </div>
+        <div class="legal-block">
+          <h4>Контакты и реквизиты</h4>
+          <ul>
+            <li>• Email: support@thirdeyewhisper.site</li>
+            <li>• Telegram: @thirdeyewhisper</li>
+          </ul>
+          <p style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(139, 92, 246, 0.2);">
+            <strong>Самозанятый:</strong><br>
+            Бабаян Михаил Гарикович<br>
+            ИНН: 616117760374
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="reveal">
+      <div class="social-links">
+        <a href="mailto:support@thirdeyewhisper.site" title="Email">✉️</a>
+        <a href="#" title="Telegram">💬</a>
+      </div>
+      <p>© 2026 Third Eye Whisper. Все права защищены.</p>
+      <p style="margin-top: 0.5rem; font-size: 0.75rem;">
+        <a href="#legal">Политика конфиденциальности</a> · <a href="#legal">Условия использования</a>
+      </p>
+      <div class="footer-legal">
+        <p>Самозанятый: Бабаян Михаил Гарикович · ИНН: 616117760374</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Generate stars
+    function generateStars() {
+      const starsContainer = document.getElementById('stars');
+      const count = 100;
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.opacity = Math.random() * 0.5 + 0.3;
+        starsContainer.appendChild(star);
+      }
+    }
+    generateStars();
+
+    // SPLASH SCREEN
+    window.addEventListener("load", () => {
+      const splash = document.getElementById("splashScreen");
+      const mainContent = document.getElementById("mainContent");
+
+      setTimeout(() => {
+        const fadeDuration = 1000;
+        const startTime = performance.now();
+
+        function fadeOutSplash() {
+          const now = performance.now();
+          const elapsed = now - startTime;
+          const fraction = Math.min(elapsed / fadeDuration, 1);
+          splash.style.opacity = 1 - fraction;
+          if (fraction < 1) {
+            requestAnimationFrame(fadeOutSplash);
+          } else {
+            splash.style.display = "none";
+            mainContent.style.opacity = "1";
+          }
+        }
+        requestAnimationFrame(fadeOutSplash);
+      }, 2500);
+    });
+
+    // REVEAL ANIMATION
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => {
+      observer.observe(el);
+    });
+
+    // FAQ toggle
+    document.querySelectorAll(".faq-item").forEach(item => {
+      item.addEventListener("click", () => {
+        // Close others
+        document.querySelectorAll(".faq-item").forEach(other => {
+          if (other !== item) other.classList.remove("active");
+        });
+        item.classList.toggle("active");
+      });
+    });
+  </script>
+</body>
+</html>
