@@ -1,0 +1,3 @@
+# FreeKassa требует вебхук на домене магазина. Netlify-прокси (статус 200)
+# прозрачно пробрасывает запрос (метод и тело включительно) на сервер.
+/api/billing/freekassa  https://thirdeyewhisper-production.up.railway.app/api/billing/freekassa  200
