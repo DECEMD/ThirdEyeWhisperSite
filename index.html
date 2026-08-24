@@ -329,6 +329,10 @@
     .social-links a:hover { transform: scale(1.2) rotate(-6deg); }
     .footer-nav { margin: 0.75rem 0; font-size: 0.85rem; }
     .footer-nav a { margin: 0 0.5rem; }
+    
+    .footer-payments { margin: 18px 0 6px; }
+    .footer-payments img { max-width: 220px; width: 100%; height: auto; opacity: .85; transition: opacity .2s; }
+    .footer-payments a:hover img { opacity: 1; }
     .footer-legal { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(139,92,246,0.1); font-size: 0.8rem; color: var(--text-muted); }
     .footer-legal p { margin: 0.3rem 0; }
 
@@ -573,6 +577,13 @@
         <a href="#delete-account" data-i18n="footer.delete"></a>
       </div>
       <p data-i18n="footer.rights"></p>
+      <!-- FreeKassa merchant badge: required by their shop moderation -->
+      <div class="footer-payments">
+        <a href="https://freekassa.net" rel="noopener" target="_blank" title="FreeKassa">
+          <img src="https://cdn.freekassa.net/images/logos/banners/f/big-dark-1.png"
+               alt="FreeKassa — приём платежей" loading="lazy" />
+        </a>
+      </div>
       <div class="footer-legal">
         <p data-i18n="footer.disclaimer"></p>
         <p data-i18n-html="footer.req"></p>
