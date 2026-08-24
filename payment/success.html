@@ -10,7 +10,7 @@
         background: radial-gradient(circle at 50% 35%, #3A2440 0%, #16091A 75%);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:#F2E9DC; text-align:center; }
   .card { padding: 40px 28px; max-width: 340px; }
-  .icon { font-size: 56px; }
+  .icon { display:block; margin: 0 auto; }
   h1 { font-size: 24px; margin: 18px 0 10px; color: #E8C57A; }
   p { font-size: 15px; line-height: 1.5; opacity:.85; margin: 0 0 26px; }
   a.btn { display:inline-block; padding: 14px 34px; border-radius: 28px; text-decoration:none;
@@ -20,7 +20,17 @@
 </head>
 <body>
 <div class="card">
-  <div class="icon">✨</div>
+  <svg class="icon" width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#D99E46" stroke-width="3" stroke-linecap="round">
+    <line x1="48" y1="10" x2="48" y2="20"/>
+    <line x1="26" y1="16" x2="30" y2="25"/>
+    <line x1="70" y1="16" x2="66" y2="25"/>
+  </g>
+  <path d="M12 54 C26 36, 70 36, 84 54 C70 72, 26 72, 12 54 Z" stroke="#D99E46" stroke-width="3.5" fill="none"/>
+  <circle cx="48" cy="54" r="13" stroke="#E8C57A" stroke-width="3" fill="none"/>
+  <circle cx="48" cy="54" r="6" fill="#E8C57A"/>
+  <circle cx="51" cy="51" r="2" fill="#FAF0DC"/>
+</svg>
   <div class="ru"><h1>Оплата прошла!</h1><p>Премиум активируется в течение минуты — вернись в приложение, оно само всё подхватит.</p></div>
   <div class="en"><h1>Payment successful!</h1><p>Premium activates within a minute. Return to the app — it will pick it up automatically.</p></div>
   <a class="btn" href="thirdeyewhisper://payment/success"><span class="ru">Открыть приложение</span><span class="en">Open the app</span></a>
