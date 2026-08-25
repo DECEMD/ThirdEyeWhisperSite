@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Third Eye Whisper — Premium</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --heading-font: 'Cormorant Garamond', serif;
+      --body-font: 'Inter', sans-serif;
+      --primary: #8B5CF6;
+      --primary-light: #A78BFA;
+      --accent: #F59E0B;
+      --bg-dark: #0F0A1F;
+      --bg-card: rgba(139, 92, 246, 0.1);
+      --text-light: #E8E4F0;
+      --text-muted: #9CA3AF;
+    }
+    html, body { background: var(--bg-dark); min-height: 100%; }
+    body {
+      font-family: var(--body-font); color: var(--text-light);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .lang-toggle { position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.4rem; }
+    .lang-toggle button {
+      border: 1px solid rgba(139,92,246,0.4); background: none; color: var(--text-muted);
+      font-family: var(--body-font); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px;
+      padding: 0.3rem 0.7rem; border-radius: 999px; cursor: pointer;
+    }
+    .lang-toggle button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .back { align-self: flex-start; margin-bottom: 1.5rem; }
+    .back a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
+    .back a:hover { color: var(--primary-light); }
+    h1 { font-family: var(--heading-font); font-size: 2.6rem; font-weight: 700; color: #fff; text-align: center; }
+    .lead { color: var(--text-muted); text-align: center; margin: 0.75rem 0 2.25rem; max-width: 34rem; line-height: 1.55; }
+    .plans { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem; }
+    .plan {
+      background: var(--bg-card); border: 1px solid rgba(139,92,246,0.25); border-radius: 18px;
+      padding: 1.75rem 2rem; width: 250px; text-align: center; cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .plan:hover { transform: translateY(-4px); }
+    .plan.selected { border-color: var(--primary); box-shadow: 0 0 30px rgba(139,92,246,0.3); }
+    .plan h3 { font-family: var(--heading-font); font-size: 1.45rem; color: #fff; margin-bottom: 0.4rem; }
+    .plan .price { font-size: 2rem; font-weight: 700; color: var(--primary-light); }
+    .plan .price span { font-size: 0.95rem; font-weight: 400; color: var(--text-muted); }
+    .plan .alt { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.3rem; min-height: 1.1em; }
+    .plan .badge {
+      display: inline-block; margin-top: 0.7rem; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.5px; color: var(--accent); border: 1px solid rgba(245,158,11,0.45);
+      border-radius: 999px; padding: 0.2rem 0.65rem;
+    }
+    form { display: flex; flex-direction: column; gap: 0.9rem; width: 100%; max-width: 24rem; }
+    input[type=email] {
+      font-family: var(--body-font); font-size: 1rem; color: var(--text-light);
+      background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.35);
+      border-radius: 12px; padding: 0.9rem 1.1rem; outline: none;
+    }
+    input[type=email]:focus { border-color: var(--primary); }
+    .hint { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    button.pay {
+      font-family: var(--body-font); font-size: 1rem; font-weight: 600; color: #fff;
+      background: var(--primary); border: none; border-radius: 12px; padding: 1rem;
+      cursor: pointer; transition: background 0.15s ease;
+    }
+    button.pay:hover { background: var(--primary-light); }
+    button.pay:disabled { opacity: 0.55; cursor: wait; }
+    .error { color: #F87171; font-size: 0.88rem; min-height: 1.2em; text-align: center; }
+    .methods { margin-top: 2rem; font-size: 0.8rem; color: var(--text-muted); text-align: center; line-height: 1.6; max-width: 30rem; }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button type="button" data-lang="en" class="active">EN</button>
+    <button type="button" data-lang="ru">RU</button>
+  </div>
+
+  <div class="back"><a href="/" data-i18n="back">← Third Eye Whisper</a></div>
+
+  <h1 data-i18n="title">Premium</h1>
+  <p class="lead" data-i18n="lead">Unlimited chat with the deck, every spread unlocked, no daily limits. Pay with any bank card — no App Store or Google account needed.</p>
+
+  <div class="plans">
+    <div class="plan" data-plan="premium_monthly">
+      <h3 data-i18n="month.t">Monthly</h3>
+      <div class="price">$14.99 <span data-i18n="month.per">/ month</span></div>
+      <div class="alt"></div>
+    </div>
+    <div class="plan selected" data-plan="premium_yearly">
+      <h3 data-i18n="year.t">Yearly</h3>
+      <div class="price">$139.99 <span data-i18n="year.per">/ year</span></div>
+      <div class="alt" data-i18n="year.alt">≈ $11.67 / month</div>
+      <div class="badge" data-i18n="year.badge">SAVE 22%</div>
+    </div>
+  </div>
+
+  <form id="buy">
+    <input type="email" id="email" required autocomplete="email" data-i18n-ph="email.ph" placeholder="Email you use in the app" />
+    <p class="hint" data-i18n="hint">Premium activates on the app account with this email, usually within a minute after payment. No account yet? Install the app and sign up first — it is free.</p>
+    <button class="pay" type="submit" data-i18n="pay">Continue to payment</button>
+    <div class="error" id="error"></div>
+  </form>
+
+  <p class="methods" data-i18n="methods">Cards (Visa, Mastercard and more), PayPal, Apple Pay and Google Pay. Checkout and billing are handled by Paddle, our merchant of record. Subscriptions bought here do not auto-renew.</p>
+
+  <script>
+    const I18N = {
+      en: {
+        'back': '← Third Eye Whisper',
+        'title': 'Premium',
+        'lead': 'Unlimited chat with the deck, every spread unlocked, no daily limits. Pay with any bank card — no App Store or Google account needed.',
+        'month.t': 'Monthly', 'month.per': '/ month',
+        'year.t': 'Yearly', 'year.per': '/ year', 'year.alt': '≈ $11.67 / month', 'year.badge': 'SAVE 22%',
+        'email.ph': 'Email you use in the app',
+        'hint': 'Premium activates on the app account with this email, usually within a minute after payment. No account yet? Install the app and sign up first — it is free.',
+        'pay': 'Continue to payment',
+        'methods': 'Cards (Visa, Mastercard and more), PayPal, Apple Pay and Google Pay. Checkout and billing are handled by Paddle, our merchant of record. Subscriptions bought here do not auto-renew.',
+        'err.generic': 'Something went wrong, try again'
+      },
+      ru: {
+        'back': '← Third Eye Whisper',
+        'title': 'Premium',
+        'lead': 'Безлимитный чат с колодой, все расклады, никаких дневных лимитов. Оплата зарубежной картой — без App Store и Google-аккаунта.',
+        'month.t': 'Месяц', 'month.per': '/ месяц',
+        'year.t': 'Год', 'year.per': '/ год', 'year.alt': '≈ $11.67 / месяц', 'year.badge': 'ВЫГОДА 22%',
+        'email.ph': 'Почта, на которую заведён аккаунт в приложении',
+        'hint': 'Premium включится на аккаунте приложения с этой почтой, обычно в течение минуты после оплаты. Ещё нет аккаунта? Сначала установи приложение и зарегистрируйся — это бесплатно.',
+        'pay': 'Перейти к оплате',
+        'methods': 'Карты (Visa, Mastercard и другие), PayPal, Apple Pay и Google Pay. Приём платежей ведёт Paddle — наш merchant of record. Купленные здесь подписки не продлеваются автоматически.',
+        'err.generic': 'Что-то пошло не так, попробуй ещё раз'
+      }
+    };
+    let lang = 'en';
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = next;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[next][key]) el.textContent = I18N[next][key];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (I18N[next][key]) el.placeholder = I18N[next][key];
+      });
+      document.querySelectorAll('.lang-toggle button').forEach(b =>
+        b.classList.toggle('active', b.dataset.lang === next));
+    }
+    document.querySelectorAll('.lang-toggle button').forEach(b =>
+      b.addEventListener('click', () => applyLang(b.dataset.lang)));
+    if ((navigator.language || '').toLowerCase().startsWith('ru')) applyLang('ru');
+
+    document.querySelectorAll('.plan').forEach(card =>
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.plan').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+      }));
+
+    document.getElementById('buy').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = document.querySelector('button.pay');
+      const errorBox = document.getElementById('error');
+      errorBox.textContent = '';
+      button.disabled = true;
+      try {
+        const productId = document.querySelector('.plan.selected').dataset.plan;
+        const email = document.getElementById('email').value;
+        const response = await fetch('/api/billing/paddle/web-create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, productId })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (response.ok && data.checkoutUrl) {
+          window.location.href = data.checkoutUrl;
+          return;
+        }
+        errorBox.textContent = data.error || I18N[lang]['err.generic'];
+      } catch (err) {
+        errorBox.textContent = I18N[lang]['err.generic'];
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

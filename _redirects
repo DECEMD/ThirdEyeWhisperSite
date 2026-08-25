@@ -1,3 +1,7 @@
 # FreeKassa требует вебхук на домене магазина. Netlify-прокси (статус 200)
 # прозрачно пробрасывает запрос (метод и тело включительно) на API-сервер.
 /api/billing/freekassa  https://thirdeyewhisper-production.up.railway.app/api/billing/webhook/freekassa  200
+
+# Покупка Premium с сайта (Paddle, иностранные карты): страница premium.html
+# ходит в API через тот же домен, чтобы не связываться с CORS.
+/api/billing/paddle/web-create  https://thirdeyewhisper-production.up.railway.app/api/billing/paddle/web-create  200
