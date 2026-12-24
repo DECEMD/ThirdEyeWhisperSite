@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Third Eye Whisper — Шёпот Третьего Глаза</title>
-  <meta name="description" content="Third Eye Whisper — карта дня, расклады таро, матрица судьбы и совместимость с персональными интерпретациями. iOS и Android." />
+  <title>Third Eye Whisper: Шёпот Третьего Глаза</title>
+  <meta name="description" content="Third Eye Whisper: лента на каждый день с картами таро. Карта дня, небо, твои люди и вопрос картам. Расклады и матрица по дате рождения. iOS и Android." />
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M6 50 Q50 8 94 50 Q50 92 6 50Z' fill='%23170f2b' stroke='%23e3bf6b' stroke-width='6'/><circle cx='50' cy='50' r='17' fill='%23e3bf6b'/><circle cx='50' cy='50' r='7' fill='%23170f2b'/></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,7 +180,9 @@
       box-shadow: 0 0 34px rgba(139,92,246,0.3);
       align-content: center;
     }
-    .card-back .c-emoji { font-size: 3rem; line-height: 1; margin-bottom: 0.4rem; }
+    .card-back .c-num { font-size: 2.4rem; line-height: 1; margin-bottom: 0.4rem; color: #e3bf6b; font-family: Georgia, serif; letter-spacing: 0.04em; }
+    .ic { width: 1em; height: 1em; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .feature-icon .ic, .orb-icon .ic { color: #e3bf6b; }
     .card-back .c-name { font-family: var(--heading-font); font-size: 1.15rem; color: #fff; line-height: 1.2; margin-bottom: 0.45rem; }
     .card-back .c-meaning { font-size: 0.76rem; color: var(--text-muted); line-height: 1.45; }
     .demo-hint { font-size: 0.9rem; color: var(--text-muted); min-height: 1.6em; transition: opacity .3s; }
@@ -265,7 +267,7 @@
     .pay-abroad { text-align: center; margin: 1.5rem auto 0; font-size: 0.9rem; color: var(--text-muted); }
     .pay-abroad a { color: var(--primary-light); }
 
-    /* ====== TESTIMONIALS ====== */
+    /* ====== LINES FROM THE DECK ====== */
     .tst-viewport { max-width: 720px; margin: 0 auto; overflow: hidden; }
     .tst-track { display: flex; transition: transform .55s cubic-bezier(.4,.15,.2,1); }
     .tst {
@@ -278,7 +280,6 @@
     }
     .tst p { font-style: italic; margin-bottom: 1rem; color: var(--text-light); position: relative; z-index: 1; }
     .tst .who { font-size: 0.9rem; color: var(--primary-light); }
-    .tst .stars-row { color: var(--accent); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 0.75rem; }
     .tst-dots { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.25rem; }
     .tst-dots button {
       width: 8px; height: 8px; border-radius: 50%; border: none; cursor: pointer; padding: 0;
@@ -365,7 +366,7 @@
       .step:hover { transform: none; }
       .step-number { margin: 0 auto; }
       .card { width: 118px; height: 184px; }
-      .card-back .c-emoji { font-size: 2.2rem; }
+      .card-back .c-num { font-size: 1.8rem; }
       .card-back .c-name { font-size: 0.95rem; }
       .card-back .c-meaning { font-size: 0.68rem; }
     }
@@ -378,7 +379,7 @@
       <div class="orb-glow"></div>
       <div class="orb-ring"></div>
       <div class="orb-ring inner"></div>
-      <div class="orb-icon">🔮</div>
+      <div class="orb-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24Q24 4 45 24Q24 44 3 24Z"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></div>
     </div>
     <div class="splash-text">
       <h2>Third Eye Whisper</h2>
@@ -395,7 +396,7 @@
     <a href="#features" data-i18n="nav.features"></a>
     <a href="#how" data-i18n="nav.how"></a>
     <a href="#pricing" data-i18n="nav.pricing"></a>
-    <a href="#reviews" data-i18n="nav.reviews"></a>
+    <a href="#lines" data-i18n="nav.lines"></a>
     <a href="#faq" data-i18n="nav.faq"></a>
   </nav>
 
@@ -436,7 +437,7 @@
       <div class="stats">
         <div class="stat"><div class="num" data-count="78">0</div><div class="lbl" data-i18n="stat.cards"></div></div>
         <div class="stat"><div class="num" data-count="22">0</div><div class="lbl" data-i18n="stat.energies"></div></div>
-        <div class="stat"><div class="num" data-count="5" data-suffix="+">0</div><div class="lbl" data-i18n="stat.spreads"></div></div>
+        <div class="stat"><div class="num" data-count="8">0</div><div class="lbl" data-i18n="stat.spreads"></div></div>
         <div class="stat"><div class="num" data-count="2">0</div><div class="lbl" data-i18n="stat.langs"></div></div>
       </div>
     </section>
@@ -444,12 +445,12 @@
     <section class="reveal" id="features">
       <h2 data-i18n="features.title"></h2>
       <div class="features-grid">
-        <div class="feature-card tilt"><div class="feature-icon">🔮</div><h3 data-i18n="feat.daily.t"></h3><p data-i18n="feat.daily.d"></p></div>
-        <div class="feature-card tilt"><div class="feature-icon">🃏</div><h3 data-i18n="feat.spreads.t"></h3><p data-i18n="feat.spreads.d"></p></div>
-        <div class="feature-card tilt"><div class="feature-icon">💫</div><h3 data-i18n="feat.bond.t"></h3><p data-i18n="feat.bond.d"></p></div>
-        <div class="feature-card tilt"><div class="feature-icon">🔢</div><h3 data-i18n="feat.matrix.t"></h3><p data-i18n="feat.matrix.d"></p></div>
-        <div class="feature-card tilt"><div class="feature-icon">💬</div><h3 data-i18n="feat.chat.t"></h3><p data-i18n="feat.chat.d"></p></div>
-        <div class="feature-card tilt"><div class="feature-icon">📱</div><h3 data-i18n="feat.widget.t"></h3><p data-i18n="feat.widget.d"></p></div>
+        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24Q24 4 45 24Q24 44 3 24Z"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></div><h3 data-i18n="feat.daily.t"></h3><p data-i18n="feat.daily.d"></p></div>
+        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M31 6A19 19 0 1 0 42 32A15 15 0 0 1 31 6Z"/></svg></div><h3 data-i18n="feat.sky.t"></h3><p data-i18n="feat.sky.d"></p></div>
+        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="24" r="13"/><circle cx="30" cy="24" r="13"/></svg></div><h3 data-i18n="feat.people.t"></h3><p data-i18n="feat.people.d"></p></div>
+        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="5" width="24" height="38" rx="4"/><path d="M24 15L27 24L24 33L21 24Z"/></svg></div><h3 data-i18n="feat.ask.t"></h3><p data-i18n="feat.ask.d"></p></div>
+        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L44 24L24 44L4 24Z"/><path d="M10 10H38V38H10Z"/><circle cx="24" cy="24" r="4"/></svg></div><h3 data-i18n="feat.spreads.t"></h3><p data-i18n="feat.spreads.d"></p></div>
+        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M19 14H29M19 21H29M19 28H25"/></svg></div><h3 data-i18n="feat.journal.t"></h3><p data-i18n="feat.journal.d"></p></div>
       </div>
     </section>
 
@@ -483,7 +484,7 @@
           <div class="price-alt" data-i18n="price.year.alt"></div>
           <ul>
             <li data-i18n="price.year.1"></li><li data-i18n="price.year.2"></li>
-            <li data-i18n="price.year.3"></li><li data-i18n="price.year.4"></li>
+            <li data-i18n="price.year.3"></li>
           </ul>
         </div>
         <div class="pricing-card">
@@ -492,7 +493,7 @@
           <div class="price-alt" data-i18n="price.month.alt"></div>
           <ul>
             <li data-i18n="price.month.1"></li><li data-i18n="price.month.2"></li>
-            <li data-i18n="price.month.3"></li><li data-i18n="price.month.4"></li>
+            <li data-i18n="price.month.3"></li>
           </ul>
         </div>
       </div>
@@ -500,14 +501,14 @@
       <div class="sub-terms" data-i18n-html="price.terms"></div>
     </section>
 
-    <!-- TESTIMONIALS -->
-    <section class="reveal" id="reviews">
-      <h2 data-i18n="tst.title"></h2>
+    <!-- LINES FROM THE DECK (word for word from the deck files of the app) -->
+    <section class="reveal" id="lines">
+      <h2 data-i18n="lines.title"></h2>
       <div class="tst-viewport">
         <div class="tst-track" id="tstTrack">
-          <div class="tst"><div class="stars-row">★★★★★</div><p data-i18n="tst.1.text"></p><div class="who" data-i18n="tst.1.who"></div></div>
-          <div class="tst"><div class="stars-row">★★★★★</div><p data-i18n="tst.2.text"></p><div class="who" data-i18n="tst.2.who"></div></div>
-          <div class="tst"><div class="stars-row">★★★★★</div><p data-i18n="tst.3.text"></p><div class="who" data-i18n="tst.3.who"></div></div>
+          <div class="tst"><p data-i18n="lines.1.text"></p><div class="who" data-i18n="lines.1.who"></div></div>
+          <div class="tst"><p data-i18n="lines.2.text"></p><div class="who" data-i18n="lines.2.who"></div></div>
+          <div class="tst"><p data-i18n="lines.3.text"></p><div class="who" data-i18n="lines.3.who"></div></div>
         </div>
       </div>
       <div class="tst-dots" id="tstDots">
@@ -573,7 +574,7 @@
     </section>
 
     <footer class="reveal">
-      <div class="social-links"><a href="mailto:support@thirdeyewhisper.email" title="Email">✉️</a></div>
+      <div class="social-links"><a href="mailto:support@thirdeyewhisper.com" title="Email"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M6 13L24 27L42 13"/></svg></a></div>
       <div class="footer-nav">
         <a href="/legal/" data-i18n="footer.privacy"></a> ·
         <a href="/legal/#terms" data-i18n="footer.terms"></a> ·
@@ -584,7 +585,7 @@
       <div class="footer-payments">
         <a href="https://freekassa.net" rel="noopener" target="_blank" title="FreeKassa">
           <img src="https://cdn.freekassa.net/images/logos/banners/f/big-dark-1.png"
-               alt="FreeKassa — приём платежей" loading="lazy" />
+               alt="FreeKassa: приём платежей" loading="lazy" />
         </a>
       </div>
       <div class="footer-legal">
@@ -597,270 +598,290 @@
   <button type="button" class="to-top" id="toTop" aria-label="Up">↑</button>
 
   <script>
-  /* ---------- Tarot cards used by the draw demo (emoji match the app) ---------- */
+  /* ---------- Cards of the draw demo: names and lines are taken word for word from the deck of the app ---------- */
   const CARDS = [
-    { e: '🃏', ru: ['Шут', 'Начало пути, свобода и готовность шагнуть в неизвестное.'],            en: ['The Fool', 'A beginning, freedom, and the willingness to step into the unknown.'] },
-    { e: '🪄', ru: ['Маг', 'У вас есть все инструменты — дело за намерением и действием.'],         en: ['The Magician', 'You have every tool you need — what remains is intent and action.'] },
-    { e: '🌙', ru: ['Жрица', 'Ответ уже внутри. Слушайте интуицию, а не чужие голоса.'],           en: ['The High Priestess', 'The answer is already within. Listen to intuition, not other voices.'] },
-    { e: '👑', ru: ['Императрица', 'Время роста и заботы — о деле, о близких, о себе.'],           en: ['The Empress', 'A time of growth and care — for your work, your people, yourself.'] },
-    { e: '💕', ru: ['Влюблённые', 'Выбор, который стоит сделать сердцем, а не по расчёту.'],       en: ['The Lovers', 'A choice worth making with the heart rather than by calculation.'] },
-    { e: '🦁', ru: ['Сила', 'Мягкость побеждает там, где давление только всё портит.'],            en: ['Strength', 'Gentleness wins where force would only make things worse.'] },
-    { e: '🕯', ru: ['Отшельник', 'Пауза и тишина сейчас дадут больше, чем новая суета.'],               en: ['The Hermit', 'Pause and quiet will give you more right now than more motion.'] },
-    { e: '🎡', ru: ['Колесо Фортуны', 'Полоса меняется. То, что застыло, снова придёт в движение.'],en: ['Wheel of Fortune', 'The tide is turning. What felt stuck starts moving again.'] },
-    { e: '⭐', ru: ['Звезда', 'Надежда возвращается. Худшее уже позади — держите курс.'],           en: ['The Star', 'Hope returns. The worst is behind you — hold your course.'] },
-    { e: '☀️', ru: ['Солнце', 'Ясность и радость. Хороший день, чтобы быть на виду.'],             en: ['The Sun', 'Clarity and joy. A good day to be seen.'] },
-    { e: '🌍', ru: ['Мир', 'Цикл завершается. Признайте результат — и открывайте следующий.'],      en: ['The World', 'A cycle completes. Acknowledge it, then open the next one.'] },
-    { e: '🦋', ru: ['Смерть', 'Не конец, а превращение. Отпустите то, что уже не ваше.'],           en: ['Death', 'Not an ending but a transformation. Let go of what is no longer yours.'] }
+    { n: '0', ru: ['Шут', 'Первый шаг туда, где у тебя ещё нет ни опыта, ни гарантий.'], en: ['The Fool', 'Taking a first step where you have neither experience nor guarantees.'] },
+    { n: 'I', ru: ['Маг', 'Всё нужное уже под рукой, и осталось только начать.'], en: ['The Magician', 'Having every tool at hand already and only needing to begin.'] },
+    { n: 'II', ru: ['Верховная Жрица', 'Знание, которое приходит в тишине, раньше доводов и слов.'], en: ['The High Priestess', 'Knowing that arrives in quiet, before any arguments or words.'] },
+    { n: 'III', ru: ['Императрица', 'Щедрость, от которой растёт всё: дела, люди и ты вместе с ними.'], en: ['The Empress', 'Nurturing that makes things grow: projects, people, and you with them.'] },
+    { n: 'VI', ru: ['Влюблённые', 'Выбор сердцем, после которого уже не выйдет стоять в стороне.'], en: ['The Lovers', 'A choice of the heart that leaves no room for sitting on the fence.'] },
+    { n: 'VIII', ru: ['Сила', 'Спокойная смелость: справляться с собой лаской, а не напором.'], en: ['Strength', 'Quiet courage: handling yourself with patience, not pressure.'] },
+    { n: 'IX', ru: ['Отшельник', 'Добровольное одиночество, в котором ответ ищут внутри, а не у других.'], en: ['The Hermit', 'Chosen time alone, when answers are sought inside, not from others.'] },
+    { n: 'X', ru: ['Колесо Фортуны', 'Перемены, которые приходят не по расписанию и не спрашивают тебя.'], en: ['Wheel of Fortune', 'Change that keeps its own schedule and does not ask your consent.'] },
+    { n: 'XVII', ru: ['Звезда', 'Тихое восстановление после трудной полосы: снова чего-то хочется.'], en: ['The Star', 'Quiet recovery after a hard stretch: you want things again.'] },
+    { n: 'XIX', ru: ['Солнце', 'Простая радость, которой не нужно ни повода, ни оправдания.'], en: ['The Sun', 'Plain joy that needs neither an occasion nor an excuse.'] },
+    { n: 'XXI', ru: ['Мир', 'Завершённый круг: дело доведено, и можно признать, что получилось.'], en: ['The World', 'A circle completed: the thing is done and you may admit it worked.'] },
+    { n: 'XIII', ru: ['Смерть', 'Честный конец главы, без которого следующая не начнётся.'], en: ['Death', 'An honest end to a chapter, so the next one has room to begin.'] }
   ];
 
   const I18N = {
     ru: {
-      'splash.loading': 'Загрузка мудрости...',
-      'nav.try': 'Вытянуть карту', 'nav.features': 'Возможности', 'nav.how': 'Как это работает',
-      'nav.pricing': 'Тарифы', 'nav.reviews': 'Отзывы', 'nav.faq': 'Вопросы',
+      'splash.loading': 'Открываем колоду',
+      'nav.try': 'Вытянуть карту',
+      'nav.features': 'Возможности',
+      'nav.how': 'Как это работает',
+      'nav.pricing': 'Тарифы',
+      'nav.lines': 'Из колоды',
+      'nav.faq': 'Вопросы',
 
-      'header.tagline': 'Шёпот Третьего Глаза — ваш проводник в мир интуиции',
-      'hero.text': 'Карта дня, расклады таро, матрица судьбы и анализ совместимости. Персональные интерпретации, которые помогают взглянуть на ситуацию под новым углом.',
+      'header.tagline': 'Шёпот Третьего Глаза: карта и небо на каждый день',
+      'hero.text': 'Лента, которую листаешь по одной странице: карта дня, небо, твои люди и вопрос картам. Аккаунт для неё не нужен.',
       'hero.soon': 'Приложение готовится к публикации в Google Play и App Store',
 
-      'demo.title': 'Вытяните карту',
-      'demo.lead': 'Задумайтесь о том, что вас сейчас занимает, и выберите одну из трёх карт.',
-      'demo.hint': 'Нажмите на любую карту',
+      'demo.title': 'Вытяни карту',
+      'demo.lead': 'Подумай о том, что сейчас занимает тебя больше всего, и выбери одну из трёх карт.',
+      'demo.hint': 'Нажми на любую карту',
       'demo.again': 'Вытянуть ещё раз',
-      'demo.result': 'В приложении толкование учитывает ваш вопрос, профиль и выбранный стиль ответа.',
+      'demo.result': 'Это строка из колоды приложения. Там карту дня нужно удержать, чтобы она открылась.',
 
-      'stat.cards': 'карт в колоде', 'stat.energies': 'энергии матрицы',
-      'stat.spreads': 'раскладов таро', 'stat.langs': 'языка интерфейса',
+      'stat.cards': 'карт в колоде',
+      'stat.energies': 'энергии матрицы',
+      'stat.spreads': 'раскладов таро',
+      'stat.langs': 'языка интерфейса',
 
       'features.title': 'Возможности',
       'feat.daily.t': 'Карта дня',
-      'feat.daily.d': 'Каждый день — одна карта с толкованием, собранным под ваш профиль и настроение.',
-      'feat.spreads.t': 'Расклады таро',
-      'feat.spreads.d': 'От простых раскладов до Кельтского креста. Каждая позиция разбирается отдельно.',
-      'feat.bond.t': 'Совместимость',
-      'feat.bond.d': 'Разбор отношений с партнёром, другом или коллегой: сильные стороны и точки напряжения.',
-      'feat.matrix.t': 'Матрица судьбы',
-      'feat.matrix.d': '22 энергии личности по дате рождения: таланты, кармические задачи, ресурсы.',
-      'feat.chat.t': 'Чат с гадалкой',
-      'feat.chat.d': 'Задайте вопрос своими словами и получите развёрнутый ответ с опорой на карты.',
-      'feat.widget.t': 'Виджет',
-      'feat.widget.d': 'Карта дня прямо на главном экране — на iOS и Android.',
+      'feat.daily.d': 'Удержи карту, чтобы открыть её. Выбери, что взять с собой, и запечатай день. Вечером можно отметить, попала ли она.',
+      'feat.sky.t': 'Небо дня',
+      'feat.sky.d': 'Где сегодня Луна и планеты и как они встречаются с твоим небом. Нужна только дата рождения, всё считает телефон.',
+      'feat.people.t': 'Твои люди',
+      'feat.people.d': 'Добавь близкого человека и посмотри, какой у вас сегодня день и что есть между вами.',
+      'feat.ask.t': 'Вопрос картам',
+      'feat.ask.d': 'Напиши вопрос своими словами и открой три карты: суть, помеха и шаг. Позже к вопросу можно вернуться и отметить, что изменилось.',
+      'feat.spreads.t': 'Расклады и матрица',
+      'feat.spreads.d': 'Восемь раскладов, от карты дня до Кельтского креста, и матрица по дате рождения. Для них нужен аккаунт.',
+      'feat.journal.t': 'Дневник и виджет',
+      'feat.journal.d': 'Дни, вопросы и сохранённые шёпоты собираются в дневник. Карту дня показывает виджет на главном экране.',
 
       'how.title': 'Как это работает',
-      'how.1.t': 'Заполните профиль',
-      'how.1.d': 'Имя, дата рождения и то, что сейчас важно. Чем точнее — тем персональнее толкования.',
-      'how.2.t': 'Задайте намерение',
-      'how.2.d': 'Сформулируйте вопрос или просто откройтесь для послания дня.',
-      'how.3.t': 'Получите толкование',
-      'how.3.d': 'Интерпретация собирается с учётом вашего вопроса, профиля и выбранного стиля ответа.',
-      'how.4.t': 'Размышляйте',
-      'how.4.d': 'Возвращайтесь к истории раскладов и замечайте повторяющиеся мотивы.',
+      'how.1.t': 'Открой карту дня',
+      'how.1.d': 'Удержи карту, прочитай её суть и шаг на сегодня, запечатай день.',
+      'how.2.t': 'Листай дальше',
+      'how.2.d': 'За картой идут небо, твои люди, вопрос картам, шёпоты и короткие уроки о картах.',
+      'how.3.t': 'Сохрани своё',
+      'how.3.d': 'Строку, которая попала в точку, можно сохранить или отправить другу.',
+      'how.4.t': 'Вернись вечером',
+      'how.4.d': 'Отметь, попала ли карта. Ответ останется в дневнике, его видишь только ты.',
 
       'price.title': 'Тарифы',
-      'price.lead': 'Базовые функции бесплатны навсегда. Premium снимает ограничения.',
-      'price.badge': 'Выгоднее всего',
-      'price.free.t': 'Бесплатно', 'price.free.amount': '0 ₽', 'price.free.alt': 'навсегда',
-      'price.free.1': 'Карта дня каждый день',
-      'price.free.2': '3 вопроса в чате в сутки',
-      'price.free.3': '1 проверка совместимости в сутки',
-      'price.free.4': 'Базовые расклады таро и виджет',
-      'price.year.t': 'Premium — год', 'price.year.amount': '14 000 ₽ <span>/ год</span>', 'price.year.alt': '≈ 1 167 ₽ в месяц',
-      'price.year.1': 'Всё из Premium на месяц',
-      'price.year.2': 'Выгода около 22% против помесячной оплаты',
-      'price.year.3': 'Ранний доступ к новым функциям',
-      'price.year.4': 'Приоритетная поддержка',
-      'price.month.t': 'Premium — месяц', 'price.month.amount': '1 500 ₽ <span>/ месяц</span>', 'price.month.alt': 'или 99 ₽ в неделю',
-      'price.month.1': 'Безлимитные вопросы в чате',
-      'price.month.2': 'Все расклады, включая Кельтский крест',
-      'price.month.3': 'Гадания для близких и безлимит совместимости',
-      'price.month.4': 'Без рекламы',
-      'price.abroad': 'Вы не в России? <a href="/premium.html">Купите Premium зарубежной картой</a> — Visa, Mastercard, PayPal, Apple Pay или Google Pay.',
-      'price.terms': '<strong>Условия подписки.</strong> Подписка оформляется на выбранный период и продлевается автоматически, пока вы её не отмените. Оплата списывается в момент подтверждения покупки, продление — в течение 24 часов до конца текущего периода. Отменить можно в любой момент в настройках App Store или Google Play, либо у платёжного сервиса, через который вы платили — доступ сохранится до конца оплаченного периода. Цены указаны в рублях для России; в других странах итоговая сумма зависит от местных налогов и курса валют.',
+      'price.lead': 'Лента бесплатна и одинакова для всех. Premium открывает все расклады и всю матрицу.',
+      'price.badge': 'Выгода 22%',
+      'price.free.t': 'Бесплатно',
+      'price.free.amount': '0 ₽',
+      'price.free.alt': 'без подписки',
+      'price.free.1': 'Вся лента: карта дня, небо, люди, вопросы',
+      'price.free.2': 'Дневник и виджет',
+      'price.free.3': 'Три расклада таро',
+      'price.free.4': 'Матрица: семь толкований из тринадцати',
+      'price.year.t': 'Premium на год',
+      'price.year.amount': '14 000 ₽ <span>/ год</span>',
+      'price.year.alt': '≈ 1 167 ₽ в месяц',
+      'price.year.1': 'Всё, что в Premium на месяц',
+      'price.year.2': 'Примерно на 22% дешевле помесячной оплаты',
+      'price.year.3': 'Один платёж за весь год',
+      'price.month.t': 'Premium на месяц',
+      'price.month.amount': '1 500 ₽ <span>/ месяц</span>',
+      'price.month.alt': 'на Android есть и неделя за 99 ₽',
+      'price.month.1': 'Все восемь раскладов таро, среди них Кельтский крест, «Отношения» и «Выбор между путями»',
+      'price.month.2': 'Все тринадцать толкований матрицы',
+      'price.month.3': 'Всё, что есть бесплатно',
+      'price.abroad': 'Ты не в России? <a href="/premium.html">Купи Premium зарубежной картой</a>: Visa, Mastercard, PayPal, Apple Pay или Google Pay.',
+      'price.terms': '<strong>Условия.</strong> Подписка App Store или Google Play продлевается сама, пока ты её не отменишь. Отменить её можно в любой момент в настройках магазина, доступ остаётся до конца оплаченного срока. Оплата в приложении через FreeKassa, Telegram Wallet или USDT даёт Premium на выбранный срок и сама не повторяется. Подписка, купленная на сайте через Paddle, тоже продлевается сама. Отменить её можно по ссылке из письма Paddle. Цены в рублях указаны для России, в других странах сумма зависит от налогов и курса.',
 
-      'tst.title': 'Отзывы',
-      'tst.1.text': 'Это приложение стало моим утренним ритуалом. Карты всегда попадают точно в цель, а толкования помогают взглянуть на ситуацию под новым углом.',
-      'tst.1.who': '— Анна, Москва',
-      'tst.2.text': 'Красивый дизайн и глубокие интерпретации. Чувствую, что приложение действительно «видит» меня и понимает мои запросы.',
-      'tst.2.who': '— Михаил, Санкт-Петербург',
-      'tst.3.text': 'Виджет на экране — это гениально! Каждый раз, разблокируя телефон, вижу напоминание о том, на чём стоит сосредоточиться сегодня.',
-      'tst.3.who': '— Елена, Казань',
+      'lines.title': 'Из колоды',
+      'lines.1.text': 'Мягкость не уступка. Спокойный голос слышат там, где от крика давно закрылись.',
+      'lines.1.who': 'Сила, шёпот о любви',
+      'lines.2.text': 'Идее нужно время вызреть, как тесту подойти. Накрой и не трогай до завтра.',
+      'lines.2.who': 'Императрица, шёпот о деле',
+      'lines.3.text': 'Тебе хорошо, и первым делом ты ищешь, что с этим не так. Ничего. Бывает просто хорошо.',
+      'lines.3.who': 'Солнце, шёпот о тебе',
 
       'faq.title': 'Частые вопросы',
       'faq.1.q': 'Приложение бесплатное?',
-      'faq.1.a': 'Да, базовые функции бесплатны навсегда: карта дня, несколько вопросов в чате ежедневно, базовые расклады и виджет. Premium снимает лимиты и открывает все расклады.',
-      'faq.2.q': 'Как создаются толкования?',
-      'faq.2.a': 'Мы используем языковые модели, которым передаём вашу карту, вопрос и данные профиля — так толкование получается связным и персональным, а не шаблонным.',
+      'faq.1.a': 'Лента, дневник и виджет бесплатны. С аккаунтом бесплатно работают три расклада и матрица, в ней открыты семь толкований из тринадцати. Premium открывает ещё пять раскладов и остальные шесть толкований матрицы.',
+      'faq.2.q': 'Откуда берутся толкования?',
+      'faq.2.a': 'Тексты ленты написаны заранее для всех 78 карт. Телефон выбирает их по карте, небу и твоему вопросу. Толкования раскладов и матрицы пишет языковая модель OpenAI, в них бывают ошибки. Карты помогают подумать, но не заменяют совет врача, юриста или психолога.',
       'faq.3.q': 'Что происходит с моими данными?',
-      'faq.3.a': 'Мы не продаём ваши данные и не передаём их рекламным сетям. Но для генерации толкований ваши вопросы и профиль отправляются в OpenAI, а аналитика и уведомления работают через сервисы Google и Apple. Полный список — в политике конфиденциальности.',
+      'faq.3.a': 'Вопросы, люди и данные рождения, которые ты вводишь в ленте, остаются на телефоне. Профиль аккаунта с датой рождения и расклады хранятся на нашем сервере. Вопрос расклада и дата рождения для матрицы передаются в OpenAI. На Android работают статистика и отчёты о сбоях Google Firebase. Полный список есть в политике конфиденциальности.',
       'faq.4.q': 'Как удалить аккаунт?',
-      'faq.4.a': 'Настройки → Удалить аккаунт. Удаление необратимо и стирает профиль, историю чата, все расклады и токены устройств. Если доступа к приложению нет — напишите нам на почту.',
+      'faq.4.a': 'Открой «Настройки» и выбери «Удалить аккаунт». С сервера сразу стираются аккаунт, профиль, расклады и записи об оплате. Лента остаётся на телефоне, её стирает удаление приложения.',
       'faq.5.q': 'Как отменить подписку?',
-      'faq.5.a': 'В настройках App Store или Google Play, либо у платёжного сервиса, через который вы платили. Удаление аккаунта подписку не отменяет — это отдельное действие.',
-      'faq.6.q': 'Есть ли возрастные ограничения?',
-      'faq.6.a': 'Приложение предназначено для пользователей от 13 лет.',
+      'faq.5.a': 'Подписку App Store или Google Play отменяют в настройках магазина, подписку с сайта по ссылке из письма Paddle. Оплата через FreeKassa, Telegram Wallet или USDT сама не продлевается. Удаление аккаунта подписку не отменяет.',
+      'faq.6.q': 'Со скольких лет можно пользоваться?',
+      'faq.6.a': 'С 13 лет.',
 
-      'cta.title': 'Начните свой путь',
-      'cta.text': 'Скачайте приложение и получите первое толкование бесплатно.',
+      'cta.title': 'Открой свою карту дня',
+      'cta.text': 'Лента открывается сразу, без регистрации.',
 
       'del.title': 'Удаление аккаунта и данных',
-      'del.lead': 'Удалить аккаунт можно самостоятельно, прямо в приложении:',
-      'del.1': 'Откройте «Настройки» в приложении',
-      'del.2': 'Выберите «Удалить аккаунт»',
-      'del.3': 'Подтвердите удаление',
-      'del.alt': 'Если у вас нет доступа к приложению — напишите на <a href="mailto:support@thirdeyewhisper.email">support@thirdeyewhisper.email</a> с адреса, на который зарегистрирован аккаунт. Мы удалим данные в течение 30 дней.',
-      'del.note': '<strong>Что удаляется:</strong> профиль, история чата, все расклады и карты дня, токены устройств, записи о подписках. <strong>Что сохраняется:</strong> обезличенные записи о платежах — до 5 лет, как того требует налоговое законодательство. Обратите внимание: удаление аккаунта не отменяет активную подписку, её нужно отменить отдельно.',
+      'del.lead': 'Удалить аккаунт можно прямо в приложении:',
+      'del.1': 'Нажми на глаз вверху ленты и открой «Настройки»',
+      'del.2': 'Выбери «Удалить аккаунт»',
+      'del.3': 'Подтверди удаление',
+      'del.alt': 'Если приложения нет под рукой, напиши на <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a> с адреса, на который записан аккаунт. Мы удалим данные в течение 30 дней.',
+      'del.note': '<strong>Что стирается на сервере:</strong> аккаунт с адресом почты, запросы ссылки для входа, профиль, расклады, записи о Premium и платежах, push-токены. <strong>Что остаётся:</strong> лента и дневник на телефоне, их стирает удаление приложения. Полный список есть в <a href="/legal/#delete">политике конфиденциальности</a>. Подписку нужно отменить отдельно.',
 
       'info.title': 'Информация',
       'info.service.t': 'Описание услуги',
-      'info.service.d': 'Third Eye Whisper — мобильное приложение для iOS и Android: карты таро, расклады, матрица судьбы и совместимость с персональными интерпретациями.',
-      'info.service.1': '• Бесплатно: карта дня, базовые расклады, лимитированный чат',
-      'info.service.2': '• Premium 1 500 ₽/мес: безлимит чата, все расклады',
-      'info.service.3': '• Premium 14 000 ₽/год: то же, выгоднее примерно на 22%',
+      'info.service.d': 'Third Eye Whisper, мобильное приложение для iOS и Android: лента с картами таро и небом, расклады и матрица по дате рождения.',
+      'info.service.1': '• Бесплатно: лента, дневник, виджет, три расклада, матрица',
+      'info.service.2': '• Premium 1 500 ₽ за месяц: все восемь раскладов и вся матрица',
+      'info.service.3': '• Premium 14 000 ₽ за год: то же, дешевле примерно на 22%',
       'info.pay.t': 'Оплата и доступ',
-      'info.pay.1': '• Оплата через App Store, Google Play или банковской картой',
-      'info.pay.2': '• Доступ открывается сразу после подтверждения оплаты',
-      'info.pay.3': '• Подписка продлевается автоматически',
-      'info.pay.4': '• Товар цифровой, доставка не требуется',
+      'info.pay.1': '• iPhone: App Store. Android: FreeKassa, Telegram Wallet или USDT, в английской версии Google Play. На сайте: Paddle',
+      'info.pay.2': '• Доступ открывается после подтверждения оплаты',
+      'info.pay.3': '• Подписка магазина и подписка, купленная на сайте, продлеваются сами, оплата через FreeKassa, Telegram Wallet или USDT нет',
+      'info.pay.4': '• Товар цифровой, доставка не нужна',
       'info.refund.t': 'Возврат и отмена',
-      'info.refund.1': '• Отмена — в любой момент в настройках магазина или у платёжного сервиса',
-      'info.refund.2': '• Доступ сохраняется до конца оплаченного периода',
-      'info.refund.3': '• Возврат средств — по правилам App Store, Google Play или платёжного сервиса',
+      'info.refund.1': '• Подписку можно отменить в любой момент: в настройках магазина или по ссылке из письма Paddle',
+      'info.refund.2': '• Доступ остаётся до конца оплаченного срока',
+      'info.refund.3': '• Возврат денег: по правилам App Store, Google Play или платёжного сервиса',
       'info.contact.t': 'Контакты и реквизиты',
-      'info.contact.1': '• Email: <a href="mailto:support@thirdeyewhisper.email">support@thirdeyewhisper.email</a>',
-      'info.contact.2': '• Политика конфиденциальности: <a href="/legal/">thirdeyewhisper.site/legal</a>',
-      'info.contact.3': '• Условия использования: <a href="/legal/#terms">thirdeyewhisper.site/legal#terms</a>',
+      'info.contact.1': '• Почта: <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a>',
+      'info.contact.2': '• Политика конфиденциальности: <a href="/legal/">thirdeyewhisper.com/legal</a>',
+      'info.contact.3': '• Условия использования: <a href="/legal/#terms">thirdeyewhisper.com/legal#terms</a>',
       'info.contact.req': '<strong>Самозанятый:</strong><br>Бабаян Михаил Гарикович<br>ИНН: 616117760374',
 
       'footer.privacy': 'Политика конфиденциальности',
       'footer.terms': 'Условия использования',
       'footer.delete': 'Удаление аккаунта',
       'footer.rights': '© 2026 Third Eye Whisper. Все права защищены.',
-      'footer.disclaimer': 'Развлекательный сервис · 13+',
+      'footer.disclaimer': 'Для размышления и развлечения · 13+',
       'footer.req': 'Самозанятый: Бабаян Михаил Гарикович · ИНН: 616117760374'
     },
 
     en: {
-      'splash.loading': 'Loading wisdom...',
-      'nav.try': 'Draw a card', 'nav.features': 'Features', 'nav.how': 'How it works',
-      'nav.pricing': 'Pricing', 'nav.reviews': 'Reviews', 'nav.faq': 'FAQ',
+      'splash.loading': 'Opening the deck',
+      'nav.try': 'Draw a card',
+      'nav.features': 'Features',
+      'nav.how': 'How it works',
+      'nav.pricing': 'Pricing',
+      'nav.lines': 'From the deck',
+      'nav.faq': 'FAQ',
 
-      'header.tagline': 'Your guide to intuition',
-      'hero.text': 'A daily card, tarot spreads, a destiny matrix and compatibility readings. Personal interpretations that help you see a situation from a new angle.',
-      'hero.soon': 'Coming soon to Google Play and the App Store',
+      'header.tagline': 'A card and a sky for every day',
+      'hero.text': 'A feed you turn one page at a time: the card of the day, the sky, your people and a question for the cards. It needs no account.',
+      'hero.soon': 'The app is being prepared for Google Play and the App Store',
 
       'demo.title': 'Draw a card',
-      'demo.lead': 'Think about what is on your mind right now, then pick one of the three cards.',
+      'demo.lead': 'Think about what is on your mind most right now, then pick one of the three cards.',
       'demo.hint': 'Tap any card',
       'demo.again': 'Draw again',
-      'demo.result': 'In the app, the interpretation also accounts for your question, your profile and your chosen response style.',
+      'demo.result': 'This line is from the deck of the app. There you hold the card of the day to open it.',
 
-      'stat.cards': 'cards in the deck', 'stat.energies': 'matrix energies',
-      'stat.spreads': 'tarot spreads', 'stat.langs': 'interface languages',
+      'stat.cards': 'cards in the deck',
+      'stat.energies': 'matrix energies',
+      'stat.spreads': 'tarot spreads',
+      'stat.langs': 'interface languages',
 
       'features.title': 'Features',
       'feat.daily.t': 'Card of the day',
-      'feat.daily.d': 'One card each day, interpreted around your profile and how you feel right now.',
-      'feat.spreads.t': 'Tarot spreads',
-      'feat.spreads.d': 'From simple layouts to the Celtic Cross, with every position read separately.',
-      'feat.bond.t': 'Compatibility',
-      'feat.bond.d': 'Read a relationship with a partner, friend or colleague: strengths and points of tension.',
-      'feat.matrix.t': 'Destiny matrix',
-      'feat.matrix.d': '22 energies of your personality from your birth date: talents, karmic tasks, resources.',
-      'feat.chat.t': 'Chat with the oracle',
-      'feat.chat.d': 'Ask in your own words and get a considered answer grounded in the cards.',
-      'feat.widget.t': 'Home screen widget',
-      'feat.widget.d': 'Your card of the day right on the home screen, on both iOS and Android.',
+      'feat.daily.d': 'Hold the card to open it. Choose what to carry with you and seal the day. In the evening you can mark whether it fit.',
+      'feat.sky.t': 'The sky today',
+      'feat.sky.d': 'Where the Moon and planets are today and how they meet your own sky. Only a birth date is needed, and the phone works it all out.',
+      'feat.people.t': 'Your people',
+      'feat.people.d': 'Add someone close and see what kind of day the two of you have and what is between you.',
+      'feat.ask.t': 'A question for the cards',
+      'feat.ask.d': 'Write a question in your own words and open three cards: the heart of it, what stands in the way and the step. Later you can come back and mark what changed.',
+      'feat.spreads.t': 'Spreads and the matrix',
+      'feat.spreads.d': 'Eight spreads, from the card of the day to the Celtic Cross, and a matrix based on the birth date. These need an account.',
+      'feat.journal.t': 'Journal and widget',
+      'feat.journal.d': 'Days, questions and kept whispers gather in the journal. A home screen widget shows the card of the day.',
 
       'how.title': 'How it works',
-      'how.1.t': 'Fill in your profile',
-      'how.1.d': 'Name, date of birth and what matters to you now. The more precise, the more personal the reading.',
-      'how.2.t': 'Set an intention',
-      'how.2.d': 'Ask a question, or simply open yourself to the message of the day.',
-      'how.3.t': 'Read the interpretation',
-      'how.3.d': 'The reading is built around your question, your profile and the response style you chose.',
-      'how.4.t': 'Reflect',
-      'how.4.d': 'Come back to your reading history and notice the motifs that keep returning.',
+      'how.1.t': 'Open the card of the day',
+      'how.1.d': 'Hold the card, read its essence and the step for today, then seal the day.',
+      'how.2.t': 'Keep turning',
+      'how.2.d': 'After the card come the sky, your people, a question for the cards, whispers and short lessons about the cards.',
+      'how.3.t': 'Keep what is yours',
+      'how.3.d': 'A line that is spot on can be kept or sent to a friend.',
+      'how.4.t': 'Come back in the evening',
+      'how.4.d': 'Mark whether the card fit. The answer stays in the journal, and only you can see it.',
 
       'price.title': 'Pricing',
-      'price.lead': 'The core features are free forever. Premium removes the limits.',
-      'price.badge': 'Best value',
-      'price.free.t': 'Free', 'price.free.amount': '$0', 'price.free.alt': 'forever',
-      'price.free.1': 'A card every day',
-      'price.free.2': '3 chat questions per day',
-      'price.free.3': '1 compatibility check per day',
-      'price.free.4': 'Basic tarot spreads and the widget',
-      'price.year.t': 'Premium — yearly', 'price.year.amount': '$139.99 <span>/ year</span>', 'price.year.alt': '≈ $11.67 per month',
+      'price.lead': 'The feed is free and the same for everyone. Premium opens all the spreads and the whole matrix.',
+      'price.badge': 'Save 22%',
+      'price.free.t': 'Free',
+      'price.free.amount': '$0',
+      'price.free.alt': 'no subscription',
+      'price.free.1': 'The whole feed: card of the day, sky, people, questions',
+      'price.free.2': 'Journal and widget',
+      'price.free.3': 'Three tarot spreads',
+      'price.free.4': 'The matrix: seven readings out of thirteen',
+      'price.year.t': 'Premium for a year',
+      'price.year.amount': '$139.99 <span>/ year</span>',
+      'price.year.alt': '≈ $11.67 per month',
       'price.year.1': 'Everything in monthly Premium',
       'price.year.2': 'Around 22% cheaper than paying monthly',
-      'price.year.3': 'Early access to new features',
-      'price.year.4': 'Priority support',
-      'price.month.t': 'Premium — monthly', 'price.month.amount': '$14.99 <span>/ month</span>', 'price.month.alt': 'or $0.99 per week',
-      'price.month.1': 'Unlimited chat questions',
-      'price.month.2': 'Every spread, including the Celtic Cross',
-      'price.month.3': 'Readings for loved ones and unlimited compatibility',
-      'price.month.4': 'No ads',
-      'price.abroad': 'Prefer to pay on the web? <a href="/premium.html">Buy Premium with your card</a> - Visa, Mastercard, PayPal, Apple Pay or Google Pay.',
-      'price.terms': '<strong>Subscription terms.</strong> A subscription runs for the period you choose and renews automatically until you cancel. Payment is taken when you confirm the purchase; renewal is charged within 24 hours before the current period ends. You can cancel any time in your App Store or Google Play settings, or with the payment provider you used — access continues until the end of the paid period. Prices are shown in US dollars; the final amount in your country depends on local taxes and exchange rates.',
+      'price.year.3': 'One payment for the whole year',
+      'price.month.t': 'Premium for a month',
+      'price.month.amount': '$14.99 <span>/ month</span>',
+      'price.month.alt': 'for one month',
+      'price.month.1': 'All eight tarot spreads, among them the Celtic Cross, Relationship and Decision',
+      'price.month.2': 'All thirteen readings of the matrix',
+      'price.month.3': 'Everything that is free',
+      'price.abroad': 'Prefer to pay on the web? <a href="/premium.html">Buy Premium with your card</a>: Visa, Mastercard, PayPal, Apple Pay or Google Pay.',
+      'price.terms': '<strong>Terms.</strong> An App Store or Google Play subscription renews by itself until you cancel it. You can cancel it at any time in the store settings, and access stays until the end of the paid period. A payment in the app through FreeKassa, Telegram Wallet or USDT gives Premium for the chosen period and does not repeat by itself. A subscription bought on the site through Paddle also renews by itself. You can cancel it through the link in the email from Paddle. Prices are in US dollars, and the total in your country depends on taxes and the exchange rate.',
 
-      'tst.title': 'Reviews',
-      'tst.1.text': 'This app has become my morning ritual. The cards always land on target, and the interpretations help me see a situation from a new angle.',
-      'tst.1.who': '— Anna, Moscow',
-      'tst.2.text': 'Beautiful design and thoughtful interpretations. It feels like the app actually "sees" me and understands what I am asking.',
-      'tst.2.who': '— Mikhail, Saint Petersburg',
-      'tst.3.text': 'The home screen widget is brilliant. Every time I unlock my phone I get a reminder of what to focus on today.',
-      'tst.3.who': '— Elena, Kazan',
+      'lines.title': 'From the deck',
+      'lines.1.text': 'Softness is not surrender. A calm voice gets heard where people shut out shouting long ago.',
+      'lines.1.who': 'Strength, a whisper about love',
+      'lines.2.text': 'An idea needs time to rise, like dough. Cover it and leave it alone until tomorrow.',
+      'lines.2.who': 'The Empress, a whisper about work',
+      'lines.3.text': 'Things feel good, and your first move is to look for the catch. There is none. Sometimes it is just good.',
+      'lines.3.who': 'The Sun, a whisper about you',
 
       'faq.title': 'Frequently asked questions',
       'faq.1.q': 'Is the app free?',
-      'faq.1.a': 'Yes — the core features are free forever: a card each day, a few chat questions daily, basic spreads and the widget. Premium removes the limits and unlocks every spread.',
-      'faq.2.q': 'How are the interpretations created?',
-      'faq.2.a': 'We use language models, passing them your card, your question and your profile details, so the reading is coherent and personal rather than a canned description.',
+      'faq.1.a': 'The feed, the journal and the widget are free. With an account, three spreads and the matrix are free too, with seven of its thirteen readings open. Premium opens five more spreads and the other six readings of the matrix.',
+      'faq.2.q': 'Where do the readings come from?',
+      'faq.2.a': 'The texts of the feed are written in advance for all 78 cards. The phone picks them by the card, the sky and your question. Readings of spreads and the matrix are written by an OpenAI language model, and they can contain mistakes. Cards help you think, but they do not replace advice from a doctor, a lawyer or a psychologist.',
       'faq.3.q': 'What happens to my data?',
-      'faq.3.a': 'We don\'t sell your data and we don\'t share it with advertising networks. To generate readings, your questions and profile are sent to OpenAI, and analytics and notifications run through Google and Apple services. The full list is in our privacy policy.',
+      'faq.3.a': 'The questions, people and birth details you enter in the feed stay on the phone. The account profile with the birth date and the spreads are kept on our server. The question of a spread and the birth date for the matrix are passed to OpenAI. On Android, Google Firebase statistics and crash reports are running. The full list is in the privacy policy.',
       'faq.4.q': 'How do I delete my account?',
-      'faq.4.a': 'Settings → Delete account. Deletion is permanent and removes your profile, chat history, all readings and device tokens. If you can\'t access the app, email us.',
+      'faq.4.a': 'Open "Settings" and choose "Delete account". The account, profile, spreads and payment records are erased from the server at once. The feed stays on the phone, and deleting the app erases it.',
       'faq.5.q': 'How do I cancel a subscription?',
-      'faq.5.a': 'In your App Store or Google Play settings, or with the payment provider you used. Deleting your account does not cancel a subscription — that\'s a separate step.',
-      'faq.6.q': 'Is there an age restriction?',
-      'faq.6.a': 'The app is intended for users aged 13 and over.',
+      'faq.5.a': 'An App Store or Google Play subscription is cancelled in the store settings, and a subscription from the site through the link in the email from Paddle. A payment through FreeKassa, Telegram Wallet or USDT does not renew by itself. Deleting the account does not cancel a subscription.',
+      'faq.6.q': 'Is there an age limit?',
+      'faq.6.a': 'The app may be used from the age of 13.',
 
-      'cta.title': 'Begin your path',
-      'cta.text': 'Download the app and get your first reading free.',
+      'cta.title': 'Open your card of the day',
+      'cta.text': 'The feed opens right away, with no registration.',
 
-      'del.title': 'Deleting your account and data',
-      'del.lead': 'You can delete your account yourself, right in the app:',
-      'del.1': 'Open Settings in the app',
+      'del.title': 'Deleting the account and data',
+      'del.lead': 'You can delete the account right in the app:',
+      'del.1': 'Tap the eye at the top of the feed and open "Settings"',
       'del.2': 'Choose "Delete account"',
       'del.3': 'Confirm the deletion',
-      'del.alt': 'If you can\'t access the app, email <a href="mailto:support@thirdeyewhisper.email">support@thirdeyewhisper.email</a> from the address your account uses. We\'ll delete your data within 30 days.',
-      'del.note': '<strong>What gets deleted:</strong> your profile, chat history, all readings and daily cards, device tokens and subscription records. <strong>What is kept:</strong> anonymized payment records for up to 5 years, as tax law requires. Note that deleting your account does not cancel an active subscription — cancel that separately.',
+      'del.alt': 'If you do not have the app at hand, write to <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a> from the address the account is registered to. We will delete the data within 30 days.',
+      'del.note': '<strong>What is erased on the server:</strong> the account with its email address, requests for a sign-in link, the profile, spreads, records of Premium and payments, push tokens. <strong>What is left:</strong> the feed and the journal on the phone, which deleting the app erases. The full list is in the <a href="/legal/#delete">privacy policy</a>. A subscription has to be cancelled separately.',
 
       'info.title': 'Information',
       'info.service.t': 'What the service is',
-      'info.service.d': 'Third Eye Whisper is a mobile app for iOS and Android: tarot cards, spreads, a destiny matrix and compatibility readings with personal interpretations.',
-      'info.service.1': '• Free: a daily card, basic spreads, limited chat',
-      'info.service.2': '• Premium $14.99/month: unlimited chat, every spread',
-      'info.service.3': '• Premium $139.99/year: the same, around 22% cheaper',
+      'info.service.d': 'Third Eye Whisper is a mobile app for iOS and Android: a feed with tarot cards and the sky, spreads and a matrix based on the birth date.',
+      'info.service.1': '• Free: the feed, journal, widget, three spreads, matrix',
+      'info.service.2': '• Premium $14.99 for a month: all eight spreads and the whole matrix',
+      'info.service.3': '• Premium $139.99 for a year: the same, around 22% cheaper',
       'info.pay.t': 'Payment and access',
-      'info.pay.1': '• Pay via the App Store, Google Play or by card',
-      'info.pay.2': '• Access opens immediately once payment is confirmed',
-      'info.pay.3': '• Subscriptions renew automatically',
-      'info.pay.4': '• Digital product — nothing is shipped',
+      'info.pay.1': '• iPhone: App Store. Android: Google Play, and in the Russian version FreeKassa, Telegram Wallet or USDT. This site: Paddle',
+      'info.pay.2': '• Access opens after the payment is confirmed',
+      'info.pay.3': '• A store subscription and a subscription bought on the site renew by themselves, a payment through FreeKassa, Telegram Wallet or USDT does not',
+      'info.pay.4': '• Digital product, nothing is shipped',
       'info.refund.t': 'Refunds and cancellation',
-      'info.refund.1': '• Cancel any time in your store settings or with the payment provider',
-      'info.refund.2': '• Access continues until the end of the paid period',
-      'info.refund.3': '• Refunds follow App Store, Google Play or payment provider policy',
+      'info.refund.1': '• A subscription can be cancelled at any time: in the store settings or through the link in the email from Paddle',
+      'info.refund.2': '• Access stays until the end of the paid period',
+      'info.refund.3': '• Refunds follow the rules of the App Store, Google Play or the payment service',
       'info.contact.t': 'Contact and business details',
-      'info.contact.1': '• Email: <a href="mailto:support@thirdeyewhisper.email">support@thirdeyewhisper.email</a>',
-      'info.contact.2': '• Privacy policy: <a href="/legal/">thirdeyewhisper.site/legal</a>',
-      'info.contact.3': '• Terms of use: <a href="/legal/#terms">thirdeyewhisper.site/legal#terms</a>',
+      'info.contact.1': '• Email: <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a>',
+      'info.contact.2': '• Privacy policy: <a href="/legal/">thirdeyewhisper.com/legal</a>',
+      'info.contact.3': '• Terms of use: <a href="/legal/#terms">thirdeyewhisper.com/legal#terms</a>',
       'info.contact.req': '<strong>Sole proprietor (self-employed, Russia):</strong><br>Mikhail Babayan<br>Tax ID (INN): 616117760374',
 
       'footer.privacy': 'Privacy Policy',
       'footer.terms': 'Terms of Use',
       'footer.delete': 'Delete account',
       'footer.rights': '© 2026 Third Eye Whisper. All rights reserved.',
-      'footer.disclaimer': 'Entertainment service · 13+',
+      'footer.disclaimer': 'For reflection and entertainment · 13+',
       'footer.req': 'Self-employed: Mikhail Babayan · Tax ID (INN): 616117760374'
     }
   };
@@ -892,7 +913,7 @@
       btn.innerHTML =
         '<div class="card-face card-front"><span class="corner tl">✦</span><span class="corner br">✦</span></div>' +
         '<div class="card-face card-back">' +
-          '<div class="c-emoji">' + card.e + '</div>' +
+          '<div class="c-num">' + card.n + '</div>' +
           '<div class="c-name">' + name + '</div>' +
           '<div class="c-meaning">' + meaning + '</div>' +
         '</div>';
@@ -937,7 +958,7 @@
     btn.addEventListener('click', () => applyLang(btn.dataset.lang));
   });
 
-  /* ---------- Testimonials carousel ---------- */
+  /* ---------- Carousel of lines ---------- */
   (function () {
     const track = document.getElementById('tstTrack');
     const dots = Array.from(document.getElementById('tstDots').children);

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Third Eye Whisper — Premium</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
+  <title>Third Eye Whisper: Premium</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M6 50 Q50 8 94 50 Q50 92 6 50Z' fill='%23170f2b' stroke='%23e3bf6b' stroke-width='6'/><circle cx='50' cy='50' r='17' fill='%23e3bf6b'/><circle cx='50' cy='50' r='7' fill='%23170f2b'/></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +66,7 @@
     }
     input[type=email]:focus { border-color: var(--primary); }
     .hint { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .renew { font-size: 0.92rem; color: var(--text-light); line-height: 1.5; }
     button.pay {
       font-family: var(--body-font); font-size: 1rem; font-weight: 600; color: #fff;
       background: var(--primary); border: none; border-radius: 12px; padding: 1rem;
@@ -86,7 +87,7 @@
   <div class="back"><a href="/" data-i18n="back">← Third Eye Whisper</a></div>
 
   <h1 data-i18n="title">Premium</h1>
-  <p class="lead" data-i18n="lead">Unlimited chat with the deck, every spread unlocked, no daily limits. Pay with any bank card — no App Store or Google account needed.</p>
+  <p class="lead" data-i18n="lead">All eight tarot spreads and the whole matrix. Pay with a bank card, with no App Store or Google account.</p>
 
   <div class="plans">
     <div class="plan" data-plan="premium_monthly">
@@ -104,37 +105,46 @@
 
   <form id="buy">
     <input type="email" id="email" required autocomplete="email" data-i18n-ph="email.ph" placeholder="Email you use in the app" />
-    <p class="hint" data-i18n="hint">Premium activates on the app account with this email, usually within a minute after payment. No account yet? Install the app and sign up first — it is free.</p>
-    <button class="pay" type="submit" data-i18n="pay">Continue to payment</button>
+    <p class="hint" data-i18n="hint">Premium activates on the app account with this email, usually within a minute after payment. No account yet? Install the app and sign up first, it is free.</p>
+    <p class="renew" id="renew" data-i18n="renew.year">The subscription renews by itself every year until you cancel it. You can cancel at any time: open the link in the email from Paddle or write to support@thirdeyewhisper.com. Premium stays on until the end of the paid period.</p>
+    <button class="pay" type="submit" data-i18n="pay" disabled>Continue to payment</button>
     <div class="error" id="error"></div>
   </form>
 
-  <p class="methods" data-i18n="methods">Cards (Visa, Mastercard and more), PayPal, Apple Pay and Google Pay. Checkout and billing are handled by Paddle, our merchant of record. Subscriptions bought here do not auto-renew.</p>
+  <p class="methods" data-i18n="methods">Cards (Visa, Mastercard and more), PayPal, Apple Pay and Google Pay. Checkout and billing are handled by Paddle, our merchant of record.</p>
 
   <script>
     const I18N = {
       en: {
         'back': '← Third Eye Whisper',
         'title': 'Premium',
-        'lead': 'Unlimited chat with the deck, every spread unlocked, no daily limits. Pay with any bank card — no App Store or Google account needed.',
+        'lead': 'All eight tarot spreads and the whole matrix. Pay with a bank card, with no App Store or Google account.',
         'month.t': 'Monthly', 'month.per': '/ month',
         'year.t': 'Yearly', 'year.per': '/ year', 'year.alt': '≈ $11.67 / month', 'year.badge': 'SAVE 22%',
         'email.ph': 'Email you use in the app',
-        'hint': 'Premium activates on the app account with this email, usually within a minute after payment. No account yet? Install the app and sign up first — it is free.',
+        'hint': 'Premium activates on the app account with this email, usually within a minute after payment. No account yet? Install the app and sign up first, it is free.',
+        'renew.month': 'The subscription renews by itself every month until you cancel it. You can cancel at any time: open the link in the email from Paddle or write to support@thirdeyewhisper.com. Premium stays on until the end of the paid period.',
+        'renew.year': 'The subscription renews by itself every year until you cancel it. You can cancel at any time: open the link in the email from Paddle or write to support@thirdeyewhisper.com. Premium stays on until the end of the paid period.',
         'pay': 'Continue to payment',
-        'methods': 'Cards (Visa, Mastercard and more), PayPal, Apple Pay and Google Pay. Checkout and billing are handled by Paddle, our merchant of record. Subscriptions bought here do not auto-renew.',
+        'methods': 'Cards (Visa, Mastercard and more), PayPal, Apple Pay and Google Pay. Checkout and billing are handled by Paddle, our merchant of record.',
+        'closed': 'Payment on the site is not open yet. Please check back later.',
+        'err.account': 'There is no account with this email. Sign up in the app first, then pay here with the same email.',
         'err.generic': 'Something went wrong, try again'
       },
       ru: {
         'back': '← Third Eye Whisper',
         'title': 'Premium',
-        'lead': 'Безлимитный чат с колодой, все расклады, никаких дневных лимитов. Оплата зарубежной картой — без App Store и Google-аккаунта.',
+        'lead': 'Все восемь раскладов таро и вся матрица. Оплата зарубежной картой, без App Store и аккаунта Google.',
         'month.t': 'Месяц', 'month.per': '/ месяц',
         'year.t': 'Год', 'year.per': '/ год', 'year.alt': '≈ $11.67 / месяц', 'year.badge': 'ВЫГОДА 22%',
         'email.ph': 'Почта, на которую заведён аккаунт в приложении',
-        'hint': 'Premium включится на аккаунте приложения с этой почтой, обычно в течение минуты после оплаты. Ещё нет аккаунта? Сначала установи приложение и зарегистрируйся — это бесплатно.',
+        'hint': 'Premium включится на аккаунте приложения с этой почтой, обычно в течение минуты после оплаты. Ещё нет аккаунта? Сначала установи приложение и заведи аккаунт, это бесплатно.',
+        'renew.month': 'Подписка продлевается сама каждый месяц, пока ты её не отменишь. Отменить можно в любой момент: открой ссылку из письма Paddle или напиши на support@thirdeyewhisper.com. Premium останется до конца оплаченного срока.',
+        'renew.year': 'Подписка продлевается сама каждый год, пока ты её не отменишь. Отменить можно в любой момент: открой ссылку из письма Paddle или напиши на support@thirdeyewhisper.com. Premium останется до конца оплаченного срока.',
         'pay': 'Перейти к оплате',
-        'methods': 'Карты (Visa, Mastercard и другие), PayPal, Apple Pay и Google Pay. Приём платежей ведёт Paddle — наш merchant of record. Купленные здесь подписки не продлеваются автоматически.',
+        'methods': 'Карты (Visa, Mastercard и другие), PayPal, Apple Pay и Google Pay. Приём платежей ведёт Paddle, наш merchant of record.',
+        'closed': 'Оплата на сайте пока закрыта. Загляни сюда позже.',
+        'err.account': 'Аккаунта с такой почтой нет. Сначала заведи его в приложении, потом оплати здесь с той же почтой.',
         'err.generic': 'Что-то пошло не так, попробуй ещё раз'
       }
     };
@@ -157,10 +167,25 @@
       b.addEventListener('click', () => applyLang(b.dataset.lang)));
     if ((navigator.language || '').toLowerCase().startsWith('ru')) applyLang('ru');
 
+    // The server says whether the site takes payments today. Without an answer it does not.
+    fetch('/api/billing/open-methods')
+      .then(r => r.ok ? r.json() : { methods: [] })
+      .catch(() => ({ methods: [] }))
+      .then(open => {
+        const button = document.querySelector('button.pay');
+        if ((open.methods || []).includes('PADDLE_WEB')) { button.disabled = false; return; }
+        button.style.cursor = 'default';
+        button.dataset.i18n = 'closed';
+        button.textContent = I18N[lang]['closed'];
+      });
+
     document.querySelectorAll('.plan').forEach(card =>
       card.addEventListener('click', () => {
         document.querySelectorAll('.plan').forEach(c => c.classList.remove('selected'));
         card.classList.add('selected');
+        const renew = document.getElementById('renew');
+        renew.dataset.i18n = card.dataset.plan === 'premium_yearly' ? 'renew.year' : 'renew.month';
+        renew.textContent = I18N[lang][renew.dataset.i18n];
       }));
 
     document.getElementById('buy').addEventListener('submit', async (e) => {
@@ -182,7 +207,8 @@
           window.location.href = data.checkoutUrl;
           return;
         }
-        errorBox.textContent = data.error || I18N[lang]['err.generic'];
+        const noAccount = (data.error || '').startsWith('No account');
+        errorBox.textContent = I18N[lang][noAccount ? 'err.account' : 'err.generic'];
       } catch (err) {
         errorBox.textContent = I18N[lang]['err.generic'];
       } finally {
