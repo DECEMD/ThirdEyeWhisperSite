@@ -7,7 +7,12 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const buttons = document.querySelectorAll('.tongue button');
-    const mark = () => buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === root.lang));
+    // The title of the tab is written in Russian in the page itself, and in English beside it.
+    const russian = document.title;
+    const mark = () => {
+      document.title = root.lang === 'en' && root.dataset.title ? root.dataset.title : russian;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === root.lang));
+    };
     buttons.forEach((b) => b.addEventListener('click', () => {
       root.lang = b.dataset.lang;
       try { localStorage.setItem('tew_lang', root.lang); } catch (e) {}
