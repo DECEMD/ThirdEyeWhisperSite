@@ -1,1088 +1,255 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Third Eye Whisper: Шёпот Третьего Глаза</title>
-  <meta name="description" content="Third Eye Whisper: лента на каждый день с картами таро. Карта дня, небо, твои люди и вопрос картам. Расклады и матрица по дате рождения. iOS и Android." />
-
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M6 50 Q50 8 94 50 Q50 92 6 50Z' fill='%23170f2b' stroke='%23e3bf6b' stroke-width='6'/><circle cx='50' cy='50' r='17' fill='%23e3bf6b'/><circle cx='50' cy='50' r='7' fill='%23170f2b'/></svg>" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --heading-font: 'Cormorant Garamond', serif;
-      --body-font: 'Inter', sans-serif;
-      --primary: #8B5CF6;
-      --primary-light: #A78BFA;
-      --accent: #F59E0B;
-      --bg-dark: #0F0A1F;
-      --bg-card: rgba(139, 92, 246, 0.1);
-      --text-light: #E8E4F0;
-      --text-muted: #9CA3AF;
-    }
-    html, body { background: var(--bg-dark); overscroll-behavior: none; min-height: 100%; width: 100%; scroll-behavior: smooth; }
-    body {
-      display: flex; flex-direction: column;
-      font-family: var(--body-font); color: var(--text-light);
-      background: linear-gradient(180deg, #0F0A1F 0%, #1A1033 50%, #0F0A1F 100%);
-      line-height: 1.6; overflow-x: hidden;
-    }
-    a { color: var(--primary-light); text-decoration: none; transition: color 0.2s; }
-    a:hover { color: var(--accent); }
-    #mainContent { width: 100%; opacity: 0; transition: opacity 1s ease; }
-
-    /* ====== SPLASH ====== */
-    #splashScreen {
-      position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(ellipse at center, #1A1033 0%, #0F0A1F 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
-    .orb { position: relative; width: 230px; height: 230px; display: grid; place-items: center; animation: float 3.4s ease-in-out infinite; }
-    .orb-glow {
-      position: absolute; inset: 0; border-radius: 50%;
-      background: radial-gradient(circle at 50% 50%,
-        rgba(167,139,250,0.55) 0%, rgba(139,92,246,0.22) 42%, rgba(139,92,246,0) 70%);
-      animation: breathe 2.8s ease-in-out infinite;
-    }
-    .orb-ring {
-      position: absolute; inset: 26px; border-radius: 50%;
-      background: conic-gradient(from 0deg,
-        rgba(139,92,246,0) 0%, rgba(167,139,250,0.95) 18%,
-        rgba(139,92,246,0) 42%, rgba(245,158,11,0.75) 68%, rgba(139,92,246,0) 92%);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
-      animation: spin 7s linear infinite;
-    }
-    .orb-ring.inner { inset: 52px; animation: spin 11s linear infinite reverse; opacity: 0.6; }
-    .orb-icon { font-size: 92px; line-height: 1; filter: drop-shadow(0 0 26px rgba(139,92,246,0.9)); animation: breathe 2.8s ease-in-out infinite; }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 1; } }
-    .splash-text { margin-top: 1.25rem; text-align: center; }
-    .splash-text h2 { font-family: var(--heading-font); font-size: 2rem; color: var(--primary-light); letter-spacing: 2px; }
-    .splash-text span { font-size: 0.9rem; color: var(--text-muted); }
-
-    /* ====== BACKDROP ====== */
-    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .star { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: twinkle 3s infinite; }
-    @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
-    .aurora {
-      position: fixed; width: 620px; height: 620px; border-radius: 50%; pointer-events: none; z-index: 0;
-      background: radial-gradient(circle, rgba(139,92,246,0.13) 0%, rgba(139,92,246,0) 65%);
-      transform: translate(-50%, -50%); transition: opacity .6s; left: 50%; top: 30%;
-    }
-
-    /* ====== PROGRESS + NAV ====== */
-    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 200; background: linear-gradient(90deg, var(--primary), var(--accent)); }
-    .nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 150;
-      display: flex; align-items: center; justify-content: center; gap: 0.35rem;
-      padding: 0.75rem 1rem; background: rgba(15,10,31,0.82); backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(139,92,246,0.18);
-      transform: translateY(-105%); transition: transform .4s ease;
-    }
-    .nav.visible { transform: translateY(0); }
-    .nav a {
-      font-size: 0.82rem; font-weight: 500; color: var(--text-muted);
-      padding: 0.4rem 0.8rem; border-radius: 100px; transition: all .2s; white-space: nowrap;
-    }
-    .nav a:hover { color: var(--text-light); background: rgba(139,92,246,0.14); }
-    .nav a.active { color: #fff; background: rgba(139,92,246,0.28); }
-    @media (max-width: 700px) { .nav { overflow-x: auto; justify-content: flex-start; } .nav::-webkit-scrollbar { display: none; } }
-
-    /* ====== LANG SWITCH ====== */
-    .lang-switch {
-      position: fixed; top: 1.25rem; right: 1.25rem; z-index: 300;
-      display: flex; gap: 2px; padding: 3px;
-      background: rgba(15,10,31,0.75); backdrop-filter: blur(12px);
-      border: 1px solid rgba(139,92,246,0.3); border-radius: 100px;
-      transition: top .35s ease;
-    }
-    .lang-switch.pushed { top: 3.6rem; }
-    .lang-switch button {
-      font-family: var(--body-font); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px;
-      padding: 0.4rem 0.85rem; border: none; cursor: pointer; background: transparent;
-      color: var(--text-muted); border-radius: 100px; transition: all 0.2s;
-    }
-    .lang-switch button.active { background: linear-gradient(135deg, var(--primary), #6D28D9); color: #fff; }
-    .lang-switch button:hover:not(.active) { color: var(--text-light); }
-
-    /* ====== HEADER ====== */
-    header {
-      position: relative; z-index: 1; text-align: center; padding: 5.5rem 2rem 2rem;
-      background: linear-gradient(180deg, rgba(139,92,246,0.1) 0%, transparent 100%);
-    }
-    header h1 {
-      font-family: var(--heading-font); font-size: 3rem; font-weight: 600; color: #fff;
-      margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 4px;
-    }
-    header .tagline { font-family: var(--heading-font); font-size: 1.3rem; font-style: italic; color: var(--primary-light); opacity: 0.9; }
-
-    section { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 3rem 2rem; }
-    section h2 {
-      font-family: var(--heading-font); font-size: 2rem; text-align: center;
-      margin-bottom: 2rem; color: #fff; text-transform: uppercase; letter-spacing: 2px;
-    }
-    .section-lead { text-align: center; color: var(--text-muted); max-width: 620px; margin: -1rem auto 2.5rem; font-size: 1rem; }
-
-    /* ====== HERO ====== */
-    .hero-section { text-align: center; padding-top: 1rem; }
-    .hero-section > p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem; color: var(--text-muted); }
-    .download-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .download-btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-family: var(--body-font); font-size: 1rem; padding: 1rem 2rem;
-      cursor: pointer; border: none; border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), #6D28D9);
-      color: #fff; font-weight: 600; transition: transform .2s ease, box-shadow .2s ease; text-decoration: none;
-    }
-    .download-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 30px rgba(139,92,246,0.45); color: #fff; }
-    .download-btn.ios { background: linear-gradient(135deg, #374151, #1F2937); }
-    .download-btn.disabled { opacity: 0.55; pointer-events: none; }
-    .soon-note { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); }
-
-    /* ====== CARD DRAW DEMO ====== */
-    .demo-wrap { max-width: 760px; margin: 0 auto; }
-    .demo-deck { display: flex; gap: 1.25rem; justify-content: center; perspective: 1400px; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    .card {
-      width: 150px; height: 232px; position: relative; cursor: pointer;
-      transform-style: preserve-3d; transition: transform .75s cubic-bezier(.4,.15,.2,1), opacity .5s;
-      border: none; background: none; padding: 0; font-family: inherit;
-    }
-    .card:hover:not(.flipped) { transform: translateY(-12px); }
-    .card.flipped { transform: rotateY(180deg); cursor: default; }
-    .card.dimmed { opacity: 0.25; pointer-events: none; transform: scale(0.9); }
-    .card-face {
-      position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden;
-      -webkit-backface-visibility: hidden; display: grid; place-items: center; overflow: hidden;
-    }
-    .card-front {
-      background: linear-gradient(150deg, #241847 0%, #170F30 100%);
-      border: 1px solid rgba(167,139,250,0.35);
-      box-shadow: inset 0 0 40px rgba(139,92,246,0.16);
-    }
-    .card-front::after {
-      content: '✦'; position: absolute; font-size: 2.6rem; color: var(--primary-light);
-      opacity: 0.55; animation: breathe 3s ease-in-out infinite;
-    }
-    .card-front .corner { position: absolute; font-size: 0.7rem; color: rgba(167,139,250,0.5); }
-    .card-front .corner.tl { top: 10px; left: 12px; }
-    .card-front .corner.br { bottom: 10px; right: 12px; }
-    .card-back {
-      transform: rotateY(180deg); padding: 1.1rem 0.9rem; text-align: center;
-      background: linear-gradient(160deg, rgba(139,92,246,0.22) 0%, rgba(15,10,31,0.96) 100%);
-      border: 1px solid rgba(167,139,250,0.55);
-      box-shadow: 0 0 34px rgba(139,92,246,0.3);
-      align-content: center;
-    }
-    .card-back .c-num { font-size: 2.4rem; line-height: 1; margin-bottom: 0.4rem; color: #e3bf6b; font-family: Georgia, serif; letter-spacing: 0.04em; }
-    .ic { width: 1em; height: 1em; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-    .feature-icon .ic, .orb-icon .ic { color: #e3bf6b; }
-    .card-back .c-name { font-family: var(--heading-font); font-size: 1.15rem; color: #fff; line-height: 1.2; margin-bottom: 0.45rem; }
-    .card-back .c-meaning { font-size: 0.76rem; color: var(--text-muted); line-height: 1.45; }
-    .demo-hint { font-size: 0.9rem; color: var(--text-muted); min-height: 1.6em; transition: opacity .3s; }
-    .demo-again {
-      margin-top: 1rem; font-family: var(--body-font); font-size: 0.9rem; font-weight: 600;
-      padding: 0.65rem 1.6rem; border-radius: 100px; cursor: pointer;
-      background: transparent; color: var(--primary-light);
-      border: 1px solid rgba(167,139,250,0.5); transition: all .25s;
-      opacity: 0; pointer-events: none;
-    }
-    .demo-again.show { opacity: 1; pointer-events: auto; }
-    .demo-again:hover { background: rgba(139,92,246,0.18); color: #fff; }
-
-    /* ====== STATS ====== */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; max-width: 820px; margin: 0 auto; }
-    .stat { text-align: center; padding: 1.4rem 1rem; background: var(--bg-card); border: 1px solid rgba(139,92,246,0.15); border-radius: 16px; }
-    .stat .num {
-      font-family: var(--heading-font); font-size: 2.6rem; font-weight: 700; line-height: 1;
-      background: linear-gradient(135deg, var(--primary-light), var(--accent));
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .stat .lbl { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; }
-
-    /* ====== FEATURES ====== */
-    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-    .feature-card {
-      background: var(--bg-card); border: 1px solid rgba(139,92,246,0.2);
-      border-radius: 16px; padding: 2rem; text-align: center;
-      transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
-      transform-style: preserve-3d; will-change: transform;
-    }
-    .feature-card:hover { box-shadow: 0 18px 50px rgba(139,92,246,0.25); border-color: rgba(167,139,250,0.5); }
-    .feature-icon { font-size: 3rem; margin-bottom: 1rem; display: inline-block; transition: transform .25s; }
-    .feature-card:hover .feature-icon { transform: scale(1.15) translateZ(30px); }
-    .feature-card h3 { font-family: var(--heading-font); font-size: 1.4rem; margin-bottom: 0.5rem; color: #fff; }
-    .feature-card p { font-size: 0.95rem; color: var(--text-muted); }
-
-    /* ====== STEPS ====== */
-    .steps { display: flex; flex-direction: column; gap: 2rem; }
-    .step {
-      display: flex; align-items: flex-start; gap: 1.5rem; background: var(--bg-card);
-      border-radius: 16px; padding: 1.5rem 2rem; border: 1px solid rgba(139,92,246,0.15);
-      transition: transform .25s, border-color .25s;
-    }
-    .step:hover { transform: translateX(8px); border-color: rgba(167,139,250,0.4); }
-    .step-number {
-      flex-shrink: 0; width: 50px; height: 50px;
-      background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--heading-font); font-size: 1.5rem; font-weight: 700; color: #fff;
-    }
-    .step-content h3 { font-family: var(--heading-font); font-size: 1.3rem; margin-bottom: 0.3rem; color: #fff; }
-    .step-content p { color: var(--text-muted); font-size: 0.95rem; }
-
-    /* ====== PRICING ====== */
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 980px; margin: 0 auto; }
-    .pricing-card {
-      background: var(--bg-card); border: 1px solid rgba(139,92,246,0.2); border-radius: 16px;
-      padding: 2rem; text-align: center; transition: transform .3s, box-shadow .3s; position: relative;
-    }
-    .pricing-card.featured { border-color: var(--primary); box-shadow: 0 0 30px rgba(139,92,246,0.3); }
-    .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 18px 50px rgba(139,92,246,0.28); }
-    .badge {
-      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-      background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff;
-      font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
-      padding: 0.3rem 0.9rem; border-radius: 100px; white-space: nowrap;
-    }
-    .pricing-card h3 { font-family: var(--heading-font); font-size: 1.5rem; margin-bottom: 0.5rem; color: #fff; }
-    .pricing-card .price { font-size: 2.2rem; font-weight: 700; color: var(--primary-light); margin: 1rem 0 0.25rem; }
-    .pricing-card .price span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
-    .pricing-card .price-alt { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
-    .pricing-card ul { list-style: none; margin: 1.25rem 0 0; text-align: left; }
-    .pricing-card li { padding: 0.4rem 0; color: var(--text-muted); font-size: 0.92rem; }
-    .pricing-card li::before { content: '✓ '; color: var(--primary-light); }
-    .sub-terms {
-      max-width: 820px; margin: 2rem auto 0; padding: 1.25rem 1.5rem;
-      background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.15);
-      border-radius: 12px; font-size: 0.85rem; color: var(--text-muted);
-    }
-    .sub-terms strong { color: var(--text-light); }
-    .pay-abroad { text-align: center; margin: 1.5rem auto 0; font-size: 0.9rem; color: var(--text-muted); }
-    .pay-abroad a { color: var(--primary-light); }
-
-    /* ====== LINES FROM THE DECK ====== */
-    .tst-viewport { max-width: 720px; margin: 0 auto; overflow: hidden; }
-    .tst-track { display: flex; transition: transform .55s cubic-bezier(.4,.15,.2,1); }
-    .tst {
-      min-width: 100%; padding: 2.25rem 2rem 2rem; position: relative;
-      background: var(--bg-card); border: 1px solid rgba(139,92,246,0.15); border-radius: 16px;
-    }
-    .tst::before {
-      content: '"'; position: absolute; top: 4px; left: 20px;
-      font-family: var(--heading-font); font-size: 4rem; color: var(--primary); opacity: 0.3;
-    }
-    .tst p { font-style: italic; margin-bottom: 1rem; color: var(--text-light); position: relative; z-index: 1; }
-    .tst .who { font-size: 0.9rem; color: var(--primary-light); }
-    .tst-dots { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.25rem; }
-    .tst-dots button {
-      width: 8px; height: 8px; border-radius: 50%; border: none; cursor: pointer; padding: 0;
-      background: rgba(167,139,250,0.3); transition: all .25s;
-    }
-    .tst-dots button.active { background: var(--primary-light); width: 24px; border-radius: 100px; }
-
-    /* ====== FAQ ====== */
-    .faq-list { max-width: 720px; margin: 0 auto; }
-    .faq-item {
-      margin-bottom: 1rem; background: var(--bg-card); border-radius: 12px;
-      padding: 1.2rem 1.5rem; cursor: pointer; transition: background .2s, border-color .2s;
-      border: 1px solid rgba(139,92,246,0.15);
-    }
-    .faq-item:hover { background: rgba(139,92,246,0.15); border-color: rgba(167,139,250,0.35); }
-    .faq-question {
-      font-family: var(--heading-font); font-weight: 600; font-size: 1.1rem; color: #fff;
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    }
-    .faq-question::after { content: '+'; font-size: 1.5rem; color: var(--primary-light); transition: transform .3s; flex-shrink: 0; }
-    .faq-item.active .faq-question::after { transform: rotate(45deg); }
-    .faq-answer { font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); max-height: 0; overflow: hidden; transition: max-height .35s ease, margin-top .3s; }
-    .faq-item.active .faq-answer { max-height: 420px; margin-top: 1rem; }
-
-    /* ====== CTA ====== */
-    .cta-section { text-align: center; padding: 4rem 2rem; background: linear-gradient(180deg, transparent 0%, rgba(139,92,246,0.1) 100%); }
-    .cta-section h2 { font-size: 2.2rem; margin-bottom: 1rem; }
-    .cta-section p { color: var(--text-muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
-
-    /* ====== INFO / DELETE ====== */
-    .legal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-    .legal-block { background: var(--bg-card); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(139,92,246,0.15); }
-    .legal-block h4 { font-family: var(--heading-font); font-size: 1.15rem; color: var(--primary-light); margin-bottom: 0.75rem; }
-    .legal-block p, .legal-block ul { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
-    .legal-block ul { list-style: none; padding: 0; }
-    .legal-block li { padding: 0.25rem 0; }
-    .legal-block .req { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(139,92,246,0.2); font-size: 0.85rem; }
-    .legal-block .req strong { color: var(--text-light); }
-    .delete-card { max-width: 820px; margin: 0 auto; background: var(--bg-card); border: 1px solid rgba(139,92,246,0.2); border-radius: 16px; padding: 2rem; }
-    .delete-card ol { margin: 0.75rem 0 1.25rem 1.25rem; color: var(--text-muted); font-size: 0.95rem; }
-    .delete-card li { padding: 0.2rem 0; }
-    .delete-card p { color: var(--text-muted); font-size: 0.95rem; }
-    .delete-card .note { margin-top: 1rem; font-size: 0.87rem; }
-
-    /* ====== FOOTER ====== */
-    footer { position: relative; z-index: 1; text-align: center; padding: 2.5rem 2rem; border-top: 1px solid rgba(139,92,246,0.2); margin-top: auto; }
-    footer p { font-size: 0.85rem; color: var(--text-muted); }
-    .social-links { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1rem; }
-    .social-links a { font-size: 1.5rem; transition: transform .2s; }
-    .social-links a:hover { transform: scale(1.2) rotate(-6deg); }
-    .footer-nav { margin: 0.75rem 0; font-size: 0.85rem; }
-    .footer-nav a { margin: 0 0.5rem; }
-    
-    .footer-payments { margin: 18px 0 6px; }
-    .footer-payments img { max-width: 220px; width: 100%; height: auto; opacity: .85; transition: opacity .2s; }
-    .footer-payments a:hover img { opacity: 1; }
-    .footer-legal { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(139,92,246,0.1); font-size: 0.8rem; color: var(--text-muted); }
-    .footer-legal p { margin: 0.3rem 0; }
-
-    /* ====== TO TOP ====== */
-    .to-top {
-      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 150;
-      width: 44px; height: 44px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(167,139,250,0.4);
-      background: rgba(15,10,31,0.8); backdrop-filter: blur(10px); color: var(--primary-light);
-      font-size: 1.1rem; display: grid; place-items: center;
-      opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
-    }
-    .to-top.show { opacity: 1; pointer-events: auto; }
-    .to-top:hover { transform: translateY(-4px); color: #fff; border-color: var(--primary-light); }
-
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
-    .reveal.active { opacity: 1; transform: translateY(0); }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-    @media (max-width: 600px) {
-      header { padding-top: 5rem; }
-      header h1 { font-size: 2rem; letter-spacing: 2px; }
-      header .tagline { font-size: 1rem; }
-      section h2 { font-size: 1.6rem; }
-      .download-buttons { flex-direction: column; align-items: center; }
-      .step { flex-direction: column; text-align: center; }
-      .step:hover { transform: none; }
-      .step-number { margin: 0 auto; }
-      .card { width: 118px; height: 184px; }
-      .card-back .c-num { font-size: 1.8rem; }
-      .card-back .c-name { font-size: 0.95rem; }
-      .card-back .c-meaning { font-size: 0.68rem; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Third Eye Whisper: карта и небо на каждый день</title>
+  <meta name="description" content="Third Eye Whisper: лента на каждый день с картами таро. Карта дня, небо, твои люди и вопрос картам. Расклады и матрица по дате рождения. iOS и Android.">
+  <meta name="theme-color" content="#030a0b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Third Eye Whisper">
+  <meta property="og:description" content="Карта и небо на каждый день · A card and a sky for every day">
+  <meta property="og:image" content="https://thirdeyewhisper.com/art/og.jpg">
+  <meta property="og:url" content="https://thirdeyewhisper.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/art/icon.png">
+  <link rel="apple-touch-icon" href="/art/icon.png">
+  <link rel="preload" href="/fonts/cormorant_semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/lang.js"></script>
 </head>
 <body>
+  <header class="top">
+    <a class="brand" href="/"><img src="/art/eye.webp" width="44" height="44" alt=""><span>Third Eye Whisper</span></a>
+    <nav>
+      <a href="#feed"><span lang="ru">Лента</span><span lang="en">The feed</span></a>
+      <a href="#spreads"><span lang="ru">Расклады</span><span lang="en">Spreads</span></a>
+      <a href="#pricing"><span lang="ru">Тарифы</span><span lang="en">Pricing</span></a>
+      <a href="#faq"><span lang="ru">Вопросы</span><span lang="en">Questions</span></a>
+    </nav>
+    <div class="tongue" role="group" aria-label="Язык / Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+  </header>
 
-  <div id="splashScreen">
-    <div class="orb">
-      <div class="orb-glow"></div>
-      <div class="orb-ring"></div>
-      <div class="orb-ring inner"></div>
-      <div class="orb-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24Q24 4 45 24Q24 44 3 24Z"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></div>
+  <main>
+    <div class="hero" id="try">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="words">
+        <h1><span lang="ru">Карта и небо на каждый день</span><span lang="en">A card and a sky for every day</span></h1>
+        <div class="say" id="say" aria-live="polite">
+          <div id="invite">
+            <p class="lead" lang="ru">Выбери карту. Рисунок и строка те же, что в приложении.</p><p class="lead" lang="en">Pick a card. The picture and the line are the ones from the app.</p>
+            <button class="gold" type="button" id="draw"><span lang="ru">Вытянуть карту</span><span lang="en">Draw a card</span></button>
+            <p class="small soon" lang="ru">Приложение готовится к выходу в App Store и Google Play.</p><p class="small soon" lang="en">The app is being prepared for the App Store and Google Play.</p>
+          </div>
+          <div id="answer" hidden>
+            <p class="name" id="cardName"></p>
+            <p class="essence" id="cardEssence"></p>
+            <p class="step" id="cardStep"></p>
+            <button class="quiet" type="button" id="again"><span lang="ru">Вытянуть ещё раз</span><span lang="en">Draw again</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="stage" id="stage"><img class="flat" id="flat" src="/art/back.webp" width="640" height="1088" alt=""></div>
     </div>
-    <div class="splash-text">
-      <h2>Third Eye Whisper</h2>
-      <span data-i18n="splash.loading"></span>
+
+    <section id="feed">
+      <div class="wrap">
+        <h2 lang="ru">Одна лента. Листаешь по странице, как карты.</h2><h2 lang="en">One feed. You turn it page by page, like cards.</h2>
+        <p class="lead" lang="ru">Она открывается сразу, без регистрации, и вся бесплатна.</p><p class="lead" lang="en">It opens right away, with no registration, and all of it is free.</p>
+        <div class="feed">
+          <ol id="pages">
+          <li class="on"><h3 class="name" lang="ru">Карта дня</h3><h3 class="name" lang="en">Card of the day</h3><p lang="ru">Коснись колоды, прочитай карту, выбери, что взять с собой, и запечатай день. Вечером можно отметить, попала ли она.</p><p lang="en">Touch the deck, read the card, choose what to carry with you and seal the day. In the evening you can mark whether it fit.</p><img lang="ru" src="/art/day_ru.webp" width="560" height="1214" loading="lazy" alt="Карта дня на экране телефона"><img lang="en" src="/art/day_en.webp" width="560" height="1214" loading="lazy" alt="The card of the day on a phone"></li>
+          <li><h3 class="name" lang="ru">Небо дня</h3><h3 class="name" lang="en">The sky today</h3><p lang="ru">Где сегодня Луна и планеты и как они встречаются с твоим небом. Нужна только дата рождения, всё считает телефон.</p><p lang="en">Where the Moon and planets are today and how they meet your own sky. Only a birth date is needed, and the phone works it all out.</p><img lang="ru" src="/art/sky_ru.webp" width="560" height="1214" loading="lazy" alt="Луна и небо дня"><img lang="en" src="/art/sky_en.webp" width="560" height="1214" loading="lazy" alt="The Moon and the sky today"></li>
+          <li><h3 class="name" lang="ru">Твои люди</h3><h3 class="name" lang="en">Your people</h3><p lang="ru">Добавь близкого человека и посмотри, где у вас легко, где трение и какой сегодня день на двоих.</p><p lang="en">Add someone close and see where it is easy between you, where there is friction and what kind of day the two of you have.</p><img lang="ru" src="/art/pair_ru.webp" width="560" height="1214" loading="lazy" alt="Страница о двух людях"><img lang="en" src="/art/pair_en.webp" width="560" height="1214" loading="lazy" alt="A page about two people"></li>
+          <li><h3 class="name" lang="ru">Вопрос картам</h3><h3 class="name" lang="en">A question for the cards</h3><p lang="ru">Напиши вопрос своими словами и открой три карты: суть, помеха и шаг. Завтра приложение спросит, что изменилось.</p><p lang="en">Write a question in your own words and open three cards: the heart of it, what stands in the way and the step. Tomorrow the app will ask what changed.</p><img lang="ru" src="/art/ask_ru.webp" width="560" height="1214" loading="lazy" alt="Страница вопроса"><img lang="en" src="/art/ask_en.webp" width="560" height="1214" loading="lazy" alt="The question page"></li>
+          <li><h3 class="name" lang="ru">Твоя колода</h3><h3 class="name" lang="en">Your deck</h3><p lang="ru">Карты спят, пока ты с ними не познакомишься. Дни, вопросы и сохранённые строки собираются в дневник, а карту дня показывает виджет.</p><p lang="en">The cards sleep until you get to know them. Days, questions and kept lines gather in the journal, and a widget shows the card of the day.</p><img lang="ru" src="/art/deck_ru.webp" width="560" height="1214" loading="lazy" alt="Колода из 78 карт"><img lang="en" src="/art/deck_en.webp" width="560" height="1214" loading="lazy" alt="The deck of 78 cards"></li>
+          </ol>
+          <div class="phone" id="phone" aria-hidden="true"><img data-page="0" class=on lang="ru" src="/art/day_ru.webp" width="560" height="1214" loading="lazy" alt="Карта дня на экране телефона"><img data-page="0" class=on lang="en" src="/art/day_en.webp" width="560" height="1214" loading="lazy" alt="The card of the day on a phone"><img data-page="1" lang="ru" src="/art/sky_ru.webp" width="560" height="1214" loading="lazy" alt="Луна и небо дня"><img data-page="1" lang="en" src="/art/sky_en.webp" width="560" height="1214" loading="lazy" alt="The Moon and the sky today"><img data-page="2" lang="ru" src="/art/pair_ru.webp" width="560" height="1214" loading="lazy" alt="Страница о двух людях"><img data-page="2" lang="en" src="/art/pair_en.webp" width="560" height="1214" loading="lazy" alt="A page about two people"><img data-page="3" lang="ru" src="/art/ask_ru.webp" width="560" height="1214" loading="lazy" alt="Страница вопроса"><img data-page="3" lang="en" src="/art/ask_en.webp" width="560" height="1214" loading="lazy" alt="The question page"><img data-page="4" lang="ru" src="/art/deck_ru.webp" width="560" height="1214" loading="lazy" alt="Колода из 78 карт"><img data-page="4" lang="en" src="/art/deck_en.webp" width="560" height="1214" loading="lazy" alt="The deck of 78 cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="spreads">
+      <div class="wrap">
+        <h2 lang="ru">Девять раскладов и матрица</h2><h2 lang="en">Nine spreads and the matrix</h2>
+        <p class="lead" lang="ru">Три расклада бесплатны. Остальные шесть открывает Premium, и каждый из них можно один раз попробовать бесплатно.</p><p class="lead" lang="en">Three spreads are free. Premium opens the other six, and each of them can be tried once for free.</p>
+        <ul class="spreads">
+        <li><div class="lay" aria-hidden="true" style="--w:46.0px"><i style="left:29.0px;top:12.9px"></i></div><div><h3 lang="ru">Одна карта</h3><h3 lang="en">One card</h3><p lang="ru">Быстрый взгляд на то, что занимает прямо сейчас.</p><p lang="en">A quick look at what is on your mind right now.</p><span class="free" lang="ru">Бесплатно</span><span class="free" lang="en">Free</span></div></li>
+        <li><div class="lay" aria-hidden="true" style="--w:46.0px"><i style="left:1.9px;top:12.9px"></i><i style="left:56.1px;top:12.9px"></i></div><div><h3 lang="ru">Ситуация и совет</h3><h3 lang="en">Situation and advice</h3><p lang="ru">Что происходит и что поможет.</p><p lang="en">What is happening and what will help.</p><span class="free" lang="ru">Бесплатно</span><span class="free" lang="en">Free</span></div></li>
+        <li><div class="lay" aria-hidden="true" style="--w:31.0px"><i style="left:0.0px;top:25.7px"></i><i style="left:36.5px;top:25.7px"></i><i style="left:73.0px;top:25.7px"></i></div><div><h3 lang="ru">Прошлое, настоящее, будущее</h3><h3 lang="en">Past, present, future</h3><p lang="ru">Откуда всё идёт, где ты сейчас и куда это движется.</p><p lang="en">Where it comes from, where you are now and where it is going.</p><span class="free" lang="ru">Бесплатно</span><span class="free" lang="en">Free</span></div></li>
+        <li><div class="lay" aria-hidden="true" style="--w:14.2px"><i style="left:19.7px;top:0.0px"></i><i style="left:36.5px;top:0.0px"></i><i style="left:53.3px;top:0.0px"></i><i style="left:70.1px;top:0.0px"></i><i style="left:70.1px;top:26.6px"></i><i style="left:70.1px;top:53.2px"></i><i style="left:70.1px;top:79.8px"></i><i style="left:53.3px;top:79.8px"></i><i style="left:36.5px;top:79.8px"></i><i style="left:19.7px;top:79.8px"></i><i style="left:19.7px;top:53.2px"></i><i style="left:19.7px;top:26.6px"></i></div><div><h3 lang="ru">Год вперёд</h3><h3 lang="en">The year ahead</h3><p lang="ru">Двенадцать карт, по одной на каждый месяц.</p><p lang="en">Twelve cards, one for every month.</p></div></li>
+        <li><div class="lay" aria-hidden="true" style="--w:31.0px"><i style="left:0.0px;top:25.7px"></i><i style="left:36.5px;top:25.7px"></i><i style="left:73.0px;top:25.7px"></i></div><div><h3 lang="ru">Разум, тело, дух</h3><h3 lang="en">Mind, Body, Spirit</h3><p lang="ru">Что в голове, что в теле и что держит изнутри.</p><p lang="en">What is in the head, what is in the body and what holds you from within.</p></div></li>
+        <li><div class="lay" aria-hidden="true" style="--w:29.1px"><i style="left:20.2px;top:0.0px"></i><i style="left:20.2px;top:54.5px"></i><i style="left:54.6px;top:0.0px"></i><i style="left:54.6px;top:54.5px"></i></div><div><h3 lang="ru">Выбор между путями</h3><h3 lang="en">Decision</h3><p lang="ru">Два варианта и то, к чему ведёт каждый.</p><p lang="en">Two options and where each of them leads.</p></div></li>
+        <li><div class="lay" aria-hidden="true" style="--w:19.1px"><i style="left:42.4px;top:35.8px"></i><i style="left:19.9px;top:35.8px"></i><i style="left:65.0px;top:35.8px"></i><i style="left:42.4px;top:71.5px"></i><i style="left:42.4px;top:0.0px"></i></div><div><h3 lang="ru">Простой крест</h3><h3 lang="en">Simple Cross</h3><p lang="ru">Суть, помеха, опора, слепая зона и вероятный исход.</p><p lang="en">The core, the obstacle, the support, the blind spot and the likely outcome.</p></div></li>
+        <li><div class="lay" aria-hidden="true" style="--w:19.1px"><i style="left:19.9px;top:17.9px"></i><i style="left:65.0px;top:17.9px"></i><i style="left:42.4px;top:0.0px"></i><i style="left:42.4px;top:35.8px"></i><i style="left:31.2px;top:71.5px"></i><i style="left:53.7px;top:71.5px"></i></div><div><h3 lang="ru">Отношения</h3><h3 lang="en">Relationship</h3><p lang="ru">Двое, то, что между ними, и то, что из этого может выйти.</p><p lang="en">Two people, what is between them and what can come of it.</p></div></li>
+        <li><div class="lay" aria-hidden="true" style="--w:14.2px"><i style="left:36.0px;top:39.9px"></i><i style="left:36.0px;top:39.9px;transform:rotate(90deg)"></i><i style="left:17.2px;top:39.9px"></i><i style="left:54.8px;top:39.9px"></i><i style="left:36.0px;top:13.3px"></i><i style="left:36.0px;top:66.5px"></i><i style="left:72.6px;top:79.8px"></i><i style="left:72.6px;top:53.2px"></i><i style="left:72.6px;top:26.6px"></i><i style="left:72.6px;top:0.0px"></i></div><div><h3 lang="ru">Кельтский крест</h3><h3 lang="en">Celtic Cross</h3><p lang="ru">Десять карт для вопроса, который не отпускает.</p><p lang="en">Ten cards for a question that does not let go.</p></div></li>
+        </ul>
+        <p class="lead after" lang="ru">Матрицу по дате рождения телефон считает сам: тринадцать толкований, семь из них бесплатно. С аккаунтом к раскладам и матрице можно получить личный текст.</p><p class="lead after" lang="en">The phone works out the matrix from the birth date by itself: thirteen readings, seven of them free. With an account you can get a personal text for the spreads and the matrix.</p>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2 lang="ru">Тарифы</h2><h2 lang="en">Pricing</h2>
+        <div class="prices">
+          <div class="price">
+            <h3 class="name" lang="ru">Бесплатно</h3><h3 class="name" lang="en">Free</h3>
+            <ul>
+              <li lang="ru">Вся лента: карта дня, небо, люди, вопросы</li><li lang="en">The whole feed: card of the day, sky, people, questions</li>
+              <li lang="ru">Дневник и виджет</li><li lang="en">Journal and widget</li>
+              <li lang="ru">Три расклада таро</li><li lang="en">Three tarot spreads</li>
+              <li lang="ru">Матрица: семь толкований из тринадцати</li><li lang="en">The matrix: seven readings out of thirteen</li>
+            </ul>
+          </div>
+          <div class="price best">
+            <h3 class="name">Premium</h3>
+            <div class="sum">
+              <div lang="ru"><b>1 500 ₽</b><span>за месяц</span></div><div lang="ru"><b>14 000 ₽</b><span>за год, дешевле примерно на 22%</span></div>
+              <div lang="en"><b>$14.99</b><span>for a month</span></div><div lang="en"><b>$139.99</b><span>for a year, around 22% cheaper</span></div>
+            </div>
+            <ul>
+              <li lang="ru">Все девять раскладов, среди них «Год вперёд», «Отношения» и Кельтский крест</li><li lang="en">All nine spreads, among them The year ahead, Relationship and the Celtic Cross</li>
+              <li lang="ru">Все тринадцать толкований матрицы</li><li lang="en">All thirteen readings of the matrix</li>
+              <li lang="ru">Личный текст к каждому из них</li><li lang="en">A personal text for each of them</li>
+              <li lang="ru">На Android есть и неделя за 99 ₽</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small after" lang="ru"><strong>Условия.</strong> Подписка App Store или Google Play продлевается сама, пока ты её не отменишь. Отменить её можно в любой момент в настройках магазина, доступ остаётся до конца оплаченного срока. Оплата в приложении через FreeKassa, Telegram Wallet или USDT даёт Premium на выбранный срок и сама не повторяется. Цены в рублях указаны для России, в других странах сумма зависит от налогов и курса.</p><p class="small after" lang="en"><strong>Terms.</strong> An App Store or Google Play subscription renews by itself until you cancel it. You can cancel it at any time in the store settings, and access stays until the end of the paid period. A payment in the app through FreeKassa, Telegram Wallet or USDT gives Premium for the chosen period and does not repeat by itself. Prices are in US dollars, and the total in your country depends on taxes and the exchange rate.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2 lang="ru">Частые вопросы</h2><h2 lang="en">Frequently asked questions</h2>
+        <div class="ask">
+        <details><summary><span lang="ru">Приложение бесплатное?</span><span lang="en">Is the app free?</span></summary><p lang="ru">Бесплатны лента, дневник, виджет, три расклада и семь толкований матрицы из тринадцати. С аккаунтом к ним можно получить личный текст, тоже бесплатно. Premium открывает ещё шесть раскладов и остальные шесть толкований матрицы. Каждый из этих раскладов можно один раз попробовать бесплатно.</p><p lang="en">The feed, the journal, the widget, three spreads and seven of the thirteen readings of the matrix are free. With an account you can get a personal text for them, free as well. Premium opens six more spreads and the other six readings of the matrix. Each of those spreads can be tried once for free.</p></details>
+        <details><summary><span lang="ru">Откуда берутся толкования?</span><span lang="en">Where do the readings come from?</span></summary><p lang="ru">Тексты ленты написаны заранее для всех 78 карт. Телефон выбирает их по карте, небу и твоему вопросу. Личные тексты к раскладам и матрице пишет языковая модель OpenAI, в них бывают ошибки. Карты помогают подумать, но не заменяют совет врача, юриста или психолога.</p><p lang="en">The texts of the feed are written in advance for all 78 cards. The phone picks them by the card, the sky and your question. Personal texts for spreads and the matrix are written by an OpenAI language model, and they can contain mistakes. Cards help you think, but they do not replace advice from a doctor, a lawyer or a psychologist.</p></details>
+        <details><summary><span lang="ru">Что происходит с моими данными?</span><span lang="en">What happens to my data?</span></summary><p lang="ru">Вопросы, расклады, люди и данные рождения остаются на телефоне. На нашем сервере хранится аккаунт с адресом почты. Если попросить личный текст, вопрос расклада с картами или дата рождения для матрицы передаются через наш сервер в OpenAI, а расклад с этим текстом хранится и на сервере. На Android работают статистика и отчёты о сбоях Google Firebase. Полный список есть в политике конфиденциальности.</p><p lang="en">Questions, spreads, people and birth details stay on the phone. The account with its email address is kept on our server. If you ask for a personal text, the question of a spread with its cards or the birth date for the matrix goes through our server to OpenAI, and the spread with this text is kept on the server too. On Android, Google Firebase statistics and crash reports are running. The full list is in the privacy policy.</p></details>
+        <details><summary><span lang="ru">Как удалить аккаунт?</span><span lang="en">How do I delete my account?</span></summary><p lang="ru">Открой «Настройки» и выбери «Удалить аккаунт». С сервера сразу стираются аккаунт, расклады с личным текстом и записи об оплате. Лента и дневник остаются на телефоне, их стирает удаление приложения.</p><p lang="en">Open "Settings" and choose "Delete account". The account, spreads with a personal text and payment records are erased from the server at once. The feed and the journal stay on the phone, and deleting the app erases them.</p></details>
+        <details><summary><span lang="ru">Как отменить подписку?</span><span lang="en">How do I cancel a subscription?</span></summary><p lang="ru">Подписку App Store или Google Play отменяют в настройках магазина. Оплата через FreeKassa, Telegram Wallet или USDT сама не продлевается. Удаление аккаунта подписку не отменяет.</p><p lang="en">An App Store or Google Play subscription is cancelled in the store settings. A payment through FreeKassa, Telegram Wallet or USDT does not renew by itself. Deleting the account does not cancel a subscription.</p></details>
+        <details><summary><span lang="ru">Со скольких лет можно пользоваться?</span><span lang="en">Is there an age limit?</span></summary><p lang="ru">С 13 лет.</p><p lang="en">The app may be used from the age of 13.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="delete-account">
+      <div class="wrap two">
+        <div>
+          <h2 lang="ru">Удаление аккаунта и данных</h2><h2 lang="en">Deleting the account and data</h2>
+          <p class="lead" lang="ru">Удалить аккаунт можно прямо в приложении:</p><p class="lead" lang="en">You can delete the account right in the app:</p>
+          <ol class="steps"><li lang="ru">Нажми на глаз вверху ленты и открой «Настройки»</li><li lang="en">Tap the eye at the top of the feed and open "Settings"</li><li lang="ru">Выбери «Удалить аккаунт»</li><li lang="en">Choose "Delete account"</li><li lang="ru">Подтверди удаление</li><li lang="en">Confirm the deletion</li></ol>
+        </div>
+        <div>
+          <p lang="ru">Если приложения нет под рукой, напиши на <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a> с адреса, на который записан аккаунт. Мы удалим данные в течение 30 дней.</p><p lang="en">If you do not have the app at hand, write to <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a> from the address the account is registered to. We will delete the data within 30 days.</p>
+          <p class="small after" lang="ru"><strong>Что стирается на сервере:</strong> аккаунт с адресом почты, запросы ссылки для входа, анкета из ранних версий, расклады с личным текстом, записи о Premium и платежах, push-токены. <strong>Что остаётся:</strong> лента и дневник на телефоне, их стирает удаление приложения. Полный список есть в <a href="/legal/#delete">политике конфиденциальности</a>. Подписку нужно отменить отдельно.</p><p class="small after" lang="en"><strong>What is erased on the server:</strong> the account with its email address, requests for a sign-in link, the questionnaire from early versions, spreads with a personal text, records of Premium and payments, push tokens. <strong>What is left:</strong> the feed and the journal on the phone, which deleting the app erases. The full list is in the <a href="/legal/#delete">privacy policy</a>. A subscription has to be cancelled separately.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="info">
+      <div class="wrap">
+        <h2 lang="ru">Информация</h2><h2 lang="en">Information</h2>
+        <p class="lead" lang="ru">Third Eye Whisper, мобильное приложение для iOS и Android: лента с картами таро и небом, расклады и матрица по дате рождения.</p><p class="lead" lang="en">Third Eye Whisper is a mobile app for iOS and Android: a feed with tarot cards and the sky, spreads and a matrix based on the birth date.</p>
+        <div class="facts">
+          <div><h3 lang="ru">Описание услуги</h3><h3 lang="en">What the service is</h3><ul>
+            <li><span lang="ru">Бесплатно: лента, дневник, виджет, три расклада и семь толкований матрицы</span><span lang="en">Free: the feed, journal, widget, three spreads and seven readings of the matrix</span></li>
+            <li><span lang="ru">Premium 1 500 ₽ за месяц: все девять раскладов и вся матрица</span><span lang="en">Premium $14.99 for a month: all nine spreads and the whole matrix</span></li>
+            <li><span lang="ru">Premium 14 000 ₽ за год: то же, дешевле примерно на 22%</span><span lang="en">Premium $139.99 for a year: the same, around 22% cheaper</span></li>
+          </ul></div>
+          <div><h3 lang="ru">Оплата и доступ</h3><h3 lang="en">Payment and access</h3><ul>
+            <li><span lang="ru">iPhone: App Store. Android: FreeKassa, Telegram Wallet или USDT, в английской версии Google Play</span><span lang="en">iPhone: App Store. Android: Google Play, and in the Russian version FreeKassa, Telegram Wallet or USDT</span></li>
+            <li><span lang="ru">Доступ открывается после подтверждения оплаты</span><span lang="en">Access opens after the payment is confirmed</span></li>
+            <li><span lang="ru">Подписка магазина продлевается сама, оплата через FreeKassa, Telegram Wallet или USDT нет</span><span lang="en">A store subscription renews by itself, a payment through FreeKassa, Telegram Wallet or USDT does not</span></li>
+            <li><span lang="ru">Товар цифровой, доставка не нужна</span><span lang="en">Digital product, nothing is shipped</span></li>
+          </ul></div>
+          <div><h3 lang="ru">Возврат и отмена</h3><h3 lang="en">Refunds and cancellation</h3><ul>
+            <li><span lang="ru">Подписку можно отменить в любой момент в настройках магазина</span><span lang="en">A subscription can be cancelled at any time in the store settings</span></li>
+            <li><span lang="ru">Доступ остаётся до конца оплаченного срока</span><span lang="en">Access stays until the end of the paid period</span></li>
+            <li><span lang="ru">Возврат денег: по правилам App Store, Google Play или платёжного сервиса</span><span lang="en">Refunds follow the rules of the App Store, Google Play or the payment service</span></li>
+          </ul></div>
+          <div><h3 lang="ru">Контакты и реквизиты</h3><h3 lang="en">Contact and business details</h3><ul>
+            <li><a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a></li>
+            <li><span lang="ru"><strong>Самозанятый:</strong><br>Бабаян Михаил Гарикович<br>ИНН: 616117760374</span><span lang="en"><strong>Sole proprietor (self-employed, Russia):</strong><br>Mikhail Babayan<br>Tax ID (INN): 616117760374</span></li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="/legal/"><span lang="ru">Политика конфиденциальности</span><span lang="en">Privacy Policy</span></a>
+      <a href="/legal/#terms"><span lang="ru">Условия использования</span><span lang="en">Terms of Use</span></a>
+      <a href="#delete-account"><span lang="ru">Удаление аккаунта</span><span lang="en">Delete account</span></a>
+      <!-- FreeKassa asks its shops for a link. Their old badge picture answers 404. -->
+      <a href="https://freekassa.net" rel="noopener" target="_blank">FreeKassa</a>
+      <p class="small" lang="ru">© 2026 Third Eye Whisper. Все права защищены.</p><p class="small" lang="en">© 2026 Third Eye Whisper. All rights reserved.</p>
+      <p class="small" lang="ru">Для размышления и развлечения · 13+</p><p class="small" lang="en">For reflection and entertainment · 13+</p>
     </div>
-  </div>
+  </footer>
 
-  <div class="stars" id="stars"></div>
-  <div class="aurora" id="aurora"></div>
-  <div class="progress" id="progress"></div>
+  <script type="module">
+    // [number, [name, essence, step] in Russian, the same in English], word for word from the deck of the app.
+    const DECK = [[0,["Шут","Первый шаг туда, где у тебя ещё нет ни опыта, ни гарантий.","Сделай одну вещь впервые: новый маршрут, блюдо или вопрос незнакомому человеку."],["The Fool","Taking a first step where you have neither experience nor guarantees.","Do one thing for the first time: a new route, a dish, a question to a stranger."]],[1,["Маг","Всё нужное уже под рукой, и осталось только начать.","Выложи на стол всё для отложенного дела и поработай над ним десять минут."],["The Magician","Having every tool at hand already and only needing to begin.","Lay out everything a postponed task needs and work on it for ten minutes."]],[2,["Верховная Жрица","Знание, которое приходит в тишине, раньше доводов и слов.","Задай себе один вопрос и скажи вслух первый ответ, не обдумывая его."],["The High Priestess","Knowing that arrives in quiet, before any arguments or words.","Ask yourself one question and say the first answer aloud, without weighing it."]],[3,["Императрица","Щедрость, от которой растёт всё: дела, люди и ты вместе с ними.","Приготовь или купи себе что-нибудь вкусное и съешь это сидя, без телефона."],["The Empress","Nurturing that makes things grow: projects, people, and you with them.","Cook or buy yourself something tasty and eat it sitting down, with no phone."]],[7,["Колесница","Движение к цели, когда тянет в разные стороны, а править тебе.","Выбери одну цель на завтра и закрой все вкладки, которые к ней не относятся."],["The Chariot","Moving toward a goal while pulled two ways, with you steering.","Pick one goal for tomorrow and close every tab that does not serve it."]],[8,["Сила","Спокойная смелость: справляться с собой лаской, а не напором.","Про один сегодняшний промах скажи себе то, что обычно говорят другу."],["Strength","Quiet courage: handling yourself with patience, not pressure.","About one slip from today, tell yourself what people usually tell a friend."]],[9,["Отшельник","Добровольное одиночество, в котором ответ ищут внутри, а не у других.","Пройдись десять минут без телефона и музыки, просто глядя по сторонам."],["The Hermit","Chosen time alone, when answers are sought inside, not from others.","Walk for ten minutes with no phone and no music, just looking around."]],[10,["Колесо Фортуны","Перемены, которые приходят не по расписанию и не спрашивают тебя.","Раздели лист пополам: что сейчас зависит от тебя, а что нет. По три пункта."],["Wheel of Fortune","Change that keeps its own schedule and does not ask your consent.","Split a page in two: what depends on you now and what does not. Three each."]],[11,["Справедливость","У каждого решения есть цена, и честнее признать её сразу.","Напиши одно сообщение, в котором признаёшь свою часть в недавнем споре."],["Justice","Every choice has a price, and owning it early is the honest move.","Send one message that owns your part in a recent disagreement."]],[13,["Смерть","Честный конец главы, без которого следующая не начнётся.","Удали или выброси одну отслужившую вещь: файл, подписку, старую футболку."],["Death","An honest end to a chapter, so the next one has room to begin.","Delete or bin one thing past its time: a file, a subscription, an old shirt."]],[14,["Умеренность","Искусство смешивать крайности в пропорции, которая тебе подходит.","Сделай одно привычное дело вдвое медленнее: завари чай, пройдись, поешь."],["Temperance","The art of mixing extremes in a proportion that actually suits you.","Do one ordinary thing at half your usual speed: make tea, take a walk, eat."]],[18,["Луна","Время, когда видно плохо и воображение дорисовывает худшее.","Выпиши одну тревогу на бумагу и рядом отметь, что в ней факт, а что догадка."],["The Moon","Poor visibility, and an imagination busy filling in the worst.","Write one worry on paper and mark beside it what is fact and what is a guess."]]];
+    const $ = (id) => document.getElementById(id);
+    const root = document.documentElement;
+    const art = (n) => [`/art/major_${n}.webp`, `/art/major_${n}_m.webp`];
+    for (let i = DECK.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [DECK[i], DECK[j]] = [DECK[j], DECK[i]]; }
 
-  <nav class="nav" id="nav">
-    <a href="#try" data-i18n="nav.try"></a>
-    <a href="#features" data-i18n="nav.features"></a>
-    <a href="#how" data-i18n="nav.how"></a>
-    <a href="#pricing" data-i18n="nav.pricing"></a>
-    <a href="#lines" data-i18n="nav.lines"></a>
-    <a href="#faq" data-i18n="nav.faq"></a>
-  </nav>
-
-  <div class="lang-switch" id="langSwitch">
-    <button type="button" data-lang="ru" class="active">RU</button>
-    <button type="button" data-lang="en">EN</button>
-  </div>
-
-  <div id="mainContent">
-
-    <header class="reveal">
-      <h1>Third Eye Whisper</h1>
-      <p class="tagline" data-i18n="header.tagline"></p>
-    </header>
-
-    <section class="hero-section reveal">
-      <p data-i18n="hero.text"></p>
-      <div class="download-buttons">
-        <a href="#" class="download-btn disabled"><span>▶</span> Google Play</a>
-        <a href="#" class="download-btn ios disabled"><span></span> App Store</a>
-      </div>
-      <p class="soon-note" data-i18n="hero.soon"></p>
-    </section>
-
-    <!-- INTERACTIVE CARD DRAW -->
-    <section class="reveal" id="try">
-      <h2 data-i18n="demo.title"></h2>
-      <p class="section-lead" data-i18n="demo.lead"></p>
-      <div class="demo-wrap">
-        <div class="demo-deck" id="deck"></div>
-        <p class="demo-hint" id="demoHint"></p>
-        <button type="button" class="demo-again" id="demoAgain" data-i18n="demo.again"></button>
-      </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="reveal" style="padding-top:0">
-      <div class="stats">
-        <div class="stat"><div class="num" data-count="78">0</div><div class="lbl" data-i18n="stat.cards"></div></div>
-        <div class="stat"><div class="num" data-count="22">0</div><div class="lbl" data-i18n="stat.energies"></div></div>
-        <div class="stat"><div class="num" data-count="8">0</div><div class="lbl" data-i18n="stat.spreads"></div></div>
-        <div class="stat"><div class="num" data-count="2">0</div><div class="lbl" data-i18n="stat.langs"></div></div>
-      </div>
-    </section>
-
-    <section class="reveal" id="features">
-      <h2 data-i18n="features.title"></h2>
-      <div class="features-grid">
-        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24Q24 4 45 24Q24 44 3 24Z"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></div><h3 data-i18n="feat.daily.t"></h3><p data-i18n="feat.daily.d"></p></div>
-        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M31 6A19 19 0 1 0 42 32A15 15 0 0 1 31 6Z"/></svg></div><h3 data-i18n="feat.sky.t"></h3><p data-i18n="feat.sky.d"></p></div>
-        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="24" r="13"/><circle cx="30" cy="24" r="13"/></svg></div><h3 data-i18n="feat.people.t"></h3><p data-i18n="feat.people.d"></p></div>
-        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="5" width="24" height="38" rx="4"/><path d="M24 15L27 24L24 33L21 24Z"/></svg></div><h3 data-i18n="feat.ask.t"></h3><p data-i18n="feat.ask.d"></p></div>
-        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L44 24L24 44L4 24Z"/><path d="M10 10H38V38H10Z"/><circle cx="24" cy="24" r="4"/></svg></div><h3 data-i18n="feat.spreads.t"></h3><p data-i18n="feat.spreads.d"></p></div>
-        <div class="feature-card tilt"><div class="feature-icon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M19 14H29M19 21H29M19 28H25"/></svg></div><h3 data-i18n="feat.journal.t"></h3><p data-i18n="feat.journal.d"></p></div>
-      </div>
-    </section>
-
-    <section class="reveal" id="how">
-      <h2 data-i18n="how.title"></h2>
-      <div class="steps">
-        <div class="step"><div class="step-number">1</div><div class="step-content"><h3 data-i18n="how.1.t"></h3><p data-i18n="how.1.d"></p></div></div>
-        <div class="step"><div class="step-number">2</div><div class="step-content"><h3 data-i18n="how.2.t"></h3><p data-i18n="how.2.d"></p></div></div>
-        <div class="step"><div class="step-number">3</div><div class="step-content"><h3 data-i18n="how.3.t"></h3><p data-i18n="how.3.d"></p></div></div>
-        <div class="step"><div class="step-number">4</div><div class="step-content"><h3 data-i18n="how.4.t"></h3><p data-i18n="how.4.d"></p></div></div>
-      </div>
-    </section>
-
-    <section class="reveal" id="pricing">
-      <h2 data-i18n="price.title"></h2>
-      <p class="section-lead" data-i18n="price.lead"></p>
-      <div class="pricing-grid">
-        <div class="pricing-card">
-          <h3 data-i18n="price.free.t"></h3>
-          <div class="price" data-i18n-html="price.free.amount"></div>
-          <div class="price-alt" data-i18n="price.free.alt"></div>
-          <ul>
-            <li data-i18n="price.free.1"></li><li data-i18n="price.free.2"></li>
-            <li data-i18n="price.free.3"></li><li data-i18n="price.free.4"></li>
-          </ul>
-        </div>
-        <div class="pricing-card featured">
-          <div class="badge" data-i18n="price.badge"></div>
-          <h3 data-i18n="price.year.t"></h3>
-          <div class="price" data-i18n-html="price.year.amount"></div>
-          <div class="price-alt" data-i18n="price.year.alt"></div>
-          <ul>
-            <li data-i18n="price.year.1"></li><li data-i18n="price.year.2"></li>
-            <li data-i18n="price.year.3"></li>
-          </ul>
-        </div>
-        <div class="pricing-card">
-          <h3 data-i18n="price.month.t"></h3>
-          <div class="price" data-i18n-html="price.month.amount"></div>
-          <div class="price-alt" data-i18n="price.month.alt"></div>
-          <ul>
-            <li data-i18n="price.month.1"></li><li data-i18n="price.month.2"></li>
-            <li data-i18n="price.month.3"></li>
-          </ul>
-        </div>
-      </div>
-      <p class="pay-abroad" data-i18n-html="price.abroad"></p>
-      <div class="sub-terms" data-i18n-html="price.terms"></div>
-    </section>
-
-    <!-- LINES FROM THE DECK (word for word from the deck files of the app) -->
-    <section class="reveal" id="lines">
-      <h2 data-i18n="lines.title"></h2>
-      <div class="tst-viewport">
-        <div class="tst-track" id="tstTrack">
-          <div class="tst"><p data-i18n="lines.1.text"></p><div class="who" data-i18n="lines.1.who"></div></div>
-          <div class="tst"><p data-i18n="lines.2.text"></p><div class="who" data-i18n="lines.2.who"></div></div>
-          <div class="tst"><p data-i18n="lines.3.text"></p><div class="who" data-i18n="lines.3.who"></div></div>
-        </div>
-      </div>
-      <div class="tst-dots" id="tstDots">
-        <button type="button" class="active" aria-label="1"></button>
-        <button type="button" aria-label="2"></button>
-        <button type="button" aria-label="3"></button>
-      </div>
-    </section>
-
-    <section class="reveal" id="faq">
-      <h2 data-i18n="faq.title"></h2>
-      <div class="faq-list">
-        <div class="faq-item"><div class="faq-question" data-i18n="faq.1.q"></div><div class="faq-answer" data-i18n="faq.1.a"></div></div>
-        <div class="faq-item"><div class="faq-question" data-i18n="faq.2.q"></div><div class="faq-answer" data-i18n="faq.2.a"></div></div>
-        <div class="faq-item"><div class="faq-question" data-i18n="faq.3.q"></div><div class="faq-answer" data-i18n="faq.3.a"></div></div>
-        <div class="faq-item"><div class="faq-question" data-i18n="faq.4.q"></div><div class="faq-answer" data-i18n="faq.4.a"></div></div>
-        <div class="faq-item"><div class="faq-question" data-i18n="faq.5.q"></div><div class="faq-answer" data-i18n="faq.5.a"></div></div>
-        <div class="faq-item"><div class="faq-question" data-i18n="faq.6.q"></div><div class="faq-answer" data-i18n="faq.6.a"></div></div>
-      </div>
-    </section>
-
-    <section class="cta-section reveal">
-      <h2 data-i18n="cta.title"></h2>
-      <p data-i18n="cta.text"></p>
-      <div class="download-buttons">
-        <a href="#" class="download-btn disabled"><span>▶</span> Google Play</a>
-        <a href="#" class="download-btn ios disabled"><span></span> App Store</a>
-      </div>
-    </section>
-
-    <section class="reveal" id="delete-account">
-      <h2 data-i18n="del.title"></h2>
-      <div class="delete-card">
-        <p data-i18n="del.lead"></p>
-        <ol><li data-i18n="del.1"></li><li data-i18n="del.2"></li><li data-i18n="del.3"></li></ol>
-        <p data-i18n-html="del.alt"></p>
-        <p class="note" data-i18n-html="del.note"></p>
-      </div>
-    </section>
-
-    <section class="reveal" id="info">
-      <h2 data-i18n="info.title"></h2>
-      <div class="legal-grid">
-        <div class="legal-block">
-          <h4 data-i18n="info.service.t"></h4>
-          <p data-i18n="info.service.d"></p>
-          <ul><li data-i18n="info.service.1"></li><li data-i18n="info.service.2"></li><li data-i18n="info.service.3"></li></ul>
-        </div>
-        <div class="legal-block">
-          <h4 data-i18n="info.pay.t"></h4>
-          <ul><li data-i18n="info.pay.1"></li><li data-i18n="info.pay.2"></li><li data-i18n="info.pay.3"></li><li data-i18n="info.pay.4"></li></ul>
-        </div>
-        <div class="legal-block">
-          <h4 data-i18n="info.refund.t"></h4>
-          <ul><li data-i18n="info.refund.1"></li><li data-i18n="info.refund.2"></li><li data-i18n="info.refund.3"></li></ul>
-        </div>
-        <div class="legal-block">
-          <h4 data-i18n="info.contact.t"></h4>
-          <ul><li data-i18n-html="info.contact.1"></li><li data-i18n-html="info.contact.2"></li><li data-i18n-html="info.contact.3"></li></ul>
-          <p class="req" data-i18n-html="info.contact.req"></p>
-        </div>
-      </div>
-    </section>
-
-    <footer class="reveal">
-      <div class="social-links"><a href="mailto:support@thirdeyewhisper.com" title="Email"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M6 13L24 27L42 13"/></svg></a></div>
-      <div class="footer-nav">
-        <a href="/legal/" data-i18n="footer.privacy"></a> ·
-        <a href="/legal/#terms" data-i18n="footer.terms"></a> ·
-        <a href="#delete-account" data-i18n="footer.delete"></a>
-      </div>
-      <p data-i18n="footer.rights"></p>
-      <!-- FreeKassa merchant badge: required by their shop moderation -->
-      <div class="footer-payments">
-        <a href="https://freekassa.net" rel="noopener" target="_blank" title="FreeKassa">
-          <img src="https://cdn.freekassa.net/images/logos/banners/f/big-dark-1.png"
-               alt="FreeKassa: приём платежей" loading="lazy" />
-        </a>
-      </div>
-      <div class="footer-legal">
-        <p data-i18n="footer.disclaimer"></p>
-        <p data-i18n-html="footer.req"></p>
-      </div>
-    </footer>
-  </div>
-
-  <button type="button" class="to-top" id="toTop" aria-label="Up">↑</button>
-
-  <script>
-  /* ---------- Cards of the draw demo: names and lines are taken word for word from the deck of the app ---------- */
-  const CARDS = [
-    { n: '0', ru: ['Шут', 'Первый шаг туда, где у тебя ещё нет ни опыта, ни гарантий.'], en: ['The Fool', 'Taking a first step where you have neither experience nor guarantees.'] },
-    { n: 'I', ru: ['Маг', 'Всё нужное уже под рукой, и осталось только начать.'], en: ['The Magician', 'Having every tool at hand already and only needing to begin.'] },
-    { n: 'II', ru: ['Верховная Жрица', 'Знание, которое приходит в тишине, раньше доводов и слов.'], en: ['The High Priestess', 'Knowing that arrives in quiet, before any arguments or words.'] },
-    { n: 'III', ru: ['Императрица', 'Щедрость, от которой растёт всё: дела, люди и ты вместе с ними.'], en: ['The Empress', 'Nurturing that makes things grow: projects, people, and you with them.'] },
-    { n: 'VI', ru: ['Влюблённые', 'Выбор сердцем, после которого уже не выйдет стоять в стороне.'], en: ['The Lovers', 'A choice of the heart that leaves no room for sitting on the fence.'] },
-    { n: 'VIII', ru: ['Сила', 'Спокойная смелость: справляться с собой лаской, а не напором.'], en: ['Strength', 'Quiet courage: handling yourself with patience, not pressure.'] },
-    { n: 'IX', ru: ['Отшельник', 'Добровольное одиночество, в котором ответ ищут внутри, а не у других.'], en: ['The Hermit', 'Chosen time alone, when answers are sought inside, not from others.'] },
-    { n: 'X', ru: ['Колесо Фортуны', 'Перемены, которые приходят не по расписанию и не спрашивают тебя.'], en: ['Wheel of Fortune', 'Change that keeps its own schedule and does not ask your consent.'] },
-    { n: 'XVII', ru: ['Звезда', 'Тихое восстановление после трудной полосы: снова чего-то хочется.'], en: ['The Star', 'Quiet recovery after a hard stretch: you want things again.'] },
-    { n: 'XIX', ru: ['Солнце', 'Простая радость, которой не нужно ни повода, ни оправдания.'], en: ['The Sun', 'Plain joy that needs neither an occasion nor an excuse.'] },
-    { n: 'XXI', ru: ['Мир', 'Завершённый круг: дело доведено, и можно признать, что получилось.'], en: ['The World', 'A circle completed: the thing is done and you may admit it worked.'] },
-    { n: 'XIII', ru: ['Смерть', 'Честный конец главы, без которого следующая не начнётся.'], en: ['Death', 'An honest end to a chapter, so the next one has room to begin.'] }
-  ];
-
-  const I18N = {
-    ru: {
-      'splash.loading': 'Открываем колоду',
-      'nav.try': 'Вытянуть карту',
-      'nav.features': 'Возможности',
-      'nav.how': 'Как это работает',
-      'nav.pricing': 'Тарифы',
-      'nav.lines': 'Из колоды',
-      'nav.faq': 'Вопросы',
-
-      'header.tagline': 'Шёпот Третьего Глаза: карта и небо на каждый день',
-      'hero.text': 'Лента, которую листаешь по одной странице: карта дня, небо, твои люди и вопрос картам. Аккаунт для неё не нужен.',
-      'hero.soon': 'Приложение готовится к публикации в Google Play и App Store',
-
-      'demo.title': 'Вытяни карту',
-      'demo.lead': 'Подумай о том, что сейчас занимает тебя больше всего, и выбери одну из трёх карт.',
-      'demo.hint': 'Нажми на любую карту',
-      'demo.again': 'Вытянуть ещё раз',
-      'demo.result': 'Это строка из колоды приложения. Там карту дня нужно удержать, чтобы она открылась.',
-
-      'stat.cards': 'карт в колоде',
-      'stat.energies': 'энергии матрицы',
-      'stat.spreads': 'раскладов таро',
-      'stat.langs': 'языка интерфейса',
-
-      'features.title': 'Возможности',
-      'feat.daily.t': 'Карта дня',
-      'feat.daily.d': 'Удержи карту, чтобы открыть её. Выбери, что взять с собой, и запечатай день. Вечером можно отметить, попала ли она.',
-      'feat.sky.t': 'Небо дня',
-      'feat.sky.d': 'Где сегодня Луна и планеты и как они встречаются с твоим небом. Нужна только дата рождения, всё считает телефон.',
-      'feat.people.t': 'Твои люди',
-      'feat.people.d': 'Добавь близкого человека и посмотри, какой у вас сегодня день и что есть между вами.',
-      'feat.ask.t': 'Вопрос картам',
-      'feat.ask.d': 'Напиши вопрос своими словами и открой три карты: суть, помеха и шаг. Позже к вопросу можно вернуться и отметить, что изменилось.',
-      'feat.spreads.t': 'Расклады и матрица',
-      'feat.spreads.d': 'Восемь раскладов, от карты дня до Кельтского креста, и матрица по дате рождения. Для них нужен аккаунт.',
-      'feat.journal.t': 'Дневник и виджет',
-      'feat.journal.d': 'Дни, вопросы и сохранённые шёпоты собираются в дневник. Карту дня показывает виджет на главном экране.',
-
-      'how.title': 'Как это работает',
-      'how.1.t': 'Открой карту дня',
-      'how.1.d': 'Удержи карту, прочитай её суть и шаг на сегодня, запечатай день.',
-      'how.2.t': 'Листай дальше',
-      'how.2.d': 'За картой идут небо, твои люди, вопрос картам, шёпоты и короткие уроки о картах.',
-      'how.3.t': 'Сохрани своё',
-      'how.3.d': 'Строку, которая попала в точку, можно сохранить или отправить другу.',
-      'how.4.t': 'Вернись вечером',
-      'how.4.d': 'Отметь, попала ли карта. Ответ останется в дневнике, его видишь только ты.',
-
-      'price.title': 'Тарифы',
-      'price.lead': 'Лента бесплатна и одинакова для всех. Premium открывает все расклады и всю матрицу.',
-      'price.badge': 'Выгода 22%',
-      'price.free.t': 'Бесплатно',
-      'price.free.amount': '0 ₽',
-      'price.free.alt': 'без подписки',
-      'price.free.1': 'Вся лента: карта дня, небо, люди, вопросы',
-      'price.free.2': 'Дневник и виджет',
-      'price.free.3': 'Три расклада таро',
-      'price.free.4': 'Матрица: семь толкований из тринадцати',
-      'price.year.t': 'Premium на год',
-      'price.year.amount': '14 000 ₽ <span>/ год</span>',
-      'price.year.alt': '≈ 1 167 ₽ в месяц',
-      'price.year.1': 'Всё, что в Premium на месяц',
-      'price.year.2': 'Примерно на 22% дешевле помесячной оплаты',
-      'price.year.3': 'Один платёж за весь год',
-      'price.month.t': 'Premium на месяц',
-      'price.month.amount': '1 500 ₽ <span>/ месяц</span>',
-      'price.month.alt': 'на Android есть и неделя за 99 ₽',
-      'price.month.1': 'Все восемь раскладов таро, среди них Кельтский крест, «Отношения» и «Выбор между путями»',
-      'price.month.2': 'Все тринадцать толкований матрицы',
-      'price.month.3': 'Всё, что есть бесплатно',
-      'price.abroad': 'Ты не в России? <a href="/premium.html">Купи Premium зарубежной картой</a>: Visa, Mastercard, PayPal, Apple Pay или Google Pay.',
-      'price.terms': '<strong>Условия.</strong> Подписка App Store или Google Play продлевается сама, пока ты её не отменишь. Отменить её можно в любой момент в настройках магазина, доступ остаётся до конца оплаченного срока. Оплата в приложении через FreeKassa, Telegram Wallet или USDT даёт Premium на выбранный срок и сама не повторяется. Подписка, купленная на сайте через Paddle, тоже продлевается сама. Отменить её можно по ссылке из письма Paddle. Цены в рублях указаны для России, в других странах сумма зависит от налогов и курса.',
-
-      'lines.title': 'Из колоды',
-      'lines.1.text': 'Мягкость не уступка. Спокойный голос слышат там, где от крика давно закрылись.',
-      'lines.1.who': 'Сила, шёпот о любви',
-      'lines.2.text': 'Идее нужно время вызреть, как тесту подойти. Накрой и не трогай до завтра.',
-      'lines.2.who': 'Императрица, шёпот о деле',
-      'lines.3.text': 'Тебе хорошо, и первым делом ты ищешь, что с этим не так. Ничего. Бывает просто хорошо.',
-      'lines.3.who': 'Солнце, шёпот о тебе',
-
-      'faq.title': 'Частые вопросы',
-      'faq.1.q': 'Приложение бесплатное?',
-      'faq.1.a': 'Лента, дневник и виджет бесплатны. С аккаунтом бесплатно работают три расклада и матрица, в ней открыты семь толкований из тринадцати. Premium открывает ещё пять раскладов и остальные шесть толкований матрицы.',
-      'faq.2.q': 'Откуда берутся толкования?',
-      'faq.2.a': 'Тексты ленты написаны заранее для всех 78 карт. Телефон выбирает их по карте, небу и твоему вопросу. Толкования раскладов и матрицы пишет языковая модель OpenAI, в них бывают ошибки. Карты помогают подумать, но не заменяют совет врача, юриста или психолога.',
-      'faq.3.q': 'Что происходит с моими данными?',
-      'faq.3.a': 'Вопросы, люди и данные рождения, которые ты вводишь в ленте, остаются на телефоне. Профиль аккаунта с датой рождения и расклады хранятся на нашем сервере. Вопрос расклада и дата рождения для матрицы передаются в OpenAI. На Android работают статистика и отчёты о сбоях Google Firebase. Полный список есть в политике конфиденциальности.',
-      'faq.4.q': 'Как удалить аккаунт?',
-      'faq.4.a': 'Открой «Настройки» и выбери «Удалить аккаунт». С сервера сразу стираются аккаунт, профиль, расклады и записи об оплате. Лента остаётся на телефоне, её стирает удаление приложения.',
-      'faq.5.q': 'Как отменить подписку?',
-      'faq.5.a': 'Подписку App Store или Google Play отменяют в настройках магазина, подписку с сайта по ссылке из письма Paddle. Оплата через FreeKassa, Telegram Wallet или USDT сама не продлевается. Удаление аккаунта подписку не отменяет.',
-      'faq.6.q': 'Со скольких лет можно пользоваться?',
-      'faq.6.a': 'С 13 лет.',
-
-      'cta.title': 'Открой свою карту дня',
-      'cta.text': 'Лента открывается сразу, без регистрации.',
-
-      'del.title': 'Удаление аккаунта и данных',
-      'del.lead': 'Удалить аккаунт можно прямо в приложении:',
-      'del.1': 'Нажми на глаз вверху ленты и открой «Настройки»',
-      'del.2': 'Выбери «Удалить аккаунт»',
-      'del.3': 'Подтверди удаление',
-      'del.alt': 'Если приложения нет под рукой, напиши на <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a> с адреса, на который записан аккаунт. Мы удалим данные в течение 30 дней.',
-      'del.note': '<strong>Что стирается на сервере:</strong> аккаунт с адресом почты, запросы ссылки для входа, профиль, расклады, записи о Premium и платежах, push-токены. <strong>Что остаётся:</strong> лента и дневник на телефоне, их стирает удаление приложения. Полный список есть в <a href="/legal/#delete">политике конфиденциальности</a>. Подписку нужно отменить отдельно.',
-
-      'info.title': 'Информация',
-      'info.service.t': 'Описание услуги',
-      'info.service.d': 'Third Eye Whisper, мобильное приложение для iOS и Android: лента с картами таро и небом, расклады и матрица по дате рождения.',
-      'info.service.1': '• Бесплатно: лента, дневник, виджет, три расклада, матрица',
-      'info.service.2': '• Premium 1 500 ₽ за месяц: все восемь раскладов и вся матрица',
-      'info.service.3': '• Premium 14 000 ₽ за год: то же, дешевле примерно на 22%',
-      'info.pay.t': 'Оплата и доступ',
-      'info.pay.1': '• iPhone: App Store. Android: FreeKassa, Telegram Wallet или USDT, в английской версии Google Play. На сайте: Paddle',
-      'info.pay.2': '• Доступ открывается после подтверждения оплаты',
-      'info.pay.3': '• Подписка магазина и подписка, купленная на сайте, продлеваются сами, оплата через FreeKassa, Telegram Wallet или USDT нет',
-      'info.pay.4': '• Товар цифровой, доставка не нужна',
-      'info.refund.t': 'Возврат и отмена',
-      'info.refund.1': '• Подписку можно отменить в любой момент: в настройках магазина или по ссылке из письма Paddle',
-      'info.refund.2': '• Доступ остаётся до конца оплаченного срока',
-      'info.refund.3': '• Возврат денег: по правилам App Store, Google Play или платёжного сервиса',
-      'info.contact.t': 'Контакты и реквизиты',
-      'info.contact.1': '• Почта: <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a>',
-      'info.contact.2': '• Политика конфиденциальности: <a href="/legal/">thirdeyewhisper.com/legal</a>',
-      'info.contact.3': '• Условия использования: <a href="/legal/#terms">thirdeyewhisper.com/legal#terms</a>',
-      'info.contact.req': '<strong>Самозанятый:</strong><br>Бабаян Михаил Гарикович<br>ИНН: 616117760374',
-
-      'footer.privacy': 'Политика конфиденциальности',
-      'footer.terms': 'Условия использования',
-      'footer.delete': 'Удаление аккаунта',
-      'footer.rights': '© 2026 Third Eye Whisper. Все права защищены.',
-      'footer.disclaimer': 'Для размышления и развлечения · 13+',
-      'footer.req': 'Самозанятый: Бабаян Михаил Гарикович · ИНН: 616117760374'
-    },
-
-    en: {
-      'splash.loading': 'Opening the deck',
-      'nav.try': 'Draw a card',
-      'nav.features': 'Features',
-      'nav.how': 'How it works',
-      'nav.pricing': 'Pricing',
-      'nav.lines': 'From the deck',
-      'nav.faq': 'FAQ',
-
-      'header.tagline': 'A card and a sky for every day',
-      'hero.text': 'A feed you turn one page at a time: the card of the day, the sky, your people and a question for the cards. It needs no account.',
-      'hero.soon': 'The app is being prepared for Google Play and the App Store',
-
-      'demo.title': 'Draw a card',
-      'demo.lead': 'Think about what is on your mind most right now, then pick one of the three cards.',
-      'demo.hint': 'Tap any card',
-      'demo.again': 'Draw again',
-      'demo.result': 'This line is from the deck of the app. There you hold the card of the day to open it.',
-
-      'stat.cards': 'cards in the deck',
-      'stat.energies': 'matrix energies',
-      'stat.spreads': 'tarot spreads',
-      'stat.langs': 'interface languages',
-
-      'features.title': 'Features',
-      'feat.daily.t': 'Card of the day',
-      'feat.daily.d': 'Hold the card to open it. Choose what to carry with you and seal the day. In the evening you can mark whether it fit.',
-      'feat.sky.t': 'The sky today',
-      'feat.sky.d': 'Where the Moon and planets are today and how they meet your own sky. Only a birth date is needed, and the phone works it all out.',
-      'feat.people.t': 'Your people',
-      'feat.people.d': 'Add someone close and see what kind of day the two of you have and what is between you.',
-      'feat.ask.t': 'A question for the cards',
-      'feat.ask.d': 'Write a question in your own words and open three cards: the heart of it, what stands in the way and the step. Later you can come back and mark what changed.',
-      'feat.spreads.t': 'Spreads and the matrix',
-      'feat.spreads.d': 'Eight spreads, from the card of the day to the Celtic Cross, and a matrix based on the birth date. These need an account.',
-      'feat.journal.t': 'Journal and widget',
-      'feat.journal.d': 'Days, questions and kept whispers gather in the journal. A home screen widget shows the card of the day.',
-
-      'how.title': 'How it works',
-      'how.1.t': 'Open the card of the day',
-      'how.1.d': 'Hold the card, read its essence and the step for today, then seal the day.',
-      'how.2.t': 'Keep turning',
-      'how.2.d': 'After the card come the sky, your people, a question for the cards, whispers and short lessons about the cards.',
-      'how.3.t': 'Keep what is yours',
-      'how.3.d': 'A line that is spot on can be kept or sent to a friend.',
-      'how.4.t': 'Come back in the evening',
-      'how.4.d': 'Mark whether the card fit. The answer stays in the journal, and only you can see it.',
-
-      'price.title': 'Pricing',
-      'price.lead': 'The feed is free and the same for everyone. Premium opens all the spreads and the whole matrix.',
-      'price.badge': 'Save 22%',
-      'price.free.t': 'Free',
-      'price.free.amount': '$0',
-      'price.free.alt': 'no subscription',
-      'price.free.1': 'The whole feed: card of the day, sky, people, questions',
-      'price.free.2': 'Journal and widget',
-      'price.free.3': 'Three tarot spreads',
-      'price.free.4': 'The matrix: seven readings out of thirteen',
-      'price.year.t': 'Premium for a year',
-      'price.year.amount': '$139.99 <span>/ year</span>',
-      'price.year.alt': '≈ $11.67 per month',
-      'price.year.1': 'Everything in monthly Premium',
-      'price.year.2': 'Around 22% cheaper than paying monthly',
-      'price.year.3': 'One payment for the whole year',
-      'price.month.t': 'Premium for a month',
-      'price.month.amount': '$14.99 <span>/ month</span>',
-      'price.month.alt': 'for one month',
-      'price.month.1': 'All eight tarot spreads, among them the Celtic Cross, Relationship and Decision',
-      'price.month.2': 'All thirteen readings of the matrix',
-      'price.month.3': 'Everything that is free',
-      'price.abroad': 'Prefer to pay on the web? <a href="/premium.html">Buy Premium with your card</a>: Visa, Mastercard, PayPal, Apple Pay or Google Pay.',
-      'price.terms': '<strong>Terms.</strong> An App Store or Google Play subscription renews by itself until you cancel it. You can cancel it at any time in the store settings, and access stays until the end of the paid period. A payment in the app through FreeKassa, Telegram Wallet or USDT gives Premium for the chosen period and does not repeat by itself. A subscription bought on the site through Paddle also renews by itself. You can cancel it through the link in the email from Paddle. Prices are in US dollars, and the total in your country depends on taxes and the exchange rate.',
-
-      'lines.title': 'From the deck',
-      'lines.1.text': 'Softness is not surrender. A calm voice gets heard where people shut out shouting long ago.',
-      'lines.1.who': 'Strength, a whisper about love',
-      'lines.2.text': 'An idea needs time to rise, like dough. Cover it and leave it alone until tomorrow.',
-      'lines.2.who': 'The Empress, a whisper about work',
-      'lines.3.text': 'Things feel good, and your first move is to look for the catch. There is none. Sometimes it is just good.',
-      'lines.3.who': 'The Sun, a whisper about you',
-
-      'faq.title': 'Frequently asked questions',
-      'faq.1.q': 'Is the app free?',
-      'faq.1.a': 'The feed, the journal and the widget are free. With an account, three spreads and the matrix are free too, with seven of its thirteen readings open. Premium opens five more spreads and the other six readings of the matrix.',
-      'faq.2.q': 'Where do the readings come from?',
-      'faq.2.a': 'The texts of the feed are written in advance for all 78 cards. The phone picks them by the card, the sky and your question. Readings of spreads and the matrix are written by an OpenAI language model, and they can contain mistakes. Cards help you think, but they do not replace advice from a doctor, a lawyer or a psychologist.',
-      'faq.3.q': 'What happens to my data?',
-      'faq.3.a': 'The questions, people and birth details you enter in the feed stay on the phone. The account profile with the birth date and the spreads are kept on our server. The question of a spread and the birth date for the matrix are passed to OpenAI. On Android, Google Firebase statistics and crash reports are running. The full list is in the privacy policy.',
-      'faq.4.q': 'How do I delete my account?',
-      'faq.4.a': 'Open "Settings" and choose "Delete account". The account, profile, spreads and payment records are erased from the server at once. The feed stays on the phone, and deleting the app erases it.',
-      'faq.5.q': 'How do I cancel a subscription?',
-      'faq.5.a': 'An App Store or Google Play subscription is cancelled in the store settings, and a subscription from the site through the link in the email from Paddle. A payment through FreeKassa, Telegram Wallet or USDT does not renew by itself. Deleting the account does not cancel a subscription.',
-      'faq.6.q': 'Is there an age limit?',
-      'faq.6.a': 'The app may be used from the age of 13.',
-
-      'cta.title': 'Open your card of the day',
-      'cta.text': 'The feed opens right away, with no registration.',
-
-      'del.title': 'Deleting the account and data',
-      'del.lead': 'You can delete the account right in the app:',
-      'del.1': 'Tap the eye at the top of the feed and open "Settings"',
-      'del.2': 'Choose "Delete account"',
-      'del.3': 'Confirm the deletion',
-      'del.alt': 'If you do not have the app at hand, write to <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a> from the address the account is registered to. We will delete the data within 30 days.',
-      'del.note': '<strong>What is erased on the server:</strong> the account with its email address, requests for a sign-in link, the profile, spreads, records of Premium and payments, push tokens. <strong>What is left:</strong> the feed and the journal on the phone, which deleting the app erases. The full list is in the <a href="/legal/#delete">privacy policy</a>. A subscription has to be cancelled separately.',
-
-      'info.title': 'Information',
-      'info.service.t': 'What the service is',
-      'info.service.d': 'Third Eye Whisper is a mobile app for iOS and Android: a feed with tarot cards and the sky, spreads and a matrix based on the birth date.',
-      'info.service.1': '• Free: the feed, journal, widget, three spreads, matrix',
-      'info.service.2': '• Premium $14.99 for a month: all eight spreads and the whole matrix',
-      'info.service.3': '• Premium $139.99 for a year: the same, around 22% cheaper',
-      'info.pay.t': 'Payment and access',
-      'info.pay.1': '• iPhone: App Store. Android: Google Play, and in the Russian version FreeKassa, Telegram Wallet or USDT. This site: Paddle',
-      'info.pay.2': '• Access opens after the payment is confirmed',
-      'info.pay.3': '• A store subscription and a subscription bought on the site renew by themselves, a payment through FreeKassa, Telegram Wallet or USDT does not',
-      'info.pay.4': '• Digital product, nothing is shipped',
-      'info.refund.t': 'Refunds and cancellation',
-      'info.refund.1': '• A subscription can be cancelled at any time: in the store settings or through the link in the email from Paddle',
-      'info.refund.2': '• Access stays until the end of the paid period',
-      'info.refund.3': '• Refunds follow the rules of the App Store, Google Play or the payment service',
-      'info.contact.t': 'Contact and business details',
-      'info.contact.1': '• Email: <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a>',
-      'info.contact.2': '• Privacy policy: <a href="/legal/">thirdeyewhisper.com/legal</a>',
-      'info.contact.3': '• Terms of use: <a href="/legal/#terms">thirdeyewhisper.com/legal#terms</a>',
-      'info.contact.req': '<strong>Sole proprietor (self-employed, Russia):</strong><br>Mikhail Babayan<br>Tax ID (INN): 616117760374',
-
-      'footer.privacy': 'Privacy Policy',
-      'footer.terms': 'Terms of Use',
-      'footer.delete': 'Delete account',
-      'footer.rights': '© 2026 Third Eye Whisper. All rights reserved.',
-      'footer.disclaimer': 'For reflection and entertainment · 13+',
-      'footer.req': 'Self-employed: Mikhail Babayan · Tax ID (INN): 616117760374'
+    let turn = 0, open = null, scene = null, busy = false;
+    const words = () => {
+      if (!open) return;
+      const [name, essence, step] = open[root.lang === 'ru' ? 1 : 2];
+      // A short word stays with the next one instead of hanging at the end of a line.
+      const tie = (s) => s.split(' ').reduce((line, word, i, all) => line + (all[i - 1].length < 3 ? '\u00a0' : ' ') + word);
+      $('cardName').textContent = name; $('cardEssence').textContent = tie(essence); $('cardStep').textContent = tie(step);
+    };
+    async function draw(index) {
+      if (open || busy) return;
+      busy = true;
+      const card = DECK[turn++ % DECK.length], [face, mask] = art(card[0]);
+      try {
+        if (scene) await scene.show(index ?? scene.middle, face, mask); else $('flat').src = face;
+        open = card; words();
+        $('invite').hidden = true; $('answer').hidden = false;
+      } catch (e) { turn--; }
+      busy = false;
     }
-  };
+    function again() {
+      open = null;
+      $('answer').hidden = true; $('invite').hidden = false;
+      if (scene) scene.reset(); else $('flat').src = '/art/back.webp';
+      next();
+    }
+    const next = () => scene && scene.prepare(...art(DECK[turn % DECK.length][0]));
+    $('draw').onclick = () => draw();
+    $('again').onclick = again;
 
-  /* ---------- Card draw ----------
-     Declared before applyLang() runs: applyLang() rebuilds the deck so the card
-     names follow the selected language, and const bindings are not hoisted. */
-  const deckEl = document.getElementById('deck');
-  const hintEl = document.getElementById('demoHint');
-  const againEl = document.getElementById('demoAgain');
+    addEventListener('language', words);
 
-  function pickThree() {
-    const pool = CARDS.slice();
-    const out = [];
-    while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-    return out;
-  }
+    // The phone beside the text shows the page the text is about.
+    const pages = [...$('pages').children], shots = [...$('phone').children];
+    const watch = new IntersectionObserver((all) => all.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const k = String(pages.indexOf(e.target));
+      pages.forEach((p) => p.classList.toggle('on', p === e.target));
+      shots.forEach((s) => s.classList.toggle('on', s.dataset.page === k));
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    pages.forEach((p) => watch.observe(p));
 
-  function buildDeck() {
-    if (!deckEl) return;
-    deckEl.innerHTML = '';
-    hintEl.textContent = I18N[LANG]['demo.hint'];
-    againEl.classList.remove('show');
-    pickThree().forEach(card => {
-      const [name, meaning] = card[LANG];
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'card';
-      btn.innerHTML =
-        '<div class="card-face card-front"><span class="corner tl">✦</span><span class="corner br">✦</span></div>' +
-        '<div class="card-face card-back">' +
-          '<div class="c-num">' + card.n + '</div>' +
-          '<div class="c-name">' + name + '</div>' +
-          '<div class="c-meaning">' + meaning + '</div>' +
-        '</div>';
-      btn.addEventListener('click', () => {
-        if (btn.classList.contains('flipped')) return;
-        btn.classList.add('flipped');
-        deckEl.querySelectorAll('.card').forEach(o => { if (o !== btn) o.classList.add('dimmed'); });
-        hintEl.textContent = I18N[LANG]['demo.result'];
-        againEl.classList.add('show');
+    try {
+      const { mountScene } = await import('/scene.js');
+      scene = await mountScene({
+        canvas: $('scene'), stage: $('stage'), onPick: draw,
+        backs: { art: '/art/back.webp', mask: '/art/back_m.webp' },
+        still: matchMedia('(prefers-reduced-motion: reduce)').matches
       });
-      deckEl.appendChild(btn);
-    });
-  }
-  if (againEl) againEl.addEventListener('click', buildDeck);
-
-  let LANG = 'ru';
-
-  function applyLang(lang) {
-    LANG = lang;
-    const dict = I18N[lang];
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const v = dict[el.getAttribute('data-i18n')];
-      if (v !== undefined) el.textContent = v;
-    });
-    document.querySelectorAll('[data-i18n-html]').forEach(el => {
-      const v = dict[el.getAttribute('data-i18n-html')];
-      if (v !== undefined) el.innerHTML = v;
-    });
-    document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-    try { localStorage.setItem('tew_lang', lang); } catch (e) {}
-    buildDeck();
-  }
-
-  (function initLang() {
-    let saved = null;
-    try { saved = localStorage.getItem('tew_lang'); } catch (e) {}
-    const guess = (navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en';
-    applyLang(saved || guess);
-  })();
-  document.querySelectorAll('.lang-switch button').forEach(btn => {
-    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
-  });
-
-  /* ---------- Carousel of lines ---------- */
-  (function () {
-    const track = document.getElementById('tstTrack');
-    const dots = Array.from(document.getElementById('tstDots').children);
-    let i = 0, timer;
-    function go(n) {
-      i = (n + dots.length) % dots.length;
-      track.style.transform = 'translateX(' + (-i * 100) + '%)';
-      dots.forEach((d, k) => d.classList.toggle('active', k === i));
+      next();
+    } catch (e) {
+      // No WebGL: the same card, flat.
+      document.body.classList.add('no3d');
     }
-    function auto() { clearInterval(timer); timer = setInterval(() => go(i + 1), 6000); }
-    dots.forEach((d, k) => d.addEventListener('click', () => { go(k); auto(); }));
-    // swipe
-    let x0 = null;
-    track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    track.addEventListener('touchend', e => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); auto(); }
-      x0 = null;
-    });
-    go(0); auto();
-  })();
-
-  /* ---------- Stats counters ---------- */
-  const counters = document.querySelectorAll('[data-count]');
-  const countObs = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting || en.target.dataset.done) return;
-      en.target.dataset.done = '1';
-      const target = +en.target.dataset.count, suffix = en.target.dataset.suffix || '';
-      const dur = 1100, t0 = performance.now();
-      (function tick(now) {
-        const p = Math.min((now - t0) / dur, 1);
-        en.target.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + (p === 1 ? suffix : '');
-        if (p < 1) requestAnimationFrame(tick);
-      })(t0);
-    });
-  }, { threshold: 0.4 });
-  counters.forEach(c => countObs.observe(c));
-
-  /* ---------- Feature card tilt ---------- */
-  document.querySelectorAll('.tilt').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = 'perspective(800px) rotateX(' + (-py * 8) + 'deg) rotateY(' + (px * 8) + 'deg) translateY(-6px)';
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-  });
-
-  /* ---------- Aurora follows the cursor ---------- */
-  const aurora = document.getElementById('aurora');
-  window.addEventListener('mousemove', e => {
-    aurora.style.left = e.clientX + 'px';
-    aurora.style.top = e.clientY + 'px';
-  }, { passive: true });
-
-  /* ---------- Scroll: progress, nav, scroll-spy, to-top ---------- */
-  const nav = document.getElementById('nav');
-  const langSwitch = document.getElementById('langSwitch');
-  const progress = document.getElementById('progress');
-  const toTop = document.getElementById('toTop');
-  const navLinks = Array.from(nav.querySelectorAll('a'));
-  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-
-  function onScroll() {
-    const y = window.scrollY;
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
-    const show = y > 520;
-    nav.classList.toggle('visible', show);
-    langSwitch.classList.toggle('pushed', show);
-    toTop.classList.toggle('show', y > 900);
-
-    let active = -1;
-    sections.forEach((s, k) => { if (s.getBoundingClientRect().top <= 140) active = k; });
-    navLinks.forEach((a, k) => a.classList.toggle('active', k === active));
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  /* ---------- Stars ---------- */
-  (function () {
-    const c = document.getElementById('stars');
-    for (let i = 0; i < 100; i++) {
-      const s = document.createElement('div');
-      s.className = 'star';
-      s.style.left = Math.random() * 100 + '%';
-      s.style.top = Math.random() * 100 + '%';
-      s.style.animationDelay = Math.random() * 3 + 's';
-      s.style.opacity = Math.random() * 0.5 + 0.3;
-      c.appendChild(s);
-    }
-  })();
-
-  /* ---------- Splash ---------- */
-  window.addEventListener('load', () => {
-    const splash = document.getElementById('splashScreen');
-    const main = document.getElementById('mainContent');
-    setTimeout(() => {
-      const dur = 900, t0 = performance.now();
-      (function fade(now) {
-        const f = Math.min(((now || t0) - t0) / dur, 1);
-        splash.style.opacity = 1 - f;
-        if (f < 1) requestAnimationFrame(fade);
-        else { splash.style.display = 'none'; main.style.opacity = '1'; onScroll(); }
-      })(t0);
-    }, 1900);
-  });
-
-  /* ---------- Reveal ---------- */
-  const revObs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
-
-  /* ---------- FAQ ---------- */
-  document.querySelectorAll('.faq-item').forEach(item => {
-    item.addEventListener('click', () => {
-      document.querySelectorAll('.faq-item').forEach(o => { if (o !== item) o.classList.remove('active'); });
-      item.classList.toggle('active');
-    });
-  });
   </script>
 </body>
 </html>

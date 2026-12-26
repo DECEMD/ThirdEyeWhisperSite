@@ -2,9 +2,6 @@
 # прозрачно пробрасывает запрос (метод и тело включительно) на API-сервер.
 /api/billing/freekassa  https://api.thirdeyewhisper.com/api/billing/webhook/freekassa  200
 
-# Покупка Premium с сайта (Paddle, иностранные карты): страница premium.html
-# ходит в API через тот же домен, чтобы не связываться с CORS.
-/api/billing/paddle/web-create  https://api.thirdeyewhisper.com/api/billing/paddle/web-create  200
-
-# Открыта ли сегодня оплата на сайте: premium.html спрашивает это перед тем, как показать кнопку.
-/api/billing/open-methods  https://api.thirdeyewhisper.com/api/billing/open-methods  200
+# Страницы оплаты на сайте больше нет: Paddle не принимает гадания (docs/payments.md).
+/premium.html  /#pricing  301
+/premium       /#pricing  301
