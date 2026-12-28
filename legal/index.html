@@ -24,18 +24,18 @@
 <article data-doc="privacy" lang="ru">
 <p class="small">Последнее обновление: 28 декабря 2026 г.</p>
 <h2>Коротко о главном</h2>
-<p>Лента, расклады и матрица работают без аккаунта. Вопросы, люди и данные рождения, которые ты в них вводишь, остаются на телефоне. На наш сервер данные уходят, когда ты входишь в аккаунт или просишь личный текст к раскладу или матрице: эти тексты пишет OpenAI. На Android с первого запуска работают статистика и отчёты о сбоях Google Firebase. Данные мы не продаём, рекламы в приложении нет. Как удалить аккаунт, написано в разделе 7.</p>
+<p>Лента, расклады и матрица работают без аккаунта. Вопросы, люди и данные рождения, которые ты в них вводишь, остаются на телефоне. На наш сервер данные уходят, когда ты входишь в аккаунт или просишь личный текст к раскладу, к матрице или к вопросу в ленте: эти тексты пишет OpenAI. На Android с первого запуска работают статистика и отчёты о сбоях Google Firebase. Данные мы не продаём, рекламы в приложении нет. Как удалить аккаунт, написано в разделе 7.</p>
 <h2>1. Что остаётся на телефоне</h2>
 <p>Для ленты аккаунт не нужен: карты, небо и ответы телефон подбирает сам. Новые тексты для ленты он берёт с нашего сервера, они одни для всех, об этом раздел 2. Из ленты на наш сервер не уходит:</p>
 <ul>
 <li>дата, время и место рождения, которые ты вводишь в ней;</li>
 <li>люди, которых ты добавляешь: имя, кем человек тебе приходится, дата его рождения и вечерние отметки о нём;</li>
-<li>вопросы картам, ответы на них и то, что ты отмечаешь позже;</li>
+<li>вопросы картам, ответы на них и то, что ты отмечаешь позже. Исключение: личный ответ, о нём ниже;</li>
 <li>карты дня, вечерние ответы, сохранённые шёпоты, дневник и счёт дней;</li>
 <li>время и виды напоминаний. Напоминания ленты телефон ставит сам.</li>
 </ul>
 <p>Строка из ленты уходит с телефона, только когда ты нажимаешь «Поделиться» и выбираешь, куда её отправить.</p>
-<p>Исключение одно: дата рождения. Она общая для ленты, матрицы и страницы «Я». Матрица отправит её на сервер, только когда ты нажмёшь «Написать мой текст». Если дата уже есть в твоём аккаунте с ранних версий, матрица берёт её оттуда, а новая дата заменит там прежнюю. Время и место рождения туда не уходят.</p>
+<p>Исключений два. Первое: личный ответ на вопрос. Когда ты нажимаешь «Написать ответ» под тремя картами вопроса, этот вопрос, его тема, три карты и язык уходят на сервер, об этом раздел 2. Пока ты не нажмёшь, вопрос остаётся на телефоне. Второе: дата рождения. Она общая для ленты, матрицы и страницы «Я». Матрица отправит её на сервер, только когда ты нажмёшь «Написать мой текст». Если дата уже есть в твоём аккаунте с ранних версий, матрица берёт её оттуда, а новая дата заменит там прежнюю. Время и место рождения туда не уходят.</p>
 <p>На Android эти данные не попадают в облачную копию Google. Если настраивать новый телефон с Android 12 или новее прямо со старого, система может перенести их вместе со входом в аккаунт. На iPhone они могут попасть в резервную копию Apple, и оттуда система может вернуть их после новой установки.</p>
 <p>Чтобы стереть данные ленты, удали приложение. На Android можно вместо этого очистить его данные в настройках телефона.</p>
 <h2>2. Что уходит на сервер и когда</h2>
@@ -62,6 +62,7 @@
 <ul>
 <li>Карты ты тянешь на телефоне. Расклады и вопросы к ним хранятся на нём же, для этого ничего отправлять не нужно.</li>
 <li>С аккаунтом к раскладу можно попросить личный текст. Тогда на сервер уходят вопрос, если он написан, выбранная тема, карты и язык. Сервер передаёт их в OpenAI, возвращает толкование и хранит расклад вместе с ним: последний за день для каждого вида расклада.</li>
+<li>Так же пишется личный ответ на вопрос в ленте: на сервер уходят вопрос, его тема, три карты и язык. Сервер хранит последний такой ответ за день.</li>
 </ul>
 <h3>Матрица</h3>
 <ul>
@@ -84,7 +85,7 @@
 <h2>4. Кому мы передаём данные</h2>
 <p>Мы не продаём данные, и рекламы в приложении нет. Работать помогают другие сервисы, каждый получает только то, что названо здесь:</p>
 <ul>
-<li><strong>OpenAI.</strong> Вопрос, тема, карты и язык расклада; дата рождения и числа матрицы. Почту и номер аккаунта мы туда не передаём. Общие тексты ленты модель пишет по описаниям карт и знаков, о людях в этих запросах ничего нет. Не пиши в вопросе расклада то, что не хочешь передавать стороннему сервису.</li>
+<li><strong>OpenAI.</strong> Вопрос, тема, карты и язык расклада или личного ответа в ленте; дата рождения и числа матрицы. Почту и номер аккаунта мы туда не передаём. Общие тексты ленты модель пишет по описаниям карт и знаков, о людях в этих запросах ничего нет. Не пиши в вопросе то, что не хочешь передавать стороннему сервису.</li>
 <li><strong>Google Firebase, только на Android.</strong> Статистика и отчёты о сбоях работают с первого запуска, в том числе без аккаунта. В них входят открытые разделы и шаги оплаты, модель телефона, версии системы и приложения, язык, наличие Premium и номер установки. Рекламный идентификатор телефона приложение не собирает. Когда выполнен вход, к ним добавляется номер аккаунта. Тексты вопросов приложение туда не отправляет, но в отчёт о сбое может попасть отрывок ответа сервера. Через Firebase идут и уведомления с сервера.</li>
 <li><strong>Google.</strong> Вход через Google, проверка обновлений и окно отзыва Google Play на Android.</li>
 <li><strong>Apple.</strong> Вход через Apple, проверка обновлений и окно отзыва App Store, доставка уведомлений с сервера на iPhone.</li>
@@ -136,18 +137,18 @@
 <article data-doc="privacy" lang="en">
 <p class="small">Last updated: 28 December 2026</p>
 <h2>The short version</h2>
-<p>The feed, the spreads and the matrix work without an account. The questions, people and birth details you enter in them stay on the phone. Data goes to our server when you sign in or ask for the personal text of a spread or the matrix: these texts are written by OpenAI. On Android, Google Firebase statistics and crash reports run from the first launch. We do not sell data, and there are no ads in the app. How to delete the account is in section 7.</p>
+<p>The feed, the spreads and the matrix work without an account. The questions, people and birth details you enter in them stay on the phone. Data goes to our server when you sign in or ask for the personal text of a spread, of the matrix or of a question in the feed: these texts are written by OpenAI. On Android, Google Firebase statistics and crash reports run from the first launch. We do not sell data, and there are no ads in the app. How to delete the account is in section 7.</p>
 <h2>1. What stays on the phone</h2>
 <p>The feed needs no account: the phone picks the cards, the sky and the answers by itself. It takes new texts for the feed from our server, they are the same for everyone, see section 2. These never go from the feed to our server:</p>
 <ul>
 <li>the date, time and place of birth you enter in it;</li>
 <li>the people you add: the name, who they are to you, their birth date and your evening notes about them;</li>
-<li>questions for the cards, the answers, and what you mark later;</li>
+<li>questions for the cards, the answers, and what you mark later. The exception is the personal answer, see below;</li>
 <li>cards of the day, evening answers, kept whispers, the journal and the count of days;</li>
 <li>the time and kinds of reminders. The phone schedules the reminders of the feed by itself.</li>
 </ul>
 <p>A line from the feed leaves the phone only when you tap "Share" and choose where to send it.</p>
-<p>There is one exception: the birth date. The feed, the matrix and the page "Me" share it. The matrix sends it to the server only when you tap "Write my text". If your account already has a date from early versions, the matrix uses that one, and a new date replaces it there. The time and place of birth do not go there.</p>
+<p>There are two exceptions. The first is the personal answer to a question. When you tap "Write the answer" under the three cards of a question, that question, its area, the three cards and the language go to the server, see section 2. Until you tap, the question stays on the phone. The second is the birth date. The feed, the matrix and the page "Me" share it. The matrix sends it to the server only when you tap "Write my text". If your account already has a date from early versions, the matrix uses that one, and a new date replaces it there. The time and place of birth do not go there.</p>
 <p>On Android this data does not go into the Google cloud backup. When a new phone with Android 12 or later is set up directly from the old one, the system may move the data together with the sign-in to the account. On iPhone it may be included in the Apple backup, and the system may bring it back from there after a new install.</p>
 <p>To erase the data of the feed, delete the app. On Android you can clear its data in the phone settings instead.</p>
 <h2>2. What goes to the server and when</h2>
@@ -174,6 +175,7 @@
 <ul>
 <li>You draw the cards on the phone. The spreads and the questions to them are kept there too, and nothing has to be sent for that.</li>
 <li>With an account you can ask for a personal text for a spread. Then the question, if there is one, the chosen area, the cards and the language go to the server. The server passes them to OpenAI, returns the reading and keeps the spread together with it: the last one of the day for each kind of spread.</li>
+<li>The personal answer to a question in the feed is written the same way: the question, its area, the three cards and the language go to the server. The server keeps the last such answer of the day.</li>
 </ul>
 <h3>Matrix</h3>
 <ul>
@@ -196,7 +198,7 @@
 <h2>4. Who receives data</h2>
 <p>We do not sell data, and there are no ads in the app. Other services help it work, and each receives only what is named here:</p>
 <ul>
-<li><strong>OpenAI.</strong> The question, area, cards and language of a spread; the birth date and numbers of the matrix. We do not pass on the email address or the account number. The shared texts of the feed are written by the model from descriptions of the cards and the signs, and those requests hold nothing about people. Do not write anything in a spread question that you do not want to share with an outside service.</li>
+<li><strong>OpenAI.</strong> The question, area, cards and language of a spread or of a personal answer in the feed; the birth date and numbers of the matrix. We do not pass on the email address or the account number. The shared texts of the feed are written by the model from descriptions of the cards and the signs, and those requests hold nothing about people. Do not write anything in a question that you do not want to share with an outside service.</li>
 <li><strong>Google Firebase, Android only.</strong> Statistics and crash reports run from the first launch, also without an account. They include the sections opened and the payment steps, the phone model, the system and app versions, the language, whether Premium is on and the installation number. The app does not collect the advertising identifier of the phone. When you are signed in, the account number is added. The app does not send question texts there, but a crash report may include a fragment of a server answer. Notifications from the server also travel through Firebase.</li>
 <li><strong>Google.</strong> Google sign-in, the update check and the Google Play review window on Android.</li>
 <li><strong>Apple.</strong> Apple sign-in, the update check and the App Store review window, and delivery of notifications from the server to iPhone.</li>
@@ -260,8 +262,8 @@
 </ul>
 <p>С аккаунтом открываются:</p>
 <ul>
-<li>личные тексты к раскладам и матрице;</li>
-<li>Premium: ещё шесть раскладов и остальные толкования матрицы.</li>
+<li>личные тексты к раскладам и матрице и личный ответ на вопрос в ленте;</li>
+<li>Premium: ещё шесть раскладов, остальные толкования матрицы и личный ответ на вопросы в ленте, кроме вопросов о здоровье, праве и крупных деньгах.</li>
 </ul>
 <p>Тексты ленты, раскладов и матрицы написаны заранее, телефон выбирает их по картам, небу и твоим ответам. Часть текстов ленты заранее пишет языковая модель OpenAI, они одни для всех. Личные тексты тоже пишет она. В текстах модели бывают ошибки.</p>
 <h2>3. Толкования не совет</h2>
@@ -274,7 +276,7 @@
 <p>Приложением можно пользоваться с 13 лет.</p>
 <h2>5. Premium и оплата</h2>
 <ul>
-<li>Premium открывает все девять раскладов таро и все тринадцать толкований матрицы. Каждый расклад из Premium можно один раз попробовать бесплатно. Лента одинакова для всех.</li>
+<li>Premium открывает все девять раскладов таро и все тринадцать толкований матрицы. Каждый расклад из Premium можно один раз попробовать бесплатно. Лента одинакова для всех, кроме личного ответа на вопрос: первый бесплатный, дальше он пишется с Premium.</li>
 <li>Цену и срок видно до оплаты.</li>
 <li>Подписка App Store или Google Play продлевается сама, пока ты её не отменишь. Отменить её можно в любой момент в настройках магазина, доступ остаётся до конца оплаченного срока.</li>
 <li>Оплата в приложении через FreeKassa, Telegram Wallet или USDT даёт Premium на выбранный срок и сама не повторяется. Новая оплата прибавляет срок к текущему.</li>
@@ -310,8 +312,8 @@
 </ul>
 <p>With an account you also have:</p>
 <ul>
-<li>personal texts for the spreads and the matrix;</li>
-<li>Premium: six more spreads and the other readings of the matrix.</li>
+<li>personal texts for the spreads and the matrix, and a personal answer to a question in the feed;</li>
+<li>Premium: six more spreads, the other readings of the matrix and a personal answer to the questions in the feed, except those about health, law and large sums.</li>
 </ul>
 <p>The texts of the feed, the spreads and the matrix are written in advance, and the phone picks them by the cards, the sky and your answers. Some texts of the feed are written in advance by an OpenAI language model, and they are the same for everyone. Personal texts are written by it too. The texts of the model can contain mistakes.</p>
 <h2>3. Readings are not advice</h2>
@@ -324,7 +326,7 @@
 <p>The app may be used from the age of 13.</p>
 <h2>5. Premium and payment</h2>
 <ul>
-<li>Premium opens all nine tarot spreads and all thirteen readings of the matrix. Each Premium spread can be tried once for free. The feed is the same for everyone.</li>
+<li>Premium opens all nine tarot spreads and all thirteen readings of the matrix. Each Premium spread can be tried once for free. The feed is the same for everyone, except for the personal answer to a question: the first one is free, after that it is written with Premium.</li>
 <li>The price and the period are shown before you pay.</li>
 <li>An App Store or Google Play subscription renews by itself until you cancel it. You can cancel it at any time in the store settings, and access stays until the end of the paid period.</li>
 <li>A payment in the app through FreeKassa, Telegram Wallet or USDT gives Premium for the chosen period and does not repeat by itself. A new payment adds its period to the current one.</li>
