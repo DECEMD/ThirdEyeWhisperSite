@@ -22,11 +22,11 @@
       <a href="#terms" data-show="terms"><span lang="ru">Условия использования</span><span lang="en">Terms of use</span></a>
     </nav>
 <article data-doc="privacy" lang="ru">
-<p class="small">Последнее обновление: 25 декабря 2026 г.</p>
+<p class="small">Последнее обновление: 28 декабря 2026 г.</p>
 <h2>Коротко о главном</h2>
 <p>Лента, расклады и матрица работают без аккаунта. Вопросы, люди и данные рождения, которые ты в них вводишь, остаются на телефоне. На наш сервер данные уходят, когда ты входишь в аккаунт или просишь личный текст к раскладу или матрице: эти тексты пишет OpenAI. На Android с первого запуска работают статистика и отчёты о сбоях Google Firebase. Данные мы не продаём, рекламы в приложении нет. Как удалить аккаунт, написано в разделе 7.</p>
 <h2>1. Что остаётся на телефоне</h2>
-<p>Для ленты аккаунт не нужен: карты, небо и ответы телефон подбирает сам. Из ленты на наш сервер не уходит:</p>
+<p>Для ленты аккаунт не нужен: карты, небо и ответы телефон подбирает сам. Новые тексты для ленты он берёт с нашего сервера, они одни для всех, об этом раздел 2. Из ленты на наш сервер не уходит:</p>
 <ul>
 <li>дата, время и место рождения, которые ты вводишь в ней;</li>
 <li>люди, которых ты добавляешь: имя, кем человек тебе приходится, дата его рождения и вечерние отметки о нём;</li>
@@ -42,6 +42,7 @@
 <h3>Без аккаунта</h3>
 <ul>
 <li>При запуске приложение спрашивает у нашего сервера номер свежей версии и называет платформу: Android или iOS. Если сервер не отвечает, приложение читает файл на нашем сайте.</li>
+<li>Лента спрашивает у нашего сервера новые тексты: строки о картах, главы и тексты про Луну в знаке. В запросе есть язык, сколько текстов уже лежит на телефоне, и чего скоро не хватит: строк, следующих глав или текста для знака, в котором сегодня Луна. Знак Луны в этот день один для всех людей. Твоей карты дня, ответов и даты рождения в запросе нет, аккаунт в нём не называется.</li>
 <li>Сервер видит IP-адрес каждого обращения и ограничивает по нему частоту запросов. В нашей базе данных IP-адресов нет, но хостинг может вести свой журнал обращений.</li>
 <li>На Android статистика и отчёты о сбоях уходят в Google Firebase, о них раздел 4.</li>
 <li>Если выключить уведомления в приложении или выйти из аккаунта, приложение передаёт серверу адрес телефона для уведомлений (push-токен), чтобы сервер ничего на него не присылал.</li>
@@ -83,7 +84,7 @@
 <h2>4. Кому мы передаём данные</h2>
 <p>Мы не продаём данные, и рекламы в приложении нет. Работать помогают другие сервисы, каждый получает только то, что названо здесь:</p>
 <ul>
-<li><strong>OpenAI.</strong> Вопрос, тема, карты и язык расклада; дата рождения и числа матрицы. Почту и номер аккаунта мы туда не передаём. Не пиши в вопросе расклада то, что не хочешь передавать стороннему сервису.</li>
+<li><strong>OpenAI.</strong> Вопрос, тема, карты и язык расклада; дата рождения и числа матрицы. Почту и номер аккаунта мы туда не передаём. Общие тексты ленты модель пишет по описаниям карт и знаков, о людях в этих запросах ничего нет. Не пиши в вопросе расклада то, что не хочешь передавать стороннему сервису.</li>
 <li><strong>Google Firebase, только на Android.</strong> Статистика и отчёты о сбоях работают с первого запуска, в том числе без аккаунта. В них входят открытые разделы и шаги оплаты, модель телефона, версии системы и приложения, язык, наличие Premium и номер установки. Рекламный идентификатор телефона приложение не собирает. Когда выполнен вход, к ним добавляется номер аккаунта. Тексты вопросов приложение туда не отправляет, но в отчёт о сбое может попасть отрывок ответа сервера. Через Firebase идут и уведомления с сервера.</li>
 <li><strong>Google.</strong> Вход через Google, проверка обновлений и окно отзыва Google Play на Android.</li>
 <li><strong>Apple.</strong> Вход через Apple, проверка обновлений и окно отзыва App Store, доставка уведомлений с сервера на iPhone.</li>
@@ -133,11 +134,11 @@
 <p>Владелец приложения, самозанятый: Бабаян Михаил Гарикович, ИНН 616117760374.</p>
 </article>
 <article data-doc="privacy" lang="en">
-<p class="small">Last updated: 25 December 2026</p>
+<p class="small">Last updated: 28 December 2026</p>
 <h2>The short version</h2>
 <p>The feed, the spreads and the matrix work without an account. The questions, people and birth details you enter in them stay on the phone. Data goes to our server when you sign in or ask for the personal text of a spread or the matrix: these texts are written by OpenAI. On Android, Google Firebase statistics and crash reports run from the first launch. We do not sell data, and there are no ads in the app. How to delete the account is in section 7.</p>
 <h2>1. What stays on the phone</h2>
-<p>The feed needs no account: the phone picks the cards, the sky and the answers by itself. These never go from the feed to our server:</p>
+<p>The feed needs no account: the phone picks the cards, the sky and the answers by itself. It takes new texts for the feed from our server, they are the same for everyone, see section 2. These never go from the feed to our server:</p>
 <ul>
 <li>the date, time and place of birth you enter in it;</li>
 <li>the people you add: the name, who they are to you, their birth date and your evening notes about them;</li>
@@ -153,6 +154,7 @@
 <h3>Without an account</h3>
 <ul>
 <li>At launch the app asks our server for the latest version number and names the platform: Android or iOS. If the server does not answer, the app reads a file on our site.</li>
+<li>The feed asks our server for new texts: lines about the cards, chapters and texts about the Moon in a sign. The request holds the language, how many texts the phone already has, and what is about to run out: lines, the next chapters or the text for the sign the Moon is in today. On a given day the sign of the Moon is the same for all people. Your card of the day, your answers and your birth date are not in the request, and it names no account.</li>
 <li>The server sees the IP address of every request and uses it to limit how often requests come. There are no IP addresses in our database, but the hosting may keep its own request log.</li>
 <li>On Android, statistics and crash reports go to Google Firebase, see section 4.</li>
 <li>If you turn notifications off in the app or sign out, the app gives the server the address of the phone for notifications (push token), so that nothing is sent to it.</li>
@@ -194,7 +196,7 @@
 <h2>4. Who receives data</h2>
 <p>We do not sell data, and there are no ads in the app. Other services help it work, and each receives only what is named here:</p>
 <ul>
-<li><strong>OpenAI.</strong> The question, area, cards and language of a spread; the birth date and numbers of the matrix. We do not pass on the email address or the account number. Do not write anything in a spread question that you do not want to share with an outside service.</li>
+<li><strong>OpenAI.</strong> The question, area, cards and language of a spread; the birth date and numbers of the matrix. We do not pass on the email address or the account number. The shared texts of the feed are written by the model from descriptions of the cards and the signs, and those requests hold nothing about people. Do not write anything in a spread question that you do not want to share with an outside service.</li>
 <li><strong>Google Firebase, Android only.</strong> Statistics and crash reports run from the first launch, also without an account. They include the sections opened and the payment steps, the phone model, the system and app versions, the language, whether Premium is on and the installation number. The app does not collect the advertising identifier of the phone. When you are signed in, the account number is added. The app does not send question texts there, but a crash report may include a fragment of a server answer. Notifications from the server also travel through Firebase.</li>
 <li><strong>Google.</strong> Google sign-in, the update check and the Google Play review window on Android.</li>
 <li><strong>Apple.</strong> Apple sign-in, the update check and the App Store review window, and delivery of notifications from the server to iPhone.</li>
@@ -244,7 +246,7 @@
 <p>Owner of the app, self-employed: Mikhail Babayan, Tax ID (INN) 616117760374.</p>
 </article>
 <article data-doc="terms" lang="ru">
-<p class="small">Последнее обновление: 25 декабря 2026 г.</p>
+<p class="small">Последнее обновление: 28 декабря 2026 г.</p>
 <h2>Для размышления, а не вместо совета</h2>
 <p>Карты и толкования помогают подумать. Они не предсказывают будущее и не заменяют врача, психолога, юриста или финансового консультанта.</p>
 <h2>1. Принятие условий</h2>
@@ -261,7 +263,7 @@
 <li>личные тексты к раскладам и матрице;</li>
 <li>Premium: ещё шесть раскладов и остальные толкования матрицы.</li>
 </ul>
-<p>Тексты ленты, раскладов и матрицы написаны заранее, телефон выбирает их по картам, небу и твоим ответам. Личные тексты пишет языковая модель OpenAI, в них бывают ошибки.</p>
+<p>Тексты ленты, раскладов и матрицы написаны заранее, телефон выбирает их по картам, небу и твоим ответам. Часть текстов ленты заранее пишет языковая модель OpenAI, они одни для всех. Личные тексты тоже пишет она. В текстах модели бывают ошибки.</p>
 <h2>3. Толкования не совет</h2>
 <ul>
 <li>Не принимай важных решений только по картам.</li>
@@ -294,7 +296,7 @@
 <p>Владелец приложения, самозанятый: Бабаян Михаил Гарикович, ИНН 616117760374.</p>
 </article>
 <article data-doc="terms" lang="en">
-<p class="small">Last updated: 25 December 2026</p>
+<p class="small">Last updated: 28 December 2026</p>
 <h2>For reflection, not in place of advice</h2>
 <p>Cards and readings help you think. They do not predict the future and do not replace a doctor, a psychologist, a lawyer or a financial adviser.</p>
 <h2>1. Accepting the terms</h2>
@@ -311,7 +313,7 @@
 <li>personal texts for the spreads and the matrix;</li>
 <li>Premium: six more spreads and the other readings of the matrix.</li>
 </ul>
-<p>The texts of the feed, the spreads and the matrix are written in advance, and the phone picks them by the cards, the sky and your answers. Personal texts are written by an OpenAI language model, and they can contain mistakes.</p>
+<p>The texts of the feed, the spreads and the matrix are written in advance, and the phone picks them by the cards, the sky and your answers. Some texts of the feed are written in advance by an OpenAI language model, and they are the same for everyone. Personal texts are written by it too. The texts of the model can contain mistakes.</p>
 <h2>3. Readings are not advice</h2>
 <ul>
 <li>Do not make important decisions by the cards alone.</li>
