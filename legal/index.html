@@ -22,7 +22,7 @@
       <a href="#terms" data-show="terms"><span lang="ru">Условия использования</span><span lang="en">Terms of use</span></a>
     </nav>
 <article data-doc="privacy" lang="ru">
-<p class="small">Последнее обновление: 28 декабря 2026 г.</p>
+<p class="small">Последнее обновление: 30 декабря 2026 г.</p>
 <h2>Коротко о главном</h2>
 <p>Лента, расклады и матрица работают без аккаунта. Вопросы, люди и данные рождения, которые ты в них вводишь, остаются на телефоне. На наш сервер данные уходят, когда ты входишь в аккаунт или просишь личный текст к раскладу, к матрице или к вопросу в ленте: эти тексты пишет OpenAI. На Android с первого запуска работают статистика и отчёты о сбоях Google Firebase. Данные мы не продаём, рекламы в приложении нет. Как удалить аккаунт, написано в разделе 7.</p>
 <h2>1. Что остаётся на телефоне</h2>
@@ -46,11 +46,12 @@
 <li>Сервер видит IP-адрес каждого обращения и ограничивает по нему частоту запросов. В нашей базе данных IP-адресов нет, но хостинг может вести свой журнал обращений.</li>
 <li>На Android статистика и отчёты о сбоях уходят в Google Firebase, о них раздел 4.</li>
 <li>Если выключить уведомления в приложении или выйти из аккаунта, приложение передаёт серверу адрес телефона для уведомлений (push-токен), чтобы сервер ничего на него не присылал.</li>
+<li>Когда ты жалуешься на текст, на сервер уходят этот текст, твои слова о нём, раздел и язык. Почты и номера аккаунта в жалобе нет.</li>
 </ul>
 <h3>Аккаунт</h3>
 <ul>
 <li>Адрес почты. При входе по ссылке мы присылаем её письмом, ссылка действует 15 минут. При входе с паролем мы храним его хеш, а не сам пароль.</li>
-<li>При входе через Google или Apple: идентификатор этого аккаунта и подтверждённый адрес почты. Имя и фото мы не сохраняем.</li>
+<li>При входе через Google или Apple: идентификатор этого аккаунта и подтверждённый адрес почты. Имя и фото мы не сохраняем. Для входа через Apple храним ещё ключ доступа, который выдаёт Apple: он нужен, чтобы отозвать этот вход, когда ты удаляешь аккаунт.</li>
 <li>Дата создания аккаунта, дата последнего входа и сведения о Premium.</li>
 </ul>
 <h3>Анкета из ранних версий</h3>
@@ -81,15 +82,15 @@
 <li>Чтобы находить сбои и понимать, какими разделами пользуются.</li>
 <li>Чтобы защищать сервер от злоупотреблений.</li>
 </ul>
-<p>Правовое основание для тех, кто живёт в ЕЭЗ и Великобритании: договор для аккаунта, личных текстов и оплаты; согласие для уведомлений; законный интерес для статистики, отчётов о сбоях и защиты сервера.</p>
+<p>Правовое основание для тех, кто живёт в ЕЭЗ и Великобритании: договор для аккаунта, личных текстов и оплаты; согласие для уведомлений и для передачи данных в OpenAI; законный интерес для статистики, отчётов о сбоях и защиты сервера.</p>
 <h2>4. Кому мы передаём данные</h2>
 <p>Мы не продаём данные, и рекламы в приложении нет. Работать помогают другие сервисы, каждый получает только то, что названо здесь:</p>
 <ul>
-<li><strong>OpenAI.</strong> Вопрос, тема, карты и язык расклада или личного ответа в ленте; дата рождения и числа матрицы. Почту и номер аккаунта мы туда не передаём. Общие тексты ленты модель пишет по описаниям карт и знаков, о людях в этих запросах ничего нет. Не пиши в вопросе то, что не хочешь передавать стороннему сервису.</li>
+<li><strong>OpenAI.</strong> Вопрос, тема, карты и язык расклада или личного ответа в ленте; дата рождения и числа матрицы. Они уходят туда, только если ты даёшь на это разрешение: приложение спрашивает его перед первым личным текстом. Забрать его можно в «Настройках», после этого новые личные тексты не пишутся. Почту и номер аккаунта мы туда не передаём. Общие тексты ленты модель пишет по описаниям карт и знаков, о людях в этих запросах ничего нет. Не пиши в вопросе то, что не хочешь передавать стороннему сервису.</li>
 <li><strong>Google Firebase, только на Android.</strong> Статистика и отчёты о сбоях работают с первого запуска, в том числе без аккаунта. В них входят открытые разделы и шаги оплаты, модель телефона, версии системы и приложения, язык, наличие Premium и номер установки. Рекламный идентификатор телефона приложение не собирает. Когда выполнен вход, к ним добавляется номер аккаунта. Тексты вопросов приложение туда не отправляет, но в отчёт о сбое может попасть отрывок ответа сервера. Через Firebase идут и уведомления с сервера.</li>
 <li><strong>Google.</strong> Вход через Google, проверка обновлений и окно отзыва Google Play на Android.</li>
 <li><strong>Apple.</strong> Вход через Apple, проверка обновлений и окно отзыва App Store, доставка уведомлений с сервера на iPhone.</li>
-<li><strong>Resend.</strong> Письмо со ссылкой для входа: сервис получает твой адрес почты.</li>
+<li><strong>Resend.</strong> Письмо со ссылкой для входа: сервис получает твой адрес почты. Через него же к нам приходят жалобы на тексты, без твоего адреса.</li>
 <li><strong>Платёжные сервисы.</strong> Что получает каждый, написано в разделе 5.</li>
 <li><strong>Railway.</strong> Здесь работают наш сервер и база данных.</li>
 <li><strong>Netlify.</strong> Здесь лежит наш сайт. Сервис видит IP-адрес того, кто открывает страницу. Счётчиков посещений на сайте нет, выбранный язык хранится в твоём браузере.</li>
@@ -109,6 +110,7 @@
 <li>Аккаунт, анкета из ранних версий, расклады с личным текстом, записи о Premium и платежах: пока существует аккаунт.</li>
 <li>Сообщения чата из ранних версий приложения, если они у тебя были: тоже пока существует аккаунт.</li>
 <li>Запросы ссылки для входа, то есть адрес почты и время: пока существует аккаунт. Если аккаунта с этой почтой нет, запрос хранится, пока ты не попросишь его убрать.</li>
+<li>Жалобы на тексты: до года.</li>
 <li>Отчёты о сбоях в Firebase: до 90 дней. Статистика в Firebase: до 14 месяцев.</li>
 <li>У платёжных сервисов свои сроки хранения.</li>
 </ul>
@@ -119,7 +121,7 @@
 <p><strong>Если приложения нет под рукой.</strong> Напиши на <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a> с адреса, на который записан аккаунт. Мы удалим данные в течение 30 дней.</p>
 <p><strong>Подписка.</strong> Удаление аккаунта не отменяет подписку. Отмени её отдельно: в настройках App Store или Google Play.</p>
 <h2>8. Твои права</h2>
-<p>Ты можешь получить копию своих данных, исправить их, удалить аккаунт, ограничить обработку и отозвать согласие. Напиши на <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a>, мы ответим в течение 30 дней. Уведомления выключаются в настройках приложения. Жалобу можно подать и в орган по защите данных твоей страны.</p>
+<p>Ты можешь получить копию своих данных, исправить их, удалить аккаунт, ограничить обработку и отозвать согласие. Напиши на <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a>, мы ответим в течение 30 дней. Уведомления и передача данных в OpenAI выключаются в настройках приложения. Жалобу можно подать и в орган по защите данных твоей страны.</p>
 <h2>9. Безопасность</h2>
 <p>Связь с сервером идёт по HTTPS. Вместо пароля хранится его хеш. На телефоне данные лежат в закрытой памяти приложения, отдельного шифрования у них нет. Полной защиты не существует.</p>
 <h2>10. Дети</h2>
@@ -135,7 +137,7 @@
 <p>Владелец приложения, самозанятый: Бабаян Михаил Гарикович, ИНН 616117760374.</p>
 </article>
 <article data-doc="privacy" lang="en">
-<p class="small">Last updated: 28 December 2026</p>
+<p class="small">Last updated: 30 December 2026</p>
 <h2>The short version</h2>
 <p>The feed, the spreads and the matrix work without an account. The questions, people and birth details you enter in them stay on the phone. Data goes to our server when you sign in or ask for the personal text of a spread, of the matrix or of a question in the feed: these texts are written by OpenAI. On Android, Google Firebase statistics and crash reports run from the first launch. We do not sell data, and there are no ads in the app. How to delete the account is in section 7.</p>
 <h2>1. What stays on the phone</h2>
@@ -159,11 +161,12 @@
 <li>The server sees the IP address of every request and uses it to limit how often requests come. There are no IP addresses in our database, but the hosting may keep its own request log.</li>
 <li>On Android, statistics and crash reports go to Google Firebase, see section 4.</li>
 <li>If you turn notifications off in the app or sign out, the app gives the server the address of the phone for notifications (push token), so that nothing is sent to it.</li>
+<li>When you report a text, that text, your words about it, the section and the language go to the server. The report holds no email address and no account number.</li>
 </ul>
 <h3>Account</h3>
 <ul>
 <li>Email address. When you sign in by link, we email it to you, and the link works for 15 minutes. When you sign in with a password, we keep its hash, not the password itself.</li>
-<li>When you sign in with Google or Apple: the identifier of that account and the verified email address. We do not keep the name or the photo.</li>
+<li>When you sign in with Google or Apple: the identifier of that account and the verified email address. We do not keep the name or the photo. For Apple sign-in we also keep the access key that Apple issues: it is needed to revoke that sign-in when you delete the account.</li>
 <li>The date the account was created, the date of the last sign-in and details of Premium.</li>
 </ul>
 <h3>Questionnaire from early versions</h3>
@@ -194,15 +197,15 @@
 <li>To find crashes and see which sections people use.</li>
 <li>To protect the server from abuse.</li>
 </ul>
-<p>Legal basis for people in the EEA and the UK: contract for the account, personal texts and payments; consent for notifications; legitimate interest for statistics, crash reports and protecting the server.</p>
+<p>Legal basis for people in the EEA and the UK: contract for the account, personal texts and payments; consent for notifications and for passing data on to OpenAI; legitimate interest for statistics, crash reports and protecting the server.</p>
 <h2>4. Who receives data</h2>
 <p>We do not sell data, and there are no ads in the app. Other services help it work, and each receives only what is named here:</p>
 <ul>
-<li><strong>OpenAI.</strong> The question, area, cards and language of a spread or of a personal answer in the feed; the birth date and numbers of the matrix. We do not pass on the email address or the account number. The shared texts of the feed are written by the model from descriptions of the cards and the signs, and those requests hold nothing about people. Do not write anything in a question that you do not want to share with an outside service.</li>
+<li><strong>OpenAI.</strong> The question, area, cards and language of a spread or of a personal answer in the feed; the birth date and numbers of the matrix. They go there only if you give permission: the app asks for it before the first personal text. You can take it back in "Settings", and after that no new personal texts are written. We do not pass on the email address or the account number. The shared texts of the feed are written by the model from descriptions of the cards and the signs, and those requests hold nothing about people. Do not write anything in a question that you do not want to share with an outside service.</li>
 <li><strong>Google Firebase, Android only.</strong> Statistics and crash reports run from the first launch, also without an account. They include the sections opened and the payment steps, the phone model, the system and app versions, the language, whether Premium is on and the installation number. The app does not collect the advertising identifier of the phone. When you are signed in, the account number is added. The app does not send question texts there, but a crash report may include a fragment of a server answer. Notifications from the server also travel through Firebase.</li>
 <li><strong>Google.</strong> Google sign-in, the update check and the Google Play review window on Android.</li>
 <li><strong>Apple.</strong> Apple sign-in, the update check and the App Store review window, and delivery of notifications from the server to iPhone.</li>
-<li><strong>Resend.</strong> The email with the sign-in link: the service receives your email address.</li>
+<li><strong>Resend.</strong> The email with the sign-in link: the service receives your email address. Reports about texts reach us through it too, without your address.</li>
 <li><strong>Payment services.</strong> What each one receives is in section 5.</li>
 <li><strong>Railway.</strong> Our server and database run here.</li>
 <li><strong>Netlify.</strong> Our site is kept here. The service sees the IP address of whoever opens the page. The site has no visit counters, and the chosen language is kept in your browser.</li>
@@ -222,6 +225,7 @@
 <li>Account, questionnaire from early versions, spreads with a personal text, records of Premium and payments: as long as the account exists.</li>
 <li>Chat messages from early versions of the app, if you had any: also as long as the account exists.</li>
 <li>Requests for a sign-in link, that is the email address and the time: as long as the account exists. If there is no account with this email, the request is kept until you ask us to remove it.</li>
+<li>Reports about texts: up to a year.</li>
 <li>Crash reports in Firebase: up to 90 days. Statistics in Firebase: up to 14 months.</li>
 <li>Payment services have their own storage periods.</li>
 </ul>
@@ -232,7 +236,7 @@
 <p><strong>If you do not have the app at hand.</strong> Write to <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a> from the address the account is registered to. We will delete the data within 30 days.</p>
 <p><strong>Subscription.</strong> Deleting the account does not cancel a subscription. Cancel it separately: in the settings of the App Store or Google Play.</p>
 <h2>8. Your rights</h2>
-<p>You can get a copy of your data, correct it, delete the account, restrict processing and withdraw consent. Write to <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a>, and we will answer within 30 days. Notifications are turned off in the app settings. You can also complain to the data protection authority of your country.</p>
+<p>You can get a copy of your data, correct it, delete the account, restrict processing and withdraw consent. Write to <a href="mailto:support@thirdeyewhisper.com">support@thirdeyewhisper.com</a>, and we will answer within 30 days. Notifications and the passing of data on to OpenAI are turned off in the app settings. You can also complain to the data protection authority of your country.</p>
 <h2>9. Security</h2>
 <p>The connection to the server uses HTTPS. A hash is kept in place of the password. On the phone the data sits in the private storage of the app and has no separate encryption. No protection is complete.</p>
 <h2>10. Children</h2>
@@ -248,7 +252,7 @@
 <p>Owner of the app, self-employed: Mikhail Babayan, Tax ID (INN) 616117760374.</p>
 </article>
 <article data-doc="terms" lang="ru">
-<p class="small">Последнее обновление: 28 декабря 2026 г.</p>
+<p class="small">Последнее обновление: 30 декабря 2026 г.</p>
 <h2>Для размышления, а не вместо совета</h2>
 <p>Карты и толкования помогают подумать. Они не предсказывают будущее и не заменяют врача, психолога, юриста или финансового консультанта.</p>
 <h2>1. Принятие условий</h2>
@@ -298,7 +302,7 @@
 <p>Владелец приложения, самозанятый: Бабаян Михаил Гарикович, ИНН 616117760374.</p>
 </article>
 <article data-doc="terms" lang="en">
-<p class="small">Last updated: 28 December 2026</p>
+<p class="small">Last updated: 30 December 2026</p>
 <h2>For reflection, not in place of advice</h2>
 <p>Cards and readings help you think. They do not predict the future and do not replace a doctor, a psychologist, a lawyer or a financial adviser.</p>
 <h2>1. Accepting the terms</h2>
