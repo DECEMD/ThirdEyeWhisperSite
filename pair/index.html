@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" data-title="Third Eye Whisper: two charts side by side">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Third Eye Whisper: две карты рядом</title>
+  <meta name="description" content="Две даты рождения рядом: где вам легко, а где искрит. Two birth dates side by side.">
+  <meta name="theme-color" content="#030a0b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Сравним наши карты? · Shall we compare our charts?">
+  <meta property="og:description" content="Впиши дату рождения, и результат увидите вы оба · Enter your birth date, and you both see the result">
+  <meta property="og:image" content="https://thirdeyewhisper.com/art/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/art/icon.png">
+  <link rel="preload" href="/art/moon.webp" as="image">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/pair/pair.css">
+  <script src="/lang.js"></script>
+</head>
+<body class="pair">
+  <header class="top">
+    <a class="brand" href="/"><img src="/art/eye.webp" width="44" height="44" alt=""><span>Third Eye Whisper</span></a>
+    <div class="tongue" role="group" aria-label="Язык / Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+  </header>
+
+  <main>
+    <div class="moons" id="moons" aria-hidden="true"><canvas id="moonA" width="480" height="480"></canvas><canvas id="moonB" width="480" height="480"></canvas></div>
+
+    <div id="stage" aria-live="polite">
+      <section data-stage="looking"><h1 lang="ru">Открываем ссылку</h1><h1 lang="en">Opening the link</h1></section>
+
+      <section data-stage="note" hidden>
+        <h1 id="noteTitle"></h1>
+        <p class="lead" id="noteWhy"></p>
+        <button class="gold" type="button" id="again" hidden><span lang="ru">Ещё раз</span><span lang="en">Try again</span></button>
+        <a class="quiet" href="/" id="home"><span lang="ru">Что это за приложение</span><span lang="en">What this app is</span></a>
+      </section>
+
+      <section data-stage="form" hidden>
+        <h1><span data-from></span><span lang="ru"> зовёт сравнить карты</span><span lang="en"> invites you to compare your charts</span></h1>
+        <p class="lead" lang="ru">Поставим рядом две даты рождения и посмотрим, где вам легко, а где искрит. Результат увидите вы оба.</p><p class="lead" lang="en">Two birth dates side by side show where it is easy between you and where it sparks. Both of you see the result.</p>
+        <form id="form" novalidate>
+          <label for="name"><span lang="ru">Твоё имя</span><span lang="en">Your name</span></label>
+          <input id="name" type="text" maxlength="24" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" aria-describedby="wrong">
+          <label for="date"><span lang="ru">Дата рождения: день, месяц, год</span><span lang="en">Birth date: day, month, year</span></label>
+          <input id="date" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-describedby="spelled wrong">
+          <p class="spelled" id="spelled"></p>
+          <fieldset>
+            <legend><span lang="ru">Кто это для тебя? Ответ останется в этом браузере.</span><span lang="en">Who is this to you? The answer stays in this browser.</span></legend>
+            <div class="chips" data-bonds></div>
+          </fieldset>
+          <label class="yes"><input type="checkbox" id="yes"><span lang="ru">Мне уже есть 13 лет, и я разрешаю показать моё имя и дату рождения. Их увидит <b data-from></b>. Они лежат на нашем сервере до 30 дней и потом стираются. <a href="/legal/#privacy" target="_blank">Политика</a></span><span lang="en">I am 13 or older, and I agree to show my name and birth date. <b data-from></b> will see them. They stay on our server for up to 30 days and are then erased. <a href="/legal/#privacy" target="_blank">Privacy policy</a></span></label>
+          <p class="wrong" id="wrong" role="alert"></p>
+          <button class="gold" type="submit" id="send"><span lang="ru">Сравнить</span><span lang="en">Compare</span></button>
+        </form>
+        <p class="have"><a href="/" id="have"><span lang="ru">У меня есть приложение</span><span lang="en">I have the app</span></a></p>
+      </section>
+
+      <section data-stage="result" hidden>
+        <h1 id="names"></h1>
+        <p class="suns" id="suns"></p>
+        <div class="scales" id="scales"></div>
+        <div class="chips" data-bonds></div>
+        <div class="contacts" id="contacts"></div>
+        <p class="small" id="same"></p>
+        <div class="next">
+          <h2 lang="ru">Дальше, каждый день</h2><h2 lang="en">Next, every day</h2>
+          <p lang="ru">В приложении у вас двоих есть своя страница: какой сегодня день для обоих и что небо задевает именно между вами. Оно готовится к выходу в App Store и Google Play.</p><p lang="en">In the app the two of you have a page of your own: what today is like for both and what the sky touches between you. It is being prepared for the App Store and Google Play.</p>
+          <!-- Gold, with links to the stores beside it, once the app is there. Until then it does nothing for most readers. -->
+          <a class="quiet" id="app" href="/"><span lang="ru">Приложение уже есть, открыть в нём</span><span lang="en">I have the app, open it there</span></a>
+        </div>
+        <div class="erase">
+          <button class="quiet" type="button" id="erase"><span lang="ru">Стереть мои данные</span><span lang="en">Erase my data</span></button>
+          <p class="small" lang="ru">С сервера сотрётся всё сравнение. Если оно уже пришло на телефон второго человека, там оно останется.</p><p class="small" lang="en">The whole comparison goes from the server. If it has already reached the phone of the other person, it stays there.</p>
+          <p class="wrong" id="notErased" role="alert"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/pair/pair.js"></script>
+</body>
+</html>
